@@ -2,6 +2,12 @@
 
 ## 2026-08-19
 
+- ! **Season Fix** (season-fix): enabled → disabled
+
+# CHANGELOG
+
+## 2026-08-19
+
 Изменений нет.
 
 # CHANGELOG

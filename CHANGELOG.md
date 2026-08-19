@@ -2,6 +2,13 @@
 
 ## 2026-08-19
 
+- ! **Yandex Music** (yandex-music): enabled → disabled
+- ! **Season Fix** (season-fix): disabled → enabled
+
+# CHANGELOG
+
+## 2026-08-19
+
 - ! **Season Fix** (season-fix): enabled → disabled
 
 # CHANGELOG

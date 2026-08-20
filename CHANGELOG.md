@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-08-20
+
+- ! **Yandex Music** (yandex-music): disabled → enabled
+
+# CHANGELOG
+
 ## 2026-08-19
 
 - ! **Yandex Music** (yandex-music): enabled → disabled

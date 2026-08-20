@@ -8,6 +8,12 @@
 
 ## 2026-08-20
 
+Изменений нет.
+
+# CHANGELOG
+
+## 2026-08-20
+
 - ! **Yandex Music** (yandex-music): disabled → enabled
 
 # CHANGELOG

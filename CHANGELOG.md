@@ -18,6 +18,12 @@
 
 # CHANGELOG
 
+## 2026-08-22
+
+Изменений нет.
+
+# CHANGELOG
+
 ## 2026-08-21
 
 - ! **Sources** (sources): disabled → enabled

@@ -2,6 +2,12 @@
 
 ## 2026-08-23
 
+- ! **Rating OMDB** (rating-omdb): enabled → disabled
+
+# CHANGELOG
+
+## 2026-08-23
+
 Изменений нет.
 
 # CHANGELOG

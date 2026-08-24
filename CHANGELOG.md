@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-08-24
+
+- ! **Rating OMDB** (rating-omdb): disabled → enabled
+
+# CHANGELOG
+
 ## 2026-08-23
 
 - ! **Rating OMDB** (rating-omdb): enabled → disabled

@@ -14,6 +14,12 @@
 
 ## 2026-08-24
 
+Изменений нет.
+
+# CHANGELOG
+
+## 2026-08-24
+
 - ! **Rating OMDB** (rating-omdb): disabled → enabled
 
 # CHANGELOG

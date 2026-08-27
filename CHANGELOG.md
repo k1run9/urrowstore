@@ -2,6 +2,12 @@
 
 ## 2026-08-27
 
+- ↑ **Anti DMCA** (anti-dmca): v1.0.1 → v1.0.2
+
+# CHANGELOG
+
+## 2026-08-27
+
 Изменений нет.
 
 # CHANGELOG

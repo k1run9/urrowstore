@@ -2,6 +2,12 @@
 
 ## 2026-09-23
 
+- ! **КиноЕхо** (kinoecho): enabled → disabled
+
+# CHANGELOG
+
+## 2026-09-23
+
 Изменений нет.
 
 # CHANGELOG

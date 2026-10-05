@@ -2,6 +2,12 @@
 
 ## 2026-10-05
 
+Изменений нет.
+
+# CHANGELOG
+
+## 2026-10-05
+
 - ! **Jellyfin** (jellyfin): enabled → disabled
 
 # CHANGELOG

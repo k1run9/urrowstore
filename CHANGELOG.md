@@ -2,6 +2,19 @@
 
 ## 2026-10-08
 
+- ↑ **OnlineServe** (online-serve): v1.0.1 → v1.0.2
+- ! **HFix** (hfix): enabled → disabled
+- ↑ **Season Fix** (season-fix): v1.0.1 → v1.0.2
+- ! **Anime Skip** (anime-skip): enabled → disabled
+- ↑ **Interface** (interface-ipavlin): v1.0.1 → v1.0.2
+- ↑ **Series Progress** (series-progress): v1.0.1 → v1.0.2
+- ! **Series Skip** (series-skip): enabled → disabled
+- ↑ **PiP** (pip): v1.0.1 → v1.0.2
+
+# CHANGELOG
+
+## 2026-10-08
+
 Изменений нет.
 
 # CHANGELOG

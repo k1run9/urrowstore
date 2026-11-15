@@ -2,6 +2,13 @@
 
 ## 2026-11-15
 
+- ↑ **Profiles** (profiles): v1.0.1 → v1.0.2
+- ↑ **Custom Favorites** (custom-favs): v1.0.1 → v1.0.2
+
+# CHANGELOG
+
+## 2026-11-15
+
 Изменений нет.
 
 # CHANGELOG

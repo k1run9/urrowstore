@@ -2,6 +2,12 @@
 
 ## 2026-11-18
 
+- ! **Dorama** (dorama): disabled → enabled
+
+# CHANGELOG
+
+## 2026-11-18
+
 - ! **Dorama** (dorama): enabled → disabled
 
 # CHANGELOG

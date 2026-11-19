@@ -12,6 +12,12 @@
 
 # CHANGELOG
 
+## 2026-11-19
+
+Изменений нет.
+
+# CHANGELOG
+
 ## 2026-11-18
 
 - ! **Dorama** (dorama): disabled → enabled

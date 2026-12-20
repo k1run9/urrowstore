@@ -2,6 +2,12 @@
 
 ## 2026-12-20
 
+- ! **Vote Colour** (vote-colour): enabled → disabled
+
+# CHANGELOG
+
+## 2026-12-20
+
 Изменений нет.
 
 # CHANGELOG

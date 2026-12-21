@@ -2,6 +2,12 @@
 
 ## 2026-12-21
 
+- ! **3Buttons** (3buttons): disabled → enabled
+
+# CHANGELOG
+
+## 2026-12-21
+
 - ! **3Buttons** (3buttons): enabled → disabled
 
 # CHANGELOG

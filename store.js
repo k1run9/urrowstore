@@ -1,955 +1,171 @@
-/* URROW Store Premium — менеджер плагинов для Lampa (ES5) */
+/* URROW Store v3.1.2 — Магазин плагинов для Lampa */
 (function () {
     'use strict';
     if (window.__urrow_store) return;
     window.__urrow_store = true;
+    log('loaded');
 
-    var PLUGINS_URL = 'https://k1run9.github.io/urrowstore/plugins.json';
-    var CATALOG_URL = 'https://k1run9.github.io/urrowstore/catalog.json';
+    var CATALOG_URL = 'https://k1run9.github.io/urrowstore/plugins.json';
     var VERSION_URL = 'https://k1run9.github.io/urrowstore/version.json';
     var CACHE_KEY = 'urrow_catalog_cache';
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
-    var REGISTRY_KEY = 'urrow_registry';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '4.0.0';
+    var STORE_VERSION = '3.1.2';
 
+    function notify(msg) { try { Lampa.Noty.show(msg); } catch (e) {} }
+    function getVer() { try { return parseInt(Lampa.Manifest.version) || 0; } catch (e) { return 0; } }
     function log() { try { console.log.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
     function logErr() { try { console.error.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
-    function notify(msg) { try { Lampa.Noty.show(msg); } catch (e) {} }
-
-    function esc(s) {
-        if (s === null || typeof s === 'undefined') return '';
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function storageGet(key, empty) {
-        try { return Lampa.Storage.get(key, empty); } catch (e) { return empty; }
-    }
-    function storageSet(key, val) {
-        try { Lampa.Storage.set(key, val); } catch (e) {}
-    }
 
     function findContainer(selectors) {
         for (var i = 0; i < selectors.length; i++) {
-            try {
-                var el = $(selectors[i]);
-                if (el && el.length) return el.eq(0);
-            } catch (e) {}
+            var el = $(selectors[i]);
+            if (el.length) return el.eq(0);
         }
         return null;
     }
 
-    function lampaDigital() {
+    // === AUTO-UPDATE ===
+    function checkUpdate() {
         try {
-            if (Lampa.Manifest && typeof Lampa.Manifest.app_digital !== 'undefined') {
-                var d = parseInt(Lampa.Manifest.app_digital);
-                if (!isNaN(d)) return d;
-            }
+            var cur = Lampa.Storage.get('urrowstore_ver', STORE_VERSION);
+            var ctrl = new AbortController();
+            var t = setTimeout(function () { ctrl.abort(); }, 5000);
+            fetch(VERSION_URL + '?t=' + Date.now(), { signal: ctrl.signal })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    clearTimeout(t);
+                    if (d.version && d.version !== cur) {
+                        Lampa.Storage.set('urrowstore_ver', d.version);
+                        notify('📦 Доступна версия ' + d.version + '. Обновите Lampa.');
+                    }
+                }).catch(function () {});
         } catch (e) {}
-        try {
-            var v = Lampa.Manifest.app_version || '';
-            return parseInt(String(v).replace(/\./g, '')) || 0;
-        } catch (e) {}
-        return 0;
     }
 
-    function semverToDigital(v) {
-        if (v === null || typeof v === 'undefined') return 0;
-        var s = String(v).trim();
-        if (s.indexOf('.') >= 0) {
-            var parts = s.split('.');
-            var n = '';
-            for (var i = 0; i < parts.length; i++) {
-                var p = String(parts[i]).replace(/[^0-9]/g, '');
-                n += (p || '0');
-            }
-            var r = parseInt(n);
-            return isNaN(r) ? 0 : r;
-        }
-        var nn = parseInt(s);
-        return isNaN(nn) ? 0 : nn;
-    }
-
-    function isCompatible(p) {
-        if (!p) return true;
-        var cur = lampaDigital();
-        if (!cur) return true;
-        // min_version (semver or number)
-        if (p.min_version) {
-            var m = semverToDigital(p.min_version);
-            if (m && m < 100000 && cur < m) return false;
-        }
-        if (p.min_version_digital) {
-            var md = parseInt(p.min_version_digital) || 0;
-            if (md && md < 100000 && cur < md) return false;
-        }
-        return true;
-    }
-
-    var BLACKLIST = ['lipp.xyz', 'llpp.xyz', 'scabrum.github.io', 'bylampa.github.io', 'tinyurl.com', 't.me/', '4pda.', 'teletype.in', 'yotube.com'];
-    function isBlacklisted(url) {
-        url = String(url || '').toLowerCase();
-        for (var i = 0; i < BLACKLIST.length; i++) {
-            if (url.indexOf(BLACKLIST[i]) >= 0) return true;
-        }
-        return false;
-    }
-
-    // === REGISTRY ===
-    function loadRegistry() {
-        try {
-            var r = Lampa.Storage.get(REGISTRY_KEY, {});
-            if (r && typeof r === 'object' && !Array.isArray(r)) return r;
-        } catch (e) {}
-        return {};
-    }
-    function saveRegistry(r) {
-        try { Lampa.Storage.set(REGISTRY_KEY, r || {}); } catch (e) {}
-    }
-
-    // === STATE ===
-    var State = {
-        el: null,
-        screen: 'home',
-        cat: 'all',
-        sort: 'name',
-        search: '',
-        page: 0,
-        focusNode: null,
-        busy: false,
-        catalog: null,
-        plugins: [],
-        registry: {},
-        detailPlugin: null,
-        loading: true,
-        error: null
-    };
-
-    // === CATALOG MERGE ===
-    function mergeCatalogs(pj, cj) {
-        var pList = (pj && Array.isArray(pj.plugins)) ? pj.plugins : [];
-        var cList = (cj && Array.isArray(cj.plugins)) ? cj.plugins : [];
-        var cById = {};
-        var cByUrl = {};
-        cList.forEach(function (c) {
-            if (c && c.id) cById[c.id] = c;
-            if (c && c.url) cByUrl[c.url] = c;
-        });
-        var seen = {};
-        var plugins = [];
-        pList.forEach(function (p) {
-            if (!p) return;
-            var c = cById[p.id] || cByUrl[p.url];
-            var m = {
-                id: p.id,
-                name: p.name,
-                description: p.description,
-                author: p.author,
-                version: (c && c.version) ? c.version : (p.version || '1.0.0'),
-                url: p.url,
-                icon: p.icon || '📦',
-                category: p.category || 'other',
-                tags: Array.isArray(p.tags) ? p.tags : [],
-                min_version: p.min_version || (c && c.min_version) || '3.0.0',
-                min_version_digital: (c && c.min_version_digital) ? c.min_version_digital : null,
-                max_version: p.max_version,
-                dependencies: p.dependencies,
-                permissions: p.permissions,
-                changelog: p.changelog,
-                enabled: (typeof p.enabled !== 'undefined') ? p.enabled : ((c && typeof c.enabled !== 'undefined') ? c.enabled : true),
-                checksum: (c && c.checksum) ? c.checksum : '',
-                last_checked: (c && c.last_checked) ? c.last_checked : ''
-            };
-            if (c && c.min_version && !p.min_version) m.min_version = c.min_version;
-            if (c && c.min_version_digital) m.min_version_digital = c.min_version_digital;
-            plugins.push(m);
-            seen[p.id] = true;
-            if (p.url) seen['u:' + p.url] = true;
-        });
-        cList.forEach(function (c) {
-            if (!c) return;
-            if (seen[c.id] || (c.url && seen['u:' + c.url])) return;
-            var m = {
-                id: c.id,
-                name: c.name,
-                description: c.description,
-                author: c.author,
-                version: c.version || '1.0.0',
-                url: c.url,
-                icon: c.icon || '📦',
-                category: c.category || 'other',
-                tags: Array.isArray(c.tags) ? c.tags : [],
-                min_version: c.min_version || '3.0.0',
-                min_version_digital: c.min_version_digital || null,
-                enabled: (typeof c.enabled !== 'undefined') ? c.enabled : true,
-                checksum: c.checksum || '',
-                last_checked: c.last_checked || ''
-            };
-            plugins.push(m);
-        });
-        return {
-            version: (cj && cj.version) || (pj && pj.version) || '1.0.0',
-            updated: (cj && cj.updated) || (pj && pj.updated) || '',
-            plugins: plugins
-        };
-    }
-
-    function fetchJson(url, cb) {
-        var ctrl = new AbortController();
-        var t = setTimeout(function () { ctrl.abort(); }, 15000);
-        fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { signal: ctrl.signal })
-            .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(function (d) { cb(null, d); })
-            .catch(function (e) { clearTimeout(t); cb(e, null); });
-    }
-
+    // === CATALOG ===
     function fetchCatalog(force, cb) {
         var now = Date.now();
-        var ct = parseInt(storageGet(CACHE_TIME_KEY, '0')) || 0;
-        var cached = storageGet(CACHE_KEY, null);
+        var ct = parseInt(Lampa.Storage.get(CACHE_TIME_KEY, '0')) || 0;
+        var cached = Lampa.Storage.get(CACHE_KEY, null);
         if (!force && cached && (now - ct) < CACHE_TTL) { cb(cached); return; }
-        var st = { done: 0, pj: null, cj: null };
-        function finish() {
-            if (st.done < 2) return;
-            if (st.pj || st.cj) {
-                var merged = mergeCatalogs(st.pj || { plugins: [] }, st.cj || { plugins: [] });
-                storageSet(CACHE_KEY, merged);
-                storageSet(CACHE_TIME_KEY, String(now));
-                cb(merged);
-            } else if (cached) {
-                cb(cached);
-            } else {
-                cb({ version: '0', plugins: [] });
-            }
-        }
-        fetchJson(PLUGINS_URL, function (e, d) { st.pj = d; st.done++; finish(); });
-        fetchJson(CATALOG_URL, function (e, d) { st.cj = d; st.done++; finish(); });
-    }
-
-    function checkScript(url, cb) {
-        var ctrl = new AbortController();
-        var t = setTimeout(function () { ctrl.abort(); }, 15000);
-        fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + '_t=' + Date.now(), { signal: ctrl.signal })
-            .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-            .then(function (text) {
-                if (typeof text !== 'string') return;
-                if (!/Lampa\./.test(text) && text.indexOf('window.Lampa') < 0) cb(false, 'not_lampa');
-                else cb(true, '');
-            })
-            .catch(function (e) { clearTimeout(t); cb(false, (e && e.message) || 'error'); });
-    }
-
-    // === LAMPA PLUGINS WRAPPER ===
-    function normalizeInstalled(item) {
-        if (typeof item === 'string') return { url: item, name: item, author: '', status: 1 };
-        var o = { url: item.url || item.link || '', name: item.name || '', author: item.author || '', status: (typeof item.status === 'undefined' ? 1 : item.status) };
-        return o;
-    }
-    function getInstalled() {
         try {
-            var e = Lampa.Plugins.get();
-            if (!Array.isArray(e)) e = [];
-            return e.map(normalizeInstalled);
-        } catch (x) { return []; }
-    }
-    function findInstalledRaw(url) {
-        try {
-            var list = Lampa.Plugins.get();
-            if (!Array.isArray(list)) return null;
-            for (var i = 0; i < list.length; i++) {
-                var it = list[i];
-                var u = (typeof it === 'string') ? it : (it && (it.url || it.link));
-                if (u === url) return it;
-            }
-        } catch (e) {}
-        return null;
-    }
-    function findInstalled(url) { return !!findInstalledRaw(url); }
-
-    function compareVersions(a, b) {
-        var pa = String(a || '').split('.');
-        var pb = String(b || '').split('.');
-        for (var i = 0; i < 3; i++) {
-            var x = parseInt(pa[i] || '0') || 0;
-            var y = parseInt(pb[i] || '0') || 0;
-            if (x > y) return 1;
-            if (x < y) return -1;
-        }
-        return 0;
-    }
-
-    function updateAvailable(p) {
-        if (!p) return false;
-        var reg = State.registry[p.url];
-        var inst = findInstalledRaw(p.url);
-        if (!inst || !reg) return false;
-        if (reg.version && p.version && compareVersions(p.version, reg.version) > 0) return true;
-        if (reg.checksum && p.checksum && reg.checksum !== p.checksum) return true;
-        return false;
-    }
-
-    function statusOf(p) {
-        if (!p) return 'not_installed';
-        var inst = findInstalledRaw(p.url);
-        if (!inst) {
-            if (!isCompatible(p)) return 'incompatible';
-            return 'not_installed';
-        }
-        if (inst.status === 0 || inst.status === '0') return 'installed_disabled';
-        if (updateAvailable(p)) return 'update_available';
-        var errs = [];
-        try { errs = Lampa.Plugins.errors() || []; } catch (e) {}
-        for (var i = 0; i < errs.length; i++) {
-            if (String(errs[i]).indexOf(p.url) >= 0) return 'error';
-        }
-        if (!State.registry[p.url]) return 'manual';
-        return 'installed_active';
-    }
-
-    function statusLabel(s) {
-        var map = { not_installed: 'Не установлен', installed_active: 'Активен', installed_disabled: 'Отключён', update_available: 'Есть обновление', error: 'Ошибка', incompatible: 'Несовместим', manual: 'Установлен вручную' };
-        return map[s] || s;
-    }
-
-    // === HELPERS UI ===
-    function getCategories() {
-        var set = {};
-        State.plugins.forEach(function (p) { if (p && p.category) set[p.category] = true; });
-        return Object.keys(set).sort();
-    }
-    function getCategoriesWithCounts() {
-        var counts = {};
-        State.plugins.forEach(function (p) {
-            if (!p || p.enabled === false) return;
-            var c = p.category || 'other';
-            counts[c] = (counts[c] || 0) + 1;
-        });
-        var res = [];
-        Object.keys(counts).forEach(function (c) { res.push({ name: c, count: counts[c] }); });
-        res.sort(function (a, b) { return a.name.localeCompare(b.name); });
-        return res;
-    }
-    function findPluginById(id) {
-        for (var i = 0; i < State.plugins.length; i++) {
-            if (State.plugins[i] && State.plugins[i].id === id) return State.plugins[i];
-        }
-        return null;
-    }
-    function findPluginByUrl(url) {
-        for (var i = 0; i < State.plugins.length; i++) {
-            if (State.plugins[i] && State.plugins[i].url === url) return State.plugins[i];
-        }
-        return null;
-    }
-    function sortLabel(s) {
-        if (s === 'name') return 'Название';
-        if (s === 'category') return 'Категория';
-        if (s === 'status') return 'Статус';
-        return s;
-    }
-
-    function getFilteredSorted() {
-        var q = State.search.toLowerCase();
-        var list = State.plugins.filter(function (p) {
-            if (!p) return false;
-            if (State.cat !== 'all' && p.category !== State.cat) return false;
-            if (q) {
-                var hay = (p.name + ' ' + (p.description || '') + ' ' + (p.tags || []).join(' ') + ' ' + (p.author || '')).toLowerCase();
-                if (hay.indexOf(q) < 0) return false;
-            }
-            return true;
-        });
-        list.sort(function (a, b) {
-            if (State.sort === 'name') return String(a.name || '').localeCompare(String(b.name || ''));
-            if (State.sort === 'category') return String(a.category || '').localeCompare(String(b.category || ''));
-            if (State.sort === 'status') return String(statusOf(a)).localeCompare(String(statusOf(b)));
-            return 0;
-        });
-        return list;
-    }
-
-    // === MODALS / CONFIRM ===
-    function showReloadPrompt() {
-        var prev = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content';
-        try {
-            Lampa.Modal.open({
-                title: 'Требуется перезапуск',
-                html: $('<div>').text('Изменения применятся после перезапуска Lampa.'),
-                buttons: [
-                    { name: 'Перезапустить', onSelect: function () { try { window.location.reload(); } catch (e) {} } },
-                    { name: 'Позже', onSelect: function () { Lampa.Modal.close(); Lampa.Controller.toggle(prev); } }
-                ],
-                onBack: function () { Lampa.Modal.close(); Lampa.Controller.toggle(prev); }
-            });
-        } catch (e) { Lampa.Controller.toggle(prev); }
-    }
-
-    // === INSTALL / TOGGLE / UNINSTALL / UPDATE CORE ===
-    function doInstall(p, onDone) {
-        try {
-            var raw = findInstalledRaw(p.url);
-            if (!raw) {
-                Lampa.Plugins.add({ url: p.url, name: p.name, author: p.author, status: 1 });
-            } else {
-                raw.status = 1;
-                try { Lampa.Plugins.save(); } catch (e) {}
-            }
-            State.registry[p.url] = { id: p.id, version: p.version, checksum: p.checksum, installed_at: new Date().toISOString(), source: 'urrow' };
-            saveRegistry(State.registry);
-            var errs = [];
-            try { errs = Lampa.Plugins.errors() || []; } catch (e) {}
-            var hasErr = false;
-            for (var i = 0; i < errs.length; i++) { if (String(errs[i]).indexOf(p.url) >= 0) hasErr = true; }
-            notify(p.name + (hasErr ? ' (ошибка загрузки)' : ' ✓'));
-            if (hasErr) notify('Требуется перезапуск Lampa');
-            if (onDone) onDone(!hasErr);
-        } catch (e) { logErr(e); notify('Ошибка установки'); if (onDone) onDone(false); }
-    }
-
-    function installPlugin(p, onDone) {
-        if (!p || !p.url) { notify('URL плагина не задан'); if (onDone) onDone(false); return; }
-        if (State.busy) return;
-        State.busy = true;
-        if (isBlacklisted(p.url)) { State.busy = false; notify('Источник в чёрном списке'); if (onDone) onDone(false); return; }
-        if (p.enabled === false) { State.busy = false; notify('Плагин отключён в каталоге'); if (onDone) onDone(false); return; }
-        var prev = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content';
-
-        function proceedCompat() {
-            if (!isCompatible(p)) {
-                State.busy = false;
+            var req = new Lampa.Reguest();
+            req.timeout = 15000;
+            req.silent(CATALOG_URL, function (d) {
                 try {
-                    Lampa.Modal.open({
-                        title: 'Несовместимость',
-                        html: $('<div>').text(p.name + ': требуется Lampa ' + (p.min_version || '') + ', у вас ' + (Lampa.Manifest.app_version || '')),
-                        buttons: [
-                            { name: 'Всё равно установить', onSelect: function () { Lampa.Modal.close(); State.busy = true; proceedScript(); Lampa.Controller.toggle(prev); } },
-                            { name: 'Отмена', onSelect: function () { Lampa.Modal.close(); State.busy = false; if (onDone) onDone(false); Lampa.Controller.toggle(prev); } }
-                        ],
-                        onBack: function () { Lampa.Modal.close(); State.busy = false; if (onDone) onDone(false); Lampa.Controller.toggle(prev); }
-                    });
-                } catch (e) { State.busy = false; }
+                    if (typeof d === 'string') d = JSON.parse(d);
+                    Lampa.Storage.set(CACHE_KEY, d);
+                    Lampa.Storage.set(CACHE_TIME_KEY, String(now));
+                    cb(d);
+                } catch (e) {
+                    var raw = typeof d === 'string' ? d : '';
+                    logErr('JSON parse error:', e.message, '| response (first 200):', raw.substring(0, 200));
+                    cb(cached || { version: '0', plugins: [] });
+                }
+            }, function () { cb(cached || { version: '0', plugins: [] }); });
+        } catch (e) { cb(cached || { version: '0', plugins: [] }); }
+    }
+
+    // === EXTENSIONS ===
+    function getExt() {
+        try { var e = Lampa.Storage.get('plugins', []); return Array.isArray(e) ? e : []; }
+        catch (x) { return []; }
+    }
+    function isInst(url) { return getExt().some(function (e) { return e.url === url; }); }
+
+    function ensureAgreement() {
+        try { if (!Lampa.Storage.get('agree_installation', false)) Lampa.Storage.set('agree_installation', true); } catch (e) {}
+    }
+
+    function activatePluginScript(url, name, cb) {
+        try {
+            if (document.querySelector('script[data-urrow-plugin="' + url + '"]')) { if (cb) cb(true); return; }
+            if (typeof Lampa === 'undefined') { if (cb) cb(false); return; }
+            var script = document.createElement('script');
+            script.src = url + (url.indexOf('?') > -1 ? '&' : '?') + '_t=' + Date.now();
+            script.setAttribute('data-urrow-plugin', url);
+            script.onload = function () { log('Активирован:', name); if (cb) cb(true); };
+            script.onerror = function () { logErr('Ошибка загрузки:', name); if (cb) cb(false); };
+            document.body.appendChild(script);
+        } catch (e) { if (cb) cb(false); }
+    }
+
+    function installPlugin(p, cb) {
+        ensureAgreement();
+        try {
+            if (!p.url) {
+                notify('URL плагина не задан');
+                if (cb) cb();
                 return;
             }
-            proceedScript();
-        }
-        function proceedScript() {
-            checkScript(p.url, function (ok, msg) {
-                if (!ok) { State.busy = false; notify('Скрипт не прошёл проверку: ' + msg); if (onDone) onDone(false); return; }
-                try {
-                    Lampa.Modal.open({
-                        title: 'Установка',
-                        html: $('<div>').text('Установить «' + p.name + '» от ' + (p.author || 'неизвестного автора') + '?'),
-                        buttons: [
-                            { name: 'Установить', onSelect: function () { Lampa.Modal.close(); doInstall(p, function (success) { State.busy = false; if (onDone) onDone(success); renderCurrent(); }); Lampa.Controller.toggle(prev); } },
-                            { name: 'Отмена', onSelect: function () { Lampa.Modal.close(); State.busy = false; if (onDone) onDone(false); Lampa.Controller.toggle(prev); } }
-                        ],
-                        onBack: function () { Lampa.Modal.close(); State.busy = false; if (onDone) onDone(false); Lampa.Controller.toggle(prev); }
-                    });
-                } catch (e) { State.busy = false; }
-            });
-        }
-        var isHttps = /^https:\/\//i.test(p.url);
-        if (!isHttps) {
-            State.busy = false;
-            try {
-                Lampa.Modal.open({
-                    title: 'Небезопасный источник',
-                    html: $('<div>').text('URL использует HTTP. Продолжить установку?'),
-                    buttons: [
-                        { name: 'Продолжить', onSelect: function () { Lampa.Modal.close(); State.busy = true; proceedCompat(); Lampa.Controller.toggle(prev); } },
-                        { name: 'Отмена', onSelect: function () { Lampa.Modal.close(); State.busy = false; if (onDone) onDone(false); Lampa.Controller.toggle(prev); } }
+            var curVer = getVer();
+            var minVer = parseInt(p.min_version) || 0;
+            var incompatible = minVer && curVer < minVer;
+            if (incompatible) {
+                var warnMsg = '⚠ ' + p.name + ': требуется v' + minVer + '+, у вас v' + curVer;
+                var enabledIncompat = 'content';
+                try { enabledIncompat = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content'; } catch (e) {}
+                Lampa.Select.show({
+                    title: 'Несовместимость',
+                    items: [
+                        { title: 'Всё равно установить', onSelect: function () { Lampa.Controller.toggle(enabledIncompat); doInstall(p, cb); } },
+                        { title: 'Отмена', onSelect: function () { Lampa.Controller.toggle(enabledIncompat); if (cb) cb(); } }
                     ],
-                    onBack: function () { Lampa.Modal.close(); State.busy = false; if (onDone) onDone(false); Lampa.Controller.toggle(prev); }
+                    onBack: function () { Lampa.Controller.toggle(enabledIncompat); }
                 });
-            } catch (e) { State.busy = false; }
-        } else {
-            proceedCompat();
-        }
-    }
-
-    function togglePlugin(p, enable, onDone) {
-        if (!p || !p.url) { if (onDone) onDone(false); return; }
-        var raw = findInstalledRaw(p.url);
-        if (!raw) { notify('Плагин не установлен'); if (onDone) onDone(false); return; }
-        raw.status = enable ? 1 : 0;
-        try { Lampa.Plugins.save(); } catch (e) {}
-        if (!State.registry[p.url]) State.registry[p.url] = { id: p.id, version: p.version, checksum: p.checksum, installed_at: new Date().toISOString(), source: 'urrow' };
-        State.registry[p.url].status = raw.status;
-        saveRegistry(State.registry);
-        notify((enable ? 'Включён' : 'Отключён') + ': ' + p.name + '. Требуется перезапуск.');
-        showReloadPrompt();
-        if (onDone) onDone(true);
-        renderCurrent();
-    }
-
-    function uninstallPlugin(p, onDone) {
-        if (!p || !p.url) { if (onDone) onDone(false); return; }
-        var prev = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content';
-        try {
-            Lampa.Modal.open({
-                title: 'Удаление',
-                html: $('<div>').text('Удалить «' + p.name + '»? Настройки плагина сохранятся.'),
-                buttons: [
-                    {
-                        name: 'Удалить', onSelect: function () {
-                            Lampa.Modal.close();
-                            try {
-                                var raw = findInstalledRaw(p.url);
-                                if (raw && Lampa.Plugins && Lampa.Plugins.remove) Lampa.Plugins.remove(raw);
-                                else if (Lampa.Plugins && Lampa.Plugins.remove) Lampa.Plugins.remove({ url: p.url });
-                            } catch (e) {}
-                            try { var s = document.querySelector('script[data-urrow-plugin="' + p.url + '"]'); if (s) s.remove(); } catch (e) {}
-                            if (State.registry[p.url]) delete State.registry[p.url];
-                            saveRegistry(State.registry);
-                            notify(p.name + ' удалён. Требуется перезапуск.');
-                            showReloadPrompt();
-                            if (onDone) onDone(true);
-                            renderCurrent();
-                            Lampa.Controller.toggle(prev);
-                        }
-                    },
-                    { name: 'Отмена', onSelect: function () { Lampa.Modal.close(); if (onDone) onDone(false); Lampa.Controller.toggle(prev); } }
-                ],
-                onBack: function () { Lampa.Modal.close(); if (onDone) onDone(false); Lampa.Controller.toggle(prev); }
-            });
-        } catch (e) { if (onDone) onDone(false); }
-    }
-
-    function updatePluginCore(p, cb) {
-        if (!p || !p.url) { if (cb) cb(false); return; }
-        try {
-            var raw = findInstalledRaw(p.url);
-            if (raw && Lampa.Plugins && Lampa.Plugins.remove) Lampa.Plugins.remove(raw);
-            try { var s = document.querySelector('script[data-urrow-plugin="' + p.url + '"]'); if (s) s.remove(); } catch (e) {}
-        } catch (e) {}
-        try { Lampa.Plugins.add({ url: p.url, name: p.name, author: p.author, status: 1 }); } catch (e) {}
-        State.registry[p.url] = { id: p.id, version: p.version, checksum: p.checksum, installed_at: new Date().toISOString(), source: 'urrow' };
-        saveRegistry(State.registry);
-        notify(p.name + ' обновлён. Требуется перезапуск.');
-        if (cb) cb(true);
-    }
-
-    function updatePlugin(p, onDone) {
-        if (!p || !p.url) { if (onDone) onDone(false); return; }
-        var prev = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content';
-        try {
-            Lampa.Modal.open({
-                title: 'Обновление',
-                html: $('<div>').text('Обновить «' + p.name + '» до v' + p.version + '?'),
-                buttons: [
-                    { name: 'Обновить', onSelect: function () { Lampa.Modal.close(); updatePluginCore(p, function () { showReloadPrompt(); if (onDone) onDone(true); renderCurrent(); }); Lampa.Controller.toggle(prev); } },
-                    { name: 'Отмена', onSelect: function () { Lampa.Modal.close(); if (onDone) onDone(false); Lampa.Controller.toggle(prev); } }
-                ],
-                onBack: function () { Lampa.Modal.close(); if (onDone) onDone(false); Lampa.Controller.toggle(prev); }
-            });
-        } catch (e) { if (onDone) onDone(false); }
-    }
-
-    function updateAll(list, onDone) {
-        if (!Array.isArray(list) || !list.length) { if (onDone) onDone(); return; }
-        var i = 0, total = list.length;
-        function next() {
-            if (i >= total) { notify('Обновления завершены'); if (onDone) onDone(); renderCurrent(); return; }
-            var p = list[i++];
-            notify('Обновление ' + i + '/' + total + ': ' + p.name);
-            updatePluginCore(p, function () { next(); });
-        }
-        next();
-    }
-
-    function checkUpdates() {
-        fetchCatalog(true, function (c) {
-            State.catalog = c;
-            State.plugins = c.plugins || [];
-            State.loading = false;
-            State.error = null;
-            renderCurrent();
-            var n = State.plugins.filter(function (p) { return statusOf(p) === 'update_available'; }).length;
-            notify(n ? ('Доступно обновлений: ' + n) : 'Обновлений нет');
-        });
-    }
-
-    // === RENDERING ===
-    function renderSidebar() {
-        var items = [
-            { id: 'home', label: 'Главная', icon: '🏠' },
-            { id: 'catalog', label: 'Каталог', icon: '🗂' },
-            { id: 'installed', label: 'Установленные', icon: '📦' },
-            { id: 'updates', label: 'Обновления', icon: '⬆' },
-            { id: 'categories', label: 'Категории', icon: '🏷' },
-            { id: 'settings', label: 'Настройки', icon: '⚙' }
-        ];
-        var h = '<aside class="us-sidebar">';
-        items.forEach(function (it) {
-            var on = (State.screen === it.id) || (State.screen === 'detail' && it.id === 'catalog');
-            h += '<div class="selector us-nav' + (on ? ' us-nav--on' : '') + '" data-screen="' + esc(it.id) + '">';
-            h += '<span class="us-nav__ico">' + esc(it.icon) + '</span>';
-            h += '<span class="us-nav__lbl">' + esc(it.label) + '</span>';
-            h += '</div>';
-        });
-        h += '</aside>';
-        return h;
-    }
-
-    function cardGrid(list) {
-        if (!list || !list.length) return '';
-        var h = '<div class="us-grid">';
-        list.forEach(function (p) {
-            var st = statusOf(p);
-            h += '<div class="selector us-card" data-pid="' + esc(p.id) + '">';
-            h += '<div class="us-card__icon">' + esc(p.icon || '📦') + '</div>';
-            h += '<div class="us-card__body">';
-            h += '<div class="us-card__name">' + esc(p.name) + '</div>';
-            h += '<div class="us-card__meta">' + esc(p.author || '') + ' · v' + esc(p.version || '') + '</div>';
-            h += '<div class="us-card__desc">' + esc(p.description || '') + '</div>';
-            h += '<div class="us-card__foot">';
-            h += '<span class="us-status us-status--' + esc(st) + '">' + esc(statusLabel(st)) + '</span>';
-            if (p.category) h += '<span class="us-tag">' + esc(p.category) + '</span>';
-            h += '</div></div></div>';
-        });
-        h += '</div>';
-        return h;
-    }
-
-    function renderHome() {
-        var installed = getInstalled().length;
-        var updates = State.plugins.filter(function (p) { return statusOf(p) === 'update_available'; }).length;
-        var recent = State.plugins.slice(0, 6);
-        var h = '<div class="us-screen">';
-        h += '<h1 class="us-title">URROW Store</h1>';
-        h += '<p class="us-sub">Менеджер плагинов для Lampa</p>';
-        h += '<div class="us-stats">';
-        h += '<div class="us-stat"><span class="us-stat__v">' + installed + '</span> установлено</div>';
-        h += '<div class="us-stat"><span class="us-stat__v">' + updates + '</span> обновлений</div>';
-        h += '<div class="us-stat"><span class="us-stat__v">' + State.plugins.length + '</span> в каталоге</div>';
-        h += '</div>';
-        h += '<div class="us-actions">';
-        h += '<div class="selector us-btn" data-screen="catalog">Открыть каталог</div>';
-        h += '<div class="selector us-btn us-btn--ghost" data-do="check-updates">Проверить обновления</div>';
-        h += '</div>';
-        h += '<h2 class="us-h2">Рекомендуемые</h2>';
-        h += cardGrid(recent);
-        h += '<div class="us-sys">';
-        h += '<div>Версия Lampa: ' + esc(Lampa.Manifest.app_version || '') + ' (' + lampaDigital() + ')</div>';
-        h += '<div>Каталог: v' + esc(State.catalog ? State.catalog.version : '') + ' · обновлён ' + esc(State.catalog ? State.catalog.updated : '') + '</div>';
-        h += '</div>';
-        h += '</div>';
-        return h;
-    }
-
-    function renderCatalog() {
-        var filtered = getFilteredSorted();
-        var perPage = 24;
-        var page = State.page || 0;
-        var total = filtered.length;
-        var pages = Math.max(1, Math.ceil(total / perPage));
-        if (page > pages - 1) page = pages - 1;
-        var list = filtered.slice(page * perPage, (page + 1) * perPage);
-        var h = '<div class="us-screen">';
-        h += '<div class="us-toolbar">';
-        h += '<div class="selector us-btn" data-do="search">🔍 Поиск' + (State.search ? ': ' + esc(State.search) : '') + '</div>';
-        h += '<div class="selector us-btn us-btn--ghost" data-do="sort">Сортировка: ' + esc(sortLabel(State.sort)) + '</div>';
-        h += '</div>';
-        h += '<div class="us-tabs">';
-        h += '<div class="selector us-tab' + (State.cat === 'all' ? ' us-tab--on' : '') + '" data-cat="all">Все</div>';
-        getCategories().forEach(function (c) {
-            h += '<div class="selector us-tab' + (State.cat === c ? ' us-tab--on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</div>';
-        });
-        h += '</div>';
-        if (State.loading) {
-            h += '<div class="us-load"><div class="us-spin"></div><div>Загрузка каталога…</div></div>';
-        } else if (State.error) {
-            h += '<div class="us-error">Ошибка загрузки каталога<div class="selector us-btn" data-do="retry">Повторить</div></div>';
-        } else if (!list.length) {
-            h += '<div class="us-empty">Ничего не найдено</div>';
-        } else {
-            h += cardGrid(list);
-        }
-        if (page < pages - 1) h += '<div class="selector us-more" data-do="more">Показать ещё (' + (total - (page + 1) * perPage) + ')</div>';
-        h += '</div>';
-        return h;
-    }
-
-    function renderInstalled() {
-        // installed = Lampa plugins merged with catalog metadata
-        var inst = getInstalled();
-        var list = [];
-        inst.forEach(function (ip) {
-            var p = findPluginByUrl(ip.url);
-            if (!p) {
-                p = { id: ip.url, name: ip.name || ip.url, description: '', author: ip.author || '', version: '?', url: ip.url, icon: '📦', category: 'other', tags: [], min_version: '3.0.0', enabled: true, checksum: '', last_checked: '' };
+                notify(warnMsg);
+                return;
             }
-            list.push(p);
-        });
-        var h = '<div class="us-screen">';
-        h += '<h1 class="us-title">Установленные</h1>';
-        if (!list.length) {
-            h += '<div class="us-empty">Нет установленных плагинов</div>';
-        } else {
-            h += cardGrid(list);
-            h += '<div class="us-hint">Действия — на странице плагина (Enter)</div>';
-        }
-        h += '</div>';
-        return h;
+            doInstall(p, cb);
+        } catch (e) { notify('Ошибка'); if (cb) cb(); }
     }
 
-    function renderUpdates() {
-        var list = State.plugins.filter(function (p) { return statusOf(p) === 'update_available'; });
-        var h = '<div class="us-screen">';
-        h += '<h1 class="us-title">Обновления</h1>';
-        if (!list.length) {
-            h += '<div class="us-empty">Нет доступных обновлений</div>';
-        } else {
-            h += '<div class="us-actions"><div class="selector us-btn" data-do="update-all">Обновить всё (' + list.length + ')</div></div>';
-            h += cardGrid(list);
-        }
-        h += '</div>';
-        return h;
-    }
-
-    function renderCategories() {
-        var cats = getCategoriesWithCounts();
-        var h = '<div class="us-screen">';
-        h += '<h1 class="us-title">Категории</h1>';
-        h += '<div class="us-catgrid">';
-        cats.forEach(function (c) {
-            h += '<div class="selector us-catcard" data-cat="' + esc(c.name) + '">';
-            h += '<div class="us-catcard__name">' + esc(c.name) + '</div>';
-            h += '<div class="us-catcard__count">' + c.count + ' плагинов</div>';
-            h += '</div>';
-        });
-        h += '</div>';
-        h += '</div>';
-        return h;
-    }
-
-    function renderSettings() {
-        var h = '<div class="us-screen">';
-        h += '<h1 class="us-title">Настройки</h1>';
-        h += '<div class="us-settings">';
-        h += '<div class="us-setting"><div class="us-setting__label">Версия менеджера</div><div class="us-setting__value">' + esc(STORE_VERSION) + '</div></div>';
-        h += '<div class="us-setting"><div class="us-setting__label">Версия Lampa</div><div class="us-setting__value">' + esc(Lampa.Manifest.app_version || '') + ' (' + lampaDigital() + ')</div></div>';
-        h += '<div class="us-setting"><div class="us-setting__label">Кэш каталога</div><div class="selector us-btn" data-do="clear-cache">Очистить кэш</div></div>';
-        h += '<div class="us-setting"><div class="us-setting__label">Перезагрузка</div><div class="selector us-btn" data-do="reload">Перезагрузить страницу</div></div>';
-        h += '</div>';
-        h += '</div>';
-        return h;
-    }
-
-    function renderDetail() {
-        var p = State.detailPlugin;
-        if (!p) { State.screen = 'catalog'; return renderCatalog(); }
-        var st = statusOf(p);
-        var inst = findInstalledRaw(p.url);
-        var h = '<div class="us-screen us-detail">';
-        h += '<div class="selector us-btn us-btn--ghost" data-do="back">← Назад</div>';
-        h += '<div class="us-detail__head">';
-        h += '<div class="us-detail__icon">' + esc(p.icon || '📦') + '</div>';
-        h += '<div>';
-        h += '<h1 class="us-title">' + esc(p.name) + '</h1>';
-        h += '<div class="us-detail__meta">' + esc(p.author || '') + ' · v' + esc(p.version || '') + ' · ' + esc(p.category || '') + '</div>';
-        h += '<div class="us-status us-status--' + esc(st) + '">' + esc(statusLabel(st)) + '</div>';
-        h += '</div></div>';
-        h += '<p class="us-detail__desc">' + esc(p.description || '') + '</p>';
-        if (p.tags && p.tags.length) {
-            h += '<div class="us-tags">' + p.tags.map(function (t) { return '<span class="us-tag">' + esc(t) + '</span>'; }).join('') + '</div>';
-        }
-        h += '<div class="us-detail__info">';
-        h += '<div>Мин. версия Lampa: ' + esc(p.min_version || '—') + ' (digital ' + (p.min_version_digital || '—') + ')</div>';
-        h += '<div>Совместимость: ' + (isCompatible(p) ? 'да' : 'нет') + '</div>';
-        h += '<div>HTTPS: ' + (/^https:\/\//i.test(p.url) ? 'да' : 'нет (HTTP)') + '</div>';
-        if (p.checksum) h += '<div>Checksum: ' + esc(p.checksum.substring(0, 12)) + '…</div>';
-        if (p.last_checked) h += '<div>Проверен: ' + esc(p.last_checked) + '</div>';
-        if (State.registry[p.url]) h += '<div>Установлен: ' + esc(State.registry[p.url].installed_at) + '</div>';
-        h += '</div>';
-        h += '<div class="us-actions">';
-        if (st === 'not_installed' || st === 'incompatible') {
-            h += '<div class="selector us-btn" data-do="install">Установить</div>';
-        }
-        if (st === 'installed_disabled') {
-            h += '<div class="selector us-btn" data-do="enable">Включить</div>';
-        }
-        if (st === 'installed_active' || st === 'manual' || st === 'error') {
-            h += '<div class="selector us-btn us-btn--ghost" data-do="disable">Отключить</div>';
-        }
-        if (st === 'update_available') {
-            h += '<div class="selector us-btn" data-do="update">Обновить</div>';
-        }
-        if (inst) {
-            h += '<div class="selector us-btn us-btn--danger" data-do="uninstall">Удалить</div>';
-        }
-        h += '</div>';
-        h += '</div>';
-        return h;
-    }
-
-    function renderCurrent() {
-        if (!State.el) return;
-        var h = '<div class="us-layout">';
-        h += renderSidebar();
-        h += '<div class="us-main">';
-        if (State.screen === 'home') h += renderHome();
-        else if (State.screen === 'catalog') h += renderCatalog();
-        else if (State.screen === 'installed') h += renderInstalled();
-        else if (State.screen === 'updates') h += renderUpdates();
-        else if (State.screen === 'categories') h += renderCategories();
-        else if (State.screen === 'settings') h += renderSettings();
-        else if (State.screen === 'detail') h += renderDetail();
-        else h += renderHome();
-        h += '</div></div>';
-        State.el.innerHTML = h;
-        bindEvents();
-    }
-
-    function bindEvents() {
-        if (!State.el) return;
-        State.el.querySelectorAll('[data-screen]').forEach(function (el) {
-            el.addEventListener('hover:enter', function () {
-                var sc = el.getAttribute('data-screen');
-                if (sc) { State.screen = sc; State.page = 0; if (sc !== 'detail') State.detailPlugin = null; renderCurrent(); }
-            });
-        });
-        State.el.querySelectorAll('.us-card').forEach(function (card) {
-            card.addEventListener('hover:enter', function () {
-                var pid = card.getAttribute('data-pid');
-                var p = findPluginById(pid);
-                if (p) { State.detailPlugin = p; State.screen = 'detail'; renderCurrent(); }
-            });
-        });
-        State.el.querySelectorAll('.us-catcard').forEach(function (card) {
-            card.addEventListener('hover:enter', function () {
-                var c = card.getAttribute('data-cat');
-                if (c) { State.cat = c; State.screen = 'catalog'; State.page = 0; renderCurrent(); }
-            });
-        });
-        State.el.querySelectorAll('[data-cat]').forEach(function (b) {
-            // only tabs, not catcards (handled above); guard
-            if (b.classList.contains('us-tab')) {
-                b.addEventListener('hover:enter', function () {
-                    State.cat = b.getAttribute('data-cat');
-                    State.page = 0;
-                    renderCurrent();
-                });
-            }
-        });
-        State.el.querySelectorAll('[data-do]').forEach(function (b) {
-            b.addEventListener('hover:enter', function () {
-                var d = b.getAttribute('data-do');
-                handleDo(d);
-            });
-        });
-        State.el.querySelectorAll('[data-action]').forEach(function (b) {
-            b.addEventListener('hover:enter', function () {
-                handleAction(b.getAttribute('data-action'));
-            });
-        });
-        State.el.querySelectorAll('.selector').forEach(function (s) {
-            s.addEventListener('hover:focus', function () {
-                State.focusNode = s;
-                try { s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
-            });
-        });
-    }
-
-    function handleDo(d) {
-        if (d === 'search') openSearch();
-        else if (d === 'sort') openSort();
-        else if (d === 'more') { State.page++; renderCurrent(); }
-        else if (d === 'retry') { State.error = null; State.loading = true; renderCurrent(); fetchCatalog(true, onCatalog); }
-        else if (d === 'check-updates') checkUpdates();
-        else if (d === 'update-all') {
-            var list = State.plugins.filter(function (p) { return statusOf(p) === 'update_available'; });
-            updateAll(list, function () { renderCurrent(); });
-        }
-        else if (d === 'clear-cache') clearCache();
-        else if (d === 'reload') { try { window.location.reload(); } catch (e) {} }
-        else if (d === 'back') { State.screen = 'catalog'; State.detailPlugin = null; renderCurrent(); }
-        else if (d === 'install') {
-            var p = State.detailPlugin;
-            if (p) installPlugin(p, function () { renderCurrent(); });
-        }
-        else if (d === 'uninstall') {
-            var p2 = State.detailPlugin;
-            if (p2) uninstallPlugin(p2, function () { State.screen = 'catalog'; State.detailPlugin = null; renderCurrent(); });
-        }
-        else if (d === 'enable') {
-            var p3 = State.detailPlugin;
-            if (p3) togglePlugin(p3, true, function () { renderCurrent(); });
-        }
-        else if (d === 'disable') {
-            var p4 = State.detailPlugin;
-            if (p4) togglePlugin(p4, false, function () { renderCurrent(); });
-        }
-        else if (d === 'update') {
-            var p5 = State.detailPlugin;
-            if (p5) updatePlugin(p5, function () { renderCurrent(); });
-        }
-    }
-    function handleAction(a) { handleDo(a); }
-
-    function openSearch() {
-        var prev = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content';
+    function doInstall(p, cb) {
         try {
-            Lampa.Input.edit({ title: 'Поиск', value: State.search }, function (val) {
-                State.search = val || '';
-                State.page = 0;
-                renderCurrent();
-            });
-        } catch (e) { Lampa.Controller.toggle(prev); }
-    }
-
-    function openSort() {
-        var prev = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content';
-        var items = [
-            { title: 'По названию', onSelect: function () { State.sort = 'name'; renderCurrent(); Lampa.Controller.toggle(prev); } },
-            { title: 'По категории', onSelect: function () { State.sort = 'category'; renderCurrent(); Lampa.Controller.toggle(prev); } },
-            { title: 'По статусу', onSelect: function () { State.sort = 'status'; renderCurrent(); Lampa.Controller.toggle(prev); } }
-        ];
-        try { Lampa.Select.show({ title: 'Сортировка', items: items, onBack: function () { Lampa.Controller.toggle(prev); } }); }
-        catch (e) { Lampa.Controller.toggle(prev); }
-    }
-
-    function clearCache() {
-        try { Lampa.Storage.erase(CACHE_KEY); Lampa.Storage.erase(CACHE_TIME_KEY); } catch (e) {}
-        State.catalog = null; State.plugins = []; State.loading = true; State.error = null;
-        notify('Кэш очищен');
-        fetchCatalog(true, onCatalog);
-    }
-
-    function onCatalog(c) {
-        State.catalog = c || { version: '0', plugins: [] };
-        State.plugins = (c && Array.isArray(c.plugins)) ? c.plugins : [];
-        State.loading = false;
-        State.error = (State.plugins.length === 0) ? 'empty' : null;
-        State.registry = loadRegistry();
-        // sync registry with installed: add manual
-        var inst = getInstalled();
-        inst.forEach(function (ip) {
-            if (!State.registry[ip.url]) {
-                // leave unregistered (manual) — registry only for urrow installs
+            var ext = getExt();
+            if (!ext.some(function (e) { return e.url === p.url; })) {
+                ext.push({ url: p.url, name: p.name, author: p.author, status: 1 });
+                Lampa.Storage.set('plugins', ext);
             }
-        });
-        renderCurrent();
+            activatePluginScript(p.url, p.name, function (ok) {
+                notify(ok ? p.name + ' ✓' : p.name + ' (перезагрузите)');
+                if (cb) cb();
+            });
+        } catch (e) { notify('Ошибка'); if (cb) cb(); }
+    }
+
+    function uninstallPlugin(p, cb) {
+        try {
+            Lampa.Storage.set('plugins', getExt().filter(function (e) { return e.url !== p.url; }));
+            if (Lampa.Plugins && Lampa.Plugins.remove) Lampa.Plugins.remove({ url: p.url });
+            var oldScript = document.querySelector('script[data-urrow-plugin="' + p.url + '"]');
+            if (oldScript) oldScript.remove();
+            notify(p.name + ' удалён');
+            if (cb) cb();
+        } catch (e) { if (cb) cb(); }
     }
 
     // === COMPONENT ===
     function UrrowStoreComp(obj) {
         var self = this;
         var el = null;
-        var _registered = false;
+        var state = { all: [], cat: 'all', page: 0, catalog: null, focus: null };
+        var _contentRegistered = false;
 
         self.create = function () {
             injectCSS();
             el = document.createElement('div');
-            el.className = 'us-root';
-            State.el = el;
-            State.loading = true;
-            State.screen = 'home';
-            State.registry = loadRegistry();
-            el.innerHTML = '<div class="us-load"><div class="us-spin"></div><div>Загрузка…</div></div>';
-            fetchCatalog(false, onCatalog);
+            el.className = 'us';
+            el.innerHTML = '<div class="us-load"><div class="us-spin"></div></div>';
+            fetchCatalog(false, function (c) {
+                state.catalog = c;
+                state.all = c.plugins || [];
+                self.renderList();
+            });
             return el;
         };
+
         self.render = function () { return el; };
 
         function visibleSelectors() {
@@ -969,7 +185,7 @@
             try {
                 var items = visibleSelectors();
                 if (!items.length) return;
-                var cur = State.focusNode;
+                var cur = state.focus;
                 if (!cur || items.indexOf(cur) === -1) {
                     var f = el.querySelector('.selector.focus');
                     if (f && items.indexOf(f) !== -1) cur = f;
@@ -996,7 +212,7 @@
                         var target = cands[0].el;
                         Lampa.Controller.collectionSet(el);
                         Lampa.Controller.collectionFocus(target, el);
-                        State.focusNode = target;
+                        state.focus = target;
                         return;
                     }
                     if (dir === 'left') {
@@ -1022,7 +238,7 @@
                     var target2 = pool[0].el;
                     Lampa.Controller.collectionSet(el);
                     Lampa.Controller.collectionFocus(target2, el);
-                    State.focusNode = target2;
+                    state.focus = target2;
                     return;
                 }
                 if (dir === 'up') {
@@ -1037,10 +253,10 @@
                 if (!el) return;
                 Lampa.Controller.collectionSet(el);
                 var items = visibleSelectors();
-                var target = (State.focusNode && items.indexOf(State.focusNode) !== -1) ? State.focusNode : (items.length ? items[0] : null);
+                var target = (state.focus && items.indexOf(state.focus) !== -1) ? state.focus : (items.length ? items[0] : null);
                 if (target) {
                     Lampa.Controller.collectionFocus(target, el);
-                    State.focusNode = target;
+                    state.focus = target;
                 }
             } catch (e) {}
         }
@@ -1048,7 +264,7 @@
         self.start = function () {
             if (!el) return;
             try {
-                if (!_registered) {
+                if (!_contentRegistered) {
                     Lampa.Controller.add('content', {
                         link: self,
                         toggle: contentToggle,
@@ -1058,73 +274,239 @@
                         down: function () { moveFocus('down'); },
                         back: self.back
                     });
-                    _registered = true;
+                    _contentRegistered = true;
                 }
                 Lampa.Controller.toggle('content');
                 var items = visibleSelectors();
                 if (items.length) {
                     Lampa.Controller.collectionSet(el);
-                    var target = (State.focusNode && items.indexOf(State.focusNode) !== -1) ? State.focusNode : items[0];
+                    var target = (state.focus && items.indexOf(state.focus) !== -1) ? state.focus : items[0];
                     Lampa.Controller.collectionFocus(target, el);
-                    State.focusNode = target;
+                    state.focus = target;
                 }
             } catch (e) {}
         };
+
         self.back = function () {
             try { Lampa.Activity.backward(); } catch (e) {}
             return true;
         };
         self.destroy = function () {
-            try { if (el) $(el).remove(); } catch (e) {}
-            try { if (Lampa.Select && Lampa.Select.close) Lampa.Select.close(); } catch (e) {}
-            try { if (Lampa.Modal && Lampa.Modal.closeAll) Lampa.Modal.closeAll(); } catch (e) {}
-            State.el = null;
+            try {
+                if (el) $(el).remove();
+                closeOverlay();
+                if (Lampa.Select && Lampa.Select.close) Lampa.Select.close();
+            } catch (e) {}
             el = null;
+        };
+
+        self.filtered = function () {
+            return state.all.filter(function (p) {
+                return (state.cat === 'all' || p.category === state.cat) && p.enabled !== false;
+            });
+        };
+
+        self.renderList = function () {
+            var f = self.filtered();
+            var ext = getExt();
+            var page = state.page;
+            var PER_PAGE = 20;
+            var total = f.length;
+            var pages = Math.ceil(total / PER_PAGE);
+            var shown = f.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+            var h = '';
+
+            h += '<div class="selector us-b us-b--p" data-do="refresh">↻ Каталог</div>';
+            h += '<div class="selector us-b us-b--s" data-do="check">✓ Проверить</div>';
+
+            var cats = {};
+            state.all.forEach(function (p) { if (p.enabled !== false) cats[p.category] = (cats[p.category] || 0) + 1; });
+            var catNames = { system:'Система', content:'Контент', online:'Онлайн', ui:'Интерфейс', utility:'Утилиты', ai:'ИИ', music:'Музыка', other:'Прочее' };
+            h += '<div class="selector us-tab ' + (state.cat === 'all' ? 'us-tab--on' : '') + '" data-cat="all">Все</div>';
+            Object.keys(cats).forEach(function (c) {
+                h += '<div class="selector us-tab ' + (state.cat === c ? 'us-tab--on' : '') + '" data-cat="' + c + '">' + (catNames[c] || c) + '</div>';
+            });
+
+            shown.forEach(function (p) {
+                var inst = isInst(p.url);
+                var cls = 'us-card selector' + (inst ? ' us-card--in' : '');
+                var badge = p.enabled === false ? '<span class="us-card__badge us-card__badge--br">✗</span>'
+                    : inst ? '<span class="us-card__badge us-card__badge--ok">✓</span>'
+                    : '<span class="us-card__badge us-card__badge--old">+</span>';
+
+                h += '<div class="' + cls + '" data-pid="' + p.id + '">';
+                h += '<div class="us-card__info">';
+                h += '<div class="us-card__name">' + p.name + '</div>';
+                h += '<div class="us-card__desc">' + p.description + '</div>';
+                h += '</div>';
+                h += badge;
+                h += '</div>';
+            });
+
+            if (page < pages - 1) h += '<div class="us-more selector" data-do="more">Показать ещё (' + (total - (page + 1) * 20) + ')</div>';
+            if (!total) h += '<div class="us-empty">Ничего не найдено</div>';
+
+            if (!el) return;
+            state.focus = null;
+            el.innerHTML = h;
+            self.bind();
+            self.start();
+        };
+
+        self.bind = function () {
+            if (!el) return;
+            var i, nodes;
+            nodes = el.querySelectorAll('.selector');
+            for (i = 0; i < nodes.length; i++) {
+                (function (s) {
+                    s.addEventListener('hover:focus', function () {
+                        state.focus = s;
+                        try { s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+                    });
+                })(nodes[i]);
+            }
+
+            nodes = el.querySelectorAll('.us-card');
+            for (i = 0; i < nodes.length; i++) {
+                (function (card) {
+                    card.addEventListener('hover:enter', function () {
+                        var pid = card.getAttribute('data-pid');
+                        var p = null;
+                        for (var k = 0; k < state.all.length; k++) {
+                            if (state.all[k].id === pid) { p = state.all[k]; break; }
+                        }
+                        if (p) self.showActions(p, isInst(p.url));
+                    });
+                })(nodes[i]);
+            }
+
+            nodes = el.querySelectorAll('[data-cat]');
+            for (i = 0; i < nodes.length; i++) {
+                (function (b) {
+                    b.addEventListener('hover:enter', function () {
+                        state.cat = b.getAttribute('data-cat');
+                        state.page = 0;
+                        setTimeout(function () { self.renderList(); }, 50);
+                    });
+                })(nodes[i]);
+            }
+
+            nodes = el.querySelectorAll('[data-do="more"]');
+            for (i = 0; i < nodes.length; i++) {
+                (function (b) {
+                    b.addEventListener('hover:enter', function () {
+                        state.page++;
+                        setTimeout(function () { self.renderList(); }, 50);
+                    });
+                })(nodes[i]);
+            }
+
+            nodes = el.querySelectorAll('[data-do="refresh"]');
+            for (i = 0; i < nodes.length; i++) {
+                (function (b) {
+                    b.addEventListener('hover:enter', function () {
+                        fetchCatalog(true, function (c) {
+                            state.catalog = c; state.all = c.plugins || [];
+                            notify('Каталог обновлён');
+                            self.renderList();
+                        });
+                    });
+                })(nodes[i]);
+            }
+
+            nodes = el.querySelectorAll('[data-do="check"]');
+            for (i = 0; i < nodes.length; i++) {
+                (function (b) {
+                    b.addEventListener('hover:enter', function () {
+                        var br = state.all.filter(function (p) { return p.enabled === false; }).length;
+                        notify(br ? 'Отключённых: ' + br : '✓ Все ок');
+                        self.start();
+                    });
+                })(nodes[i]);
+            }
+        };
+
+        self.showActions = function (p, inst) {
+            var enabled = 'content';
+            try { enabled = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content'; } catch (e) {}
+
+            var items = inst
+                ? [{ title: 'Удалить', onSelect: function () {
+                    Lampa.Controller.toggle(enabled);
+                    uninstallPlugin(p, function () { self.renderList(); });
+                } }]
+                : [{ title: 'Установить', onSelect: function () {
+                    Lampa.Controller.toggle(enabled);
+                    installPlugin(p, function () { self.renderList(); });
+                } }];
+
+            Lampa.Select.show({
+                title: p.name,
+                items: items,
+                onBack: function () { Lampa.Controller.toggle(enabled); }
+            });
         };
     }
 
-    // === AUTO-UPDATE ===
-    function checkUpdate() {
-        try {
-            var cur = Lampa.Storage.get('urrowstore_ver', STORE_VERSION);
-            var ctrl = new AbortController();
-            var t = setTimeout(function () { ctrl.abort(); }, 5000);
-            fetch(VERSION_URL + '?t=' + Date.now(), { signal: ctrl.signal })
-                .then(function (r) { return r.json(); })
-                .then(function (d) {
-                    clearTimeout(t);
-                    if (d && d.version && d.version !== cur) {
-                        Lampa.Storage.set('urrowstore_ver', d.version);
-                        notify('📦 Доступна версия ' + d.version + '. Обновите Lampa.');
-                    }
-                }).catch(function () {});
-        } catch (e) {}
+    // === OPEN ===
+    var _opening = false;
+    function openStore() {
+        if (_opening) return;
+        _opening = true;
+        setTimeout(function () { _opening = false; }, 2000);
+        Lampa.Activity.push({ url: 'urrowstore', component: 'urrowstore_main', title: 'URROW Store' });
     }
+
+    // === OVERLAY ===
+    function showOverlay(html) {
+        closeOverlay();
+        var overlay = $('<div class="urrow-overlay" style="position:fixed;top:0;left:0;' +
+            'width:100%;height:100%;z-index:9999;background:rgba(0,0,0,0.9);">' + html + '</div>');
+        $('body').append(overlay);
+        return overlay;
+    }
+    function closeOverlay() { $('.urrow-overlay').remove(); }
 
     // === CSS ===
     function injectCSS() {
         if (document.getElementById('urrow-store-css')) return;
         var s = document.createElement('style');
         s.id = 'urrow-store-css';
-        s.textContent = CSS_TEXT;
-        try { document.head.appendChild(s); } catch (e) { try { document.body.appendChild(s); } catch (x) {} }
+        s.textContent = [
+            '.us{padding:1em;max-width:900px;margin:0 auto}',
+            '.us-b{display:inline-block;padding:0.5em 1em;margin:0 0.3em 0.5em 0;border-radius:0.5em;border:2px solid transparent;cursor:pointer;font-size:0.85em;font-weight:600;color:#fff;transition:all .2s ease}',
+            '.us-b--p{background:linear-gradient(135deg,#667eea,#764ba2)}',
+            '.us-b--s{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8)}',
+            '.us-b.selector.focus{border-color:#667eea;box-shadow:0 0 16px rgba(102,126,234,0.6);transform:scale(1.08)}',
+            '.us-tab{display:inline-block;padding:0.4em 1em;margin:0 0.3em 0.5em 0;border-radius:2em;font-size:0.8em;font-weight:600;cursor:pointer;border:2px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);background:transparent;transition:all .2s ease}',
+            '.us-tab--on{background:linear-gradient(135deg,#667eea,#764ba2);border-color:transparent;color:#fff}',
+            '.us-tab.selector.focus{border-color:#667eea;color:#fff;transform:scale(1.08);box-shadow:0 0 12px rgba(102,126,234,0.5)}',
+            '.us-card{margin-bottom:0.4em;background:rgba(255,255,255,0.04);border:2px solid rgba(255,255,255,0.06);border-radius:0.6em;padding:0.8em 1em;transition:all .2s ease;cursor:pointer;display:flex;align-items:center;gap:1em}',
+            '.us-card.selector.focus{border-color:#667eea;background:rgba(102,126,234,0.1);box-shadow:0 0 20px rgba(102,126,234,0.4);transform:scale(1.01)}',
+            '.us-card--in{border-color:rgba(46,204,113,0.2);background:rgba(46,204,113,0.04)}',
+            '.us-card--in.selector.focus{border-color:#2ecc71;box-shadow:0 0 16px rgba(46,204,113,0.3)}',
+            '.us-card__info{flex:1;min-width:0}',
+            '.us-card__name{font-size:0.9em;font-weight:700;color:#fff}',
+            '.us-card__desc{font-size:0.7em;color:rgba(255,255,255,0.45);margin-top:0.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+            '.us-card__badge{font-size:0.7em;padding:0.2em 0.6em;border-radius:0.3em;font-weight:600;flex-shrink:0}',
+            '.us-card__badge--ok{background:rgba(46,204,113,0.15);color:#2ecc71}',
+            '.us-card__badge--br{background:rgba(231,76,60,0.15);color:#e74c3c}',
+            '.us-card__badge--old{background:rgba(241,196,15,0.15);color:#f1c40f}',
+            '.us-more{text-align:center;margin:0.5em 0;padding:1em;color:rgba(255,255,255,0.5);cursor:pointer;border:2px solid rgba(255,255,255,0.1);border-radius:0.5em;transition:all .2s ease}',
+            '.us-more.selector.focus{border-color:#667eea;transform:scale(1.02)}',
+            '.us-empty{text-align:center;padding:2em;color:rgba(255,255,255,0.3)}',
+            '.us-load{text-align:center;padding:3em;color:rgba(255,255,255,0.4)}',
+            '.us-spin{display:inline-block;width:2em;height:2em;border:3px solid rgba(255,255,255,0.1);border-top-color:#667eea;border-radius:50%;animation:uss .8s linear infinite}',
+            '@keyframes uss{to{transform:rotate(360deg)}}'
+        ].join('');
+        document.head.appendChild(s);
     }
-
-    // CSS injected below via variable
-    var CSS_TEXT = '';
 
     // === INIT ===
-    var _opening = false;
-    function openStore() {
-        if (_opening) return;
-        _opening = true;
-        setTimeout(function () { _opening = false; }, 2000);
-        try { Lampa.Activity.push({ url: 'urrowstore', component: 'urrowstore_main', title: 'URROW Store' }); } catch (e) {}
-    }
-
     function init() {
-        log('init v=' + lampaDigital());
-        try { Lampa.Component.add('urrowstore_main', UrrowStoreComp); } catch (e) { logErr(e); }
+        log('init v=' + getVer());
+
+        try { Lampa.Component.add('urrowstore_main', UrrowStoreComp); } catch (e) {}
 
         try {
             var headSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>';
@@ -1132,14 +514,18 @@
             headBtn.on('hover:enter', openStore);
             var headActions = findContainer(['.head__actions', '.head .actions', '.head__action']);
             if (headActions) headActions.prepend(headBtn);
+            else log('head container not found');
         } catch (e) {}
 
         try {
             var menuSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>';
-            var menuItem = $('<li data-action="urrowstore" class="menu__item selector"><div class="menu__ico">' + menuSvg + '</div><div class="menu__text">URROW Store</div></li>');
+            var menuItem = $('<li data-action="urrowstore" class="menu__item selector">' +
+                '<div class="menu__ico">' + menuSvg + '</div>' +
+                '<div class="menu__text">URROW Store</div></li>');
             menuItem.on('hover:enter', openStore);
             var menuList = findContainer(['.menu .menu__list', '.menu__list', '.menu-list']);
             if (menuList) menuList.append(menuItem);
+            else log('menu container not found');
         } catch (e) {}
 
         try {

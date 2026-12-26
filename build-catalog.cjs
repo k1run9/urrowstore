@@ -13,6 +13,7 @@ const PLUGINS_PATH = path.join(__dirname, 'plugins.json');
 const CHANGELOG_PATH = path.join(__dirname, 'CHANGELOG.md');
 const RATINGS_PATH = path.join(__dirname, 'ratings.json');
 const VERSION_PATH = path.join(__dirname, 'version.json');
+const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.5/loader.js';
 
 function loadJSON(filepath, fallback) {
     try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }
@@ -152,7 +153,7 @@ async function main() {
     console.log(`Источников: ${sources.length}`);
     console.log(`Предыдущий каталог: ${prevCatalog.plugins.length} плагинов\n`);
 
-    const prevPlugins = loadJSON(PLUGINS_PATH, { version: '1.0.0', updated: '', store_url: 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@main/store.js', plugins: [] });
+    const prevPlugins = loadJSON(PLUGINS_PATH, { version: '1.0.0', updated: '', store_url: STABLE_URL, plugins: [] });
     const prevPluginList = Array.isArray(prevPlugins.plugins) ? prevPlugins.plugins : [];
     const newPlugins = [];
     const covered = {};
@@ -180,7 +181,7 @@ async function main() {
         for (const p of newPlugins) {
             if (p && p.id === 'urrowstore') {
                 p.version = versionInfo.version;
-                if (versionInfo.url) p.url = versionInfo.url;
+                p.url = STABLE_URL;
             }
         }
     }
@@ -198,7 +199,7 @@ async function main() {
     const newPluginsFile = {
         version: prevPlugins.version || newCatalog.version,
         updated: newCatalog.updated,
-        store_url: (versionInfo && versionInfo.url) || prevPlugins.store_url || 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.4/store.js',
+        store_url: STABLE_URL,
         plugins: newPlugins
     };
     saveJSON(PLUGINS_PATH, newPluginsFile);

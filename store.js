@@ -7,11 +7,12 @@
     var PLUGINS_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/plugins.json';
     var CATALOG_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/catalog.json';
     var VERSION_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/version.json';
+    var STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.5/loader.js';
     var CACHE_KEY = 'urrow_catalog_cache';
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '4.2.4';
+    var STORE_VERSION = '4.2.5';
 
     function log() { try { console.log.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
     function logErr() { try { console.error.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
@@ -287,15 +288,28 @@
         try {
             var list = Lampa.Plugins.get();
             if (!Array.isArray(list)) return null;
+            var fallback = null;
             for (var i = 0; i < list.length; i++) {
                 var it = list[i];
                 var u = (typeof it === 'string') ? it : (it && (it.url || it.link));
                 if (u === url) return it;
+                if (!fallback && u && isStoreUrl(url) && isStoreUrl(u)) fallback = it;
             }
+            return fallback;
         } catch (e) {}
         return null;
     }
     function findInstalled(url) { return !!findInstalledRaw(url); }
+    function regOf(url) {
+        if (!url) return null;
+        if (State.registry[url]) return State.registry[url];
+        if (isStoreUrl(url)) {
+            for (var k in State.registry) {
+                if (State.registry.hasOwnProperty(k) && (State.registry[k].id === 'urrowstore' || isStoreUrl(k))) return State.registry[k];
+            }
+        }
+        return null;
+    }
     function removePluginScript(url) {
         try {
             var list = document.querySelectorAll('script[data-urrow-plugin]');
@@ -319,7 +333,7 @@
 
     function updateAvailable(p) {
         if (!p) return false;
-        var reg = State.registry[p.url];
+        var reg = regOf(p.url);
         var inst = findInstalledRaw(p.url);
         if (!inst || !reg) return false;
         if (reg.version && p.version && compareVersions(p.version, reg.version) > 0) return true;
@@ -341,7 +355,7 @@
         for (var i = 0; i < errs.length; i++) {
             if (String(errs[i]).indexOf(p.url) >= 0) return 'error';
         }
-        if (!State.registry[p.url]) return 'manual';
+        if (!regOf(p.url)) return 'manual';
         return 'installed_active';
     }
 
@@ -819,7 +833,8 @@
         h += '<div>HTTPS: ' + (/^https:\/\//i.test(p.url) ? 'да' : 'нет (HTTP)') + '</div>';
         if (p.checksum) h += '<div>Checksum: ' + esc(p.checksum.substring(0, 12)) + '…</div>';
         if (p.last_checked) h += '<div>Проверен: ' + esc(p.last_checked) + '</div>';
-        if (State.registry[p.url]) h += '<div>Установлен: ' + esc(State.registry[p.url].installed_at) + '</div>';
+        var regInfo = regOf(p.url);
+        if (regInfo) h += '<div>Установлен: ' + esc(regInfo.installed_at) + '</div>';
         h += '</div>';
         h += '<div class="us-actions">';
         if (st === 'not_installed' || st === 'incompatible') {
@@ -1358,6 +1373,63 @@
         return /k1run9\/urrowstore/i.test(u) || /urrowstore\/store\.js/i.test(u);
     }
 
+    // Переводит запись магазина на постоянную ссылку-загрузчик и убирает дубли.
+    // Благодаря этому ссылку в Lampa больше не нужно менять вручную.
+    function migrateStoreUrl() {
+        var changed = false;
+        try {
+            var list = Lampa.Plugins.get();
+            if (!Array.isArray(list)) list = [];
+            var kept = false, extras = [];
+            for (var i = 0; i < list.length; i++) {
+                var it = list[i];
+                var u = (typeof it === 'string') ? it : (it && (it.url || it.link));
+                if (!u || !isStoreUrl(u)) continue;
+                if (!kept) {
+                    if (typeof it === 'string') {
+                        try { Lampa.Plugins.remove(it); } catch (e1) {}
+                        try { Lampa.Plugins.add({ url: STABLE_URL, name: 'URROW Store', author: 'urrow', status: 1 }); } catch (e2) {}
+                        changed = true;
+                    } else if (it.url !== STABLE_URL) {
+                        it.url = STABLE_URL;
+                        if (typeof it.status === 'undefined') it.status = 1;
+                        changed = true;
+                    }
+                    kept = true;
+                } else {
+                    extras.push(it);
+                }
+            }
+            for (var r = 0; r < extras.length; r++) {
+                try { Lampa.Plugins.remove(extras[r]); } catch (e3) {}
+                changed = true;
+            }
+            if (changed) { try { Lampa.Plugins.save(); } catch (e5) {} }
+        } catch (e) {}
+        try {
+            var reg = loadRegistry();
+            var regChanged = false;
+            var merged = null;
+            for (var k in reg) {
+                if (reg.hasOwnProperty(k) && (reg[k].id === 'urrowstore' || isStoreUrl(k))) {
+                    if (k !== STABLE_URL) {
+                        if (!merged) merged = reg[k];
+                        delete reg[k];
+                        regChanged = true;
+                    }
+                }
+            }
+            if (!reg[STABLE_URL]) {
+                reg[STABLE_URL] = merged || { id: 'urrowstore', version: STORE_VERSION, checksum: '', installed_at: new Date().toISOString(), source: 'urrow' };
+                regChanged = true;
+            }
+            if (reg[STABLE_URL].id !== 'urrowstore') { reg[STABLE_URL].id = 'urrowstore'; regChanged = true; }
+            if (reg[STABLE_URL].version !== STORE_VERSION) { reg[STABLE_URL].version = STORE_VERSION; regChanged = true; }
+            if (regChanged) saveRegistry(reg);
+        } catch (e6) {}
+        return changed;
+    }
+
     function applyStoreUpdate(version, url, cb) {
         if (!url || !/^https:\/\//i.test(url)) { if (cb) cb(false); return; }
         xhrGet(url + (url.indexOf('?') < 0 ? '?' : '&') + '_t=' + Date.now(), 15000, function (err, text) {
@@ -1367,49 +1439,25 @@
             }
             var ok = false;
             try {
+                migrateStoreUrl();
                 var list = Lampa.Plugins.get();
-                if (!Array.isArray(list)) list = [];
-                var kept = false, changed = false, extras = [];
-                for (var i = 0; i < list.length; i++) {
-                    var it = list[i];
-                    var u = (typeof it === 'string') ? it : (it && (it.url || it.link));
-                    if (!u || !isStoreUrl(u)) continue;
-                    if (!kept) {
-                        if (typeof it === 'string') {
-                            try { Lampa.Plugins.remove(it); } catch (e1) {}
-                            try { Lampa.Plugins.add({ url: url, name: 'URROW Store', author: 'urrow', status: 1 }); } catch (e2) {}
-                        } else {
-                            it.url = url;
-                            if (typeof it.status === 'undefined') it.status = 1;
-                        }
-                        kept = true;
-                        changed = true;
-                    } else {
-                        extras.push(it);
+                var kept = false;
+                if (Array.isArray(list)) {
+                    for (var i = 0; i < list.length; i++) {
+                        var it = list[i];
+                        var u = (typeof it === 'string') ? it : (it && (it.url || it.link));
+                        if (u === STABLE_URL) { kept = true; break; }
                     }
-                }
-                for (var r = 0; r < extras.length; r++) {
-                    try { Lampa.Plugins.remove(extras[r]); } catch (e3) {}
-                    changed = true;
                 }
                 if (!kept) {
-                    try { Lampa.Plugins.add({ url: url, name: 'URROW Store', author: 'urrow', status: 1 }); kept = true; changed = true; } catch (e4) {}
+                    try { Lampa.Plugins.add({ url: STABLE_URL, name: 'URROW Store', author: 'urrow', status: 1 }); kept = true; } catch (e4) {}
                 }
-                if (changed) { try { Lampa.Plugins.save(); } catch (e5) {} }
+                try { Lampa.Plugins.save(); } catch (e5) {}
                 try {
                     var reg = loadRegistry();
-                    var regChanged = false;
-                    for (var k in reg) {
-                        if (reg.hasOwnProperty(k) && (reg[k].id === 'urrowstore' || isStoreUrl(k))) {
-                            if (k !== url) { delete reg[k]; regChanged = true; }
-                        }
-                    }
-                    if (kept) {
-                        var prev = reg[url] || {};
-                        reg[url] = { id: 'urrowstore', version: version, checksum: prev.checksum || '', installed_at: prev.installed_at || new Date().toISOString(), source: 'urrow' };
-                        regChanged = true;
-                    }
-                    if (regChanged) saveRegistry(reg);
+                    var prev = reg[STABLE_URL] || {};
+                    reg[STABLE_URL] = { id: 'urrowstore', version: version, checksum: prev.checksum || '', installed_at: prev.installed_at || new Date().toISOString(), source: 'urrow' };
+                    saveRegistry(reg);
                 } catch (e6) {}
                 ok = kept;
             } catch (e) { ok = false; }
@@ -1567,6 +1615,7 @@
         log('init v=' + lampaDigital());
         installExtensionsGuard();
         installNavigatorGuard();
+        migrateStoreUrl();
         try { Lampa.Storage.set('urrowstore_ver', STORE_VERSION); } catch (e) {}
         try {
             window.addEventListener('resize', function () { if (State.el) fitRoot(State.el); });

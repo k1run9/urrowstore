@@ -1,4 +1,4 @@
-/* URROW Store v3.1.0 — Магазин плагинов для Lampa */
+/* URROW Store v3.1.1 — Магазин плагинов для Lampa */
 (function () {
     'use strict';
     if (window.__urrow_store) return;
@@ -10,7 +10,7 @@
     var CACHE_KEY = 'urrow_catalog_cache';
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '3.1.0';
+    var STORE_VERSION = '3.1.1';
 
     function notify(msg) { try { Lampa.Noty.show(msg); } catch (e) {} }
     function getVer() { try { return parseInt(Lampa.Manifest.version) || 0; } catch (e) { return 0; } }
@@ -104,12 +104,15 @@
             var incompatible = minVer && curVer < minVer;
             if (incompatible) {
                 var warnMsg = '⚠ ' + p.name + ': требуется v' + minVer + '+, у вас v' + curVer;
+                var enabledIncompat = 'content';
+                try { enabledIncompat = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content'; } catch (e) {}
                 Lampa.Select.show({
                     title: 'Несовместимость',
                     items: [
-                        { title: 'Всё равно установить', onSelect: function () { doInstall(p, cb); } },
-                        { title: 'Отмена', onSelect: function () { if (cb) cb(); } }
-                    ]
+                        { title: 'Всё равно установить', onSelect: function () { doInstall(p, cb); Lampa.Controller.toggle(enabledIncompat); } },
+                        { title: 'Отмена', onSelect: function () { if (cb) cb(); Lampa.Controller.toggle(enabledIncompat); } }
+                    ],
+                    onBack: function () { Lampa.Controller.toggle(enabledIncompat); }
                 });
                 notify(warnMsg);
                 return;
@@ -147,7 +150,8 @@
     function UrrowStoreComp(obj) {
         var self = this;
         var el = null;
-        var state = { all: [], cat: 'all', page: 0, catalog: null };
+        var state = { all: [], cat: 'all', page: 0, catalog: null, focus: null };
+        var _contentRegistered = false;
 
         self.create = function () {
             injectCSS();
@@ -164,13 +168,122 @@
 
         self.render = function () { return el; };
 
+        function visibleSelectors() {
+            var arr = [];
+            if (!el) return arr;
+            var nodes = el.querySelectorAll('.selector');
+            for (var i = 0; i < nodes.length; i++) {
+                try {
+                    var r = nodes[i].getBoundingClientRect();
+                    if (r && r.width > 0 && r.height > 0) arr.push(nodes[i]);
+                } catch (e) {}
+            }
+            return arr;
+        }
+
+        function moveFocus(dir) {
+            try {
+                var items = visibleSelectors();
+                if (!items.length) return;
+                var cur = state.focus;
+                if (!cur || items.indexOf(cur) === -1) {
+                    var f = el.querySelector('.selector.focus');
+                    if (f && items.indexOf(f) !== -1) cur = f;
+                    else cur = items[0];
+                }
+                if (items.indexOf(cur) === -1) cur = items[0];
+                var cr = cur.getBoundingClientRect();
+                var cx = cr.left + cr.width / 2;
+                var cy = cr.top + cr.height / 2;
+                if (dir === 'left' || dir === 'right') {
+                    var cands = [];
+                    for (var i = 0; i < items.length; i++) {
+                        var it = items[i];
+                        if (it === cur) continue;
+                        var r = it.getBoundingClientRect();
+                        var ix = r.left + r.width / 2;
+                        if (r.top < cr.bottom && r.bottom > cr.top) {
+                            if (dir === 'right' && ix > cx) cands.push({ el: it, dist: ix - cx });
+                            if (dir === 'left' && ix < cx) cands.push({ el: it, dist: cx - ix });
+                        }
+                    }
+                    if (cands.length) {
+                        cands.sort(function (a, b) { return a.dist - b.dist; });
+                        var target = cands[0].el;
+                        Lampa.Controller.collectionSet(el);
+                        Lampa.Controller.collectionFocus(target, el);
+                        state.focus = target;
+                        return;
+                    }
+                    if (dir === 'left') {
+                        try { Lampa.Controller.toggle('menu'); } catch (e) {}
+                    }
+                    return;
+                }
+                var cands2 = [];
+                for (var j = 0; j < items.length; j++) {
+                    var it2 = items[j];
+                    if (it2 === cur) continue;
+                    var r2 = it2.getBoundingClientRect();
+                    var verticalOk = (dir === 'down') ? (r2.top >= cr.bottom - 2) : (r2.bottom <= cr.top + 2);
+                    if (!verticalOk) continue;
+                    var horizOverlap = (r2.left < cr.right && r2.right > cr.left);
+                    var dist = (dir === 'down') ? (r2.top - cr.bottom) : (cr.top - r2.bottom);
+                    cands2.push({ el: it2, dist: dist, overlap: horizOverlap });
+                }
+                var pool = cands2.filter(function (c) { return c.overlap; });
+                if (!pool.length) pool = cands2;
+                if (pool.length) {
+                    pool.sort(function (a, b) { return a.dist - b.dist; });
+                    var target2 = pool[0].el;
+                    Lampa.Controller.collectionSet(el);
+                    Lampa.Controller.collectionFocus(target2, el);
+                    state.focus = target2;
+                    return;
+                }
+                if (dir === 'up') {
+                    try { Lampa.Controller.toggle('head'); } catch (e) {}
+                }
+                return;
+            } catch (e) {}
+        }
+
+        function contentToggle() {
+            try {
+                if (!el) return;
+                Lampa.Controller.collectionSet(el);
+                var items = visibleSelectors();
+                var target = (state.focus && items.indexOf(state.focus) !== -1) ? state.focus : (items.length ? items[0] : null);
+                if (target) {
+                    Lampa.Controller.collectionFocus(target, el);
+                    state.focus = target;
+                }
+            } catch (e) {}
+        }
+
         self.start = function () {
             if (!el) return;
             try {
-                var sel = el.querySelectorAll('.selector');
-                if (!sel.length) return;
-                Lampa.Controller.collectionSet(el);
-                Lampa.Controller.collectionFocus(sel[0], el);
+                if (!_contentRegistered) {
+                    Lampa.Controller.add('content', {
+                        link: self,
+                        toggle: contentToggle,
+                        left: function () { moveFocus('left'); },
+                        right: function () { moveFocus('right'); },
+                        up: function () { moveFocus('up'); },
+                        down: function () { moveFocus('down'); },
+                        back: self.back
+                    });
+                    _contentRegistered = true;
+                }
+                Lampa.Controller.toggle('content');
+                var items = visibleSelectors();
+                if (items.length) {
+                    Lampa.Controller.collectionSet(el);
+                    var target = (state.focus && items.indexOf(state.focus) !== -1) ? state.focus : items[0];
+                    Lampa.Controller.collectionFocus(target, el);
+                    state.focus = target;
+                }
             } catch (e) {}
         };
 
@@ -234,6 +347,7 @@
             if (!total) h += '<div class="us-empty">Ничего не найдено</div>';
 
             if (!el) return;
+            state.focus = null;
             el.innerHTML = h;
             self.bind();
             self.start();
@@ -241,14 +355,18 @@
 
         self.bind = function () {
             if (!el) return;
+            el.querySelectorAll('.selector').forEach(function (s) {
+                s.addEventListener('hover:focus', function () {
+                    state.focus = s;
+                    try { s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+                });
+            });
+
             el.querySelectorAll('.us-card').forEach(function (card) {
                 card.addEventListener('hover:enter', function () {
                     var pid = card.getAttribute('data-pid');
                     var p = state.all.find(function (x) { return x.id === pid; });
                     if (p) self.showActions(p, isInst(p.url));
-                });
-                card.addEventListener('hover:focus', function () {
-                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 });
             });
 
@@ -287,11 +405,29 @@
         };
 
         self.showActions = function (p, inst) {
-            var items = inst
-                ? [{ title: 'Удалить', onSelect: function () { uninstallPlugin(p, function () { self.renderList(); }); } }]
-                : [{ title: 'Установить', onSelect: function () { installPlugin(p, function () { self.renderList(); }); } }];
+            var enabled = 'content';
+            try { enabled = (Lampa.Controller.enabled() && Lampa.Controller.enabled().name) || 'content'; } catch (e) {}
 
-            Lampa.Select.show({ title: p.name, items: items });
+            var items = inst
+                ? [{ title: 'Удалить', onSelect: function () {
+                    uninstallPlugin(p, function () { self.renderList(); });
+                    Lampa.Controller.toggle(enabled);
+                } }]
+                : [{ title: 'Установить', onSelect: function () {
+                    var minVer = parseInt(p.min_version) || 0;
+                    var incompatible = minVer && getVer() < minVer;
+                    if (incompatible) {
+                        Lampa.Controller.toggle(enabled);
+                    }
+                    installPlugin(p, function () { self.renderList(); });
+                    if (!incompatible) Lampa.Controller.toggle(enabled);
+                } }];
+
+            Lampa.Select.show({
+                title: p.name,
+                items: items,
+                onBack: function () { Lampa.Controller.toggle(enabled); }
+            });
         };
     }
 

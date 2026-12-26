@@ -22,6 +22,11 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Check syntax
+        run: |
+          node --check store.js
+          node --check build-catalog.cjs
+
       - name: Build catalog
         run: node build-catalog.cjs
 
@@ -32,10 +37,10 @@ jobs:
           script: |
             const fs = require('fs');
             const catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
-            const broken = catalog.plugins.filter(p => p.status === 'broken');
+            const broken = catalog.plugins.filter(p => p.enabled === false);
             if (broken.length) {
               const body = `## Сломанные плагины (${broken.length})\n\n` +
-                broken.map(p => `- **${p.name}** (${p.id}) — ${p.script_url}`).join('\n') +
+                broken.map(p => `- **${p.name}** (${p.id}) — ${p.url}`).join('\n') +
                 '\n\n_Автоматически создано GitHub Actions_';
               await github.rest.issues.create({
                 owner: context.repo.owner,
@@ -51,6 +56,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add catalog.json CHANGELOG.md
+          git add catalog.json plugins.json CHANGELOG.md
           git diff --staged --quiet || git commit -m "chore: auto-update catalog [skip ci]"
           git push

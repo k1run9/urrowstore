@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // === СКРИПТ СБОРКИ КАТАЛОГА ПЛАГИНОВ ===
-// Читает sources.json, проверяет каждый плагин, генерирует catalog.json (схема: url/enabled/min_version)
+// Читает sources.json, проверяет каждый плагин, генерирует catalog.json и plugins.json (согласованные)
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { execSync } = require('child_process');
 
 const CATALOG_PATH = path.join(__dirname, 'catalog.json');
 const SOURCES_PATH = path.join(__dirname, 'sources.json');
@@ -12,40 +13,66 @@ const PLUGINS_PATH = path.join(__dirname, 'plugins.json');
 const CHANGELOG_PATH = path.join(__dirname, 'CHANGELOG.md');
 const RATINGS_PATH = path.join(__dirname, 'ratings.json');
 
-// === ЗАГРУЗКА ДАННЫХ ===
 function loadJSON(filepath, fallback) {
-    try {
-        return JSON.parse(fs.readFileSync(filepath, 'utf8'));
-    } catch (e) {
-        return fallback;
-    }
+    try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }
+    catch (e) { return fallback; }
 }
-
 function saveJSON(filepath, data) {
     fs.writeFileSync(filepath, JSON.stringify(data, null, 2), 'utf8');
 }
 
-// === ПРОВЕРКА ПЛАГИНА ===
-async function checkPlugin(source, prevCatalog) {
+function semverToDigital(v) {
+    if (v === null || typeof v === 'undefined') return null;
+    var s = String(v).trim();
+    if (s.indexOf('.') >= 0) {
+        var parts = s.split('.');
+        var n = '';
+        for (var i = 0; i < parts.length; i++) {
+            var p = String(parts[i]).replace(/[^0-9]/g, '');
+            n += (p || '0');
+        }
+        var r = parseInt(n);
+        return isNaN(r) ? null : r;
+    }
+    var nn = parseInt(s);
+    return isNaN(nn) ? null : nn;
+}
+
+async function checkPlugin(source, prevCatalog, prevPlugins) {
     const prev = prevCatalog.find(p => p.id === source.id) || {};
+    const meta = (prevPlugins || []).find(p => p && (p.id === source.id || p.url === source.script_url)) || {};
+    const rawMin = source.min_version || meta.min_version || source.min_lampa_version || '3.0.0';
+    const minVersion = (typeof rawMin === 'string' && rawMin.indexOf('.') >= 0 && parseInt(rawMin) < 100000) ? rawMin : '3.0.0';
+    let minDigital = source.min_version ? semverToDigital(source.min_version) : (meta.min_version ? semverToDigital(meta.min_version) : null);
+    if (minDigital === null && source.min_lampa_version) minDigital = semverToDigital(source.min_lampa_version);
+    if (minDigital === null) minDigital = semverToDigital(minVersion);
+
     const result = {
         id: source.id,
-        name: source.name,
-        description: source.description,
-        author: source.author,
+        name: source.name || meta.name,
+        description: meta.description || source.description || '',
+        author: meta.author || source.author || '',
         url: source.script_url,
-        version: prev.version || '1.0.0',
-        min_version: source.min_version || '3.0.0',
-        category: source.category || 'other',
-        enabled: true,
+        version: prev.version || meta.version || '1.0.0',
+        min_version: minVersion,
+        min_version_digital: minDigital,
+        max_version: source.max_lampa_version || source.max_version || meta.max_version || null,
+        category: meta.category || source.category || 'other',
+        tags: Array.isArray(meta.tags) ? meta.tags : (Array.isArray(source.tags) ? source.tags : []),
+        icon: meta.icon || source.icon || '📦',
+        dependencies: source.dependencies || meta.dependencies || [],
+        permissions: source.permissions || meta.permissions || [],
+        changelog: source.changelog_url || source.changelog || meta.changelog || '',
+        enabled: (typeof source.enabled_override !== 'undefined') ? !!source.enabled_override : true,
         checksum: prev.checksum || '',
         last_checked: new Date().toISOString()
     };
 
+    if (source.enabled === false) result.enabled = false;
+
     try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
-
         const response = await fetch(source.script_url, { signal: controller.signal });
         clearTimeout(timeout);
 
@@ -63,20 +90,17 @@ async function checkPlugin(source, prevCatalog) {
             .trim();
         const newChecksum = crypto.createHash('sha256').update(normalized).digest('hex');
 
-        // Проверка на валидность Lampa плагина (должен содержать "Lampa.")
         if (!/Lampa\./.test(text) && text.indexOf('window.Lampa') === -1) {
             result.enabled = false;
             console.log(`  ⚠ ${source.id}: не похоже на Lampa плагин (нет "Lampa.")`);
             return result;
         }
 
-        // Если был отключён, но теперь содержит Lampa. — восстанавливаем
-        if (prev.enabled === false) {
+        if (prev.enabled === false && source.enabled !== false && typeof source.enabled_override === 'undefined') {
             result.enabled = true;
             console.log(`  ↩ ${source.id}: восстановлен disabled → enabled`);
         }
 
-        // Если чексумма изменилась — увеличиваем patch версию
         if (prev.checksum && prev.checksum !== newChecksum) {
             const parts = result.version.split('.');
             parts[2] = parseInt(parts[2] || 0) + 1;
@@ -95,11 +119,9 @@ async function checkPlugin(source, prevCatalog) {
     return result;
 }
 
-// === ГЕНЕРАЦИЯ CHANGELOG ===
 function updateChangelog(prevCatalog, newCatalog) {
     const lines = [`# CHANGELOG\n\n## ${new Date().toISOString().slice(0, 10)}\n\n`];
     let hasChanges = false;
-
     newCatalog.forEach(p => {
         const prev = prevCatalog.find(x => x.id === p.id);
         if (!prev) {
@@ -113,16 +135,11 @@ function updateChangelog(prevCatalog, newCatalog) {
             hasChanges = true;
         }
     });
-
-    if (!hasChanges) {
-        lines.push('Изменений нет.\n');
-    }
-
+    if (!hasChanges) lines.push('Изменений нет.\n');
     const existing = fs.existsSync(CHANGELOG_PATH) ? fs.readFileSync(CHANGELOG_PATH, 'utf8') : '';
     fs.writeFileSync(CHANGELOG_PATH, lines.join('') + '\n' + existing, 'utf8');
 }
 
-// === MAIN ===
 async function main() {
     console.log('=== URROW Store: сборка каталога ===\n');
 
@@ -133,41 +150,58 @@ async function main() {
     console.log(`Источников: ${sources.length}`);
     console.log(`Предыдущий каталог: ${prevCatalog.plugins.length} плагинов\n`);
 
+    const prevPlugins = loadJSON(PLUGINS_PATH, { version: '1.0.0', updated: '', store_url: 'https://k1run9.github.io/urrowstore/store.js', plugins: [] });
+    const prevPluginList = Array.isArray(prevPlugins.plugins) ? prevPlugins.plugins : [];
     const newPlugins = [];
-
+    const covered = {};
     for (const source of sources) {
         if (!source.id || !source.name || !source.script_url) {
             console.error(`  ✗ SKIP: missing required field(s) — ${JSON.stringify({id: source.id, name: source.name, script_url: source.script_url})}`);
             continue;
         }
-        const plugin = await checkPlugin(source, prevCatalog.plugins);
-        // Восстанавливаем рейтинг из ratings.json
-        if (ratings[plugin.id]) {
-            plugin.rating = ratings[plugin.id];
-        }
+        const plugin = await checkPlugin(source, prevCatalog.plugins, prevPluginList);
+        if (ratings[plugin.id]) plugin.rating = ratings[plugin.id];
         newPlugins.push(plugin);
+        covered['id:' + plugin.id] = true;
+        covered['url:' + plugin.url] = true;
+    }
+    // keep plugins that exist only in plugins.json (e.g. URROW Store itself)
+    for (const meta of prevPluginList) {
+        if (!meta || covered['id:' + meta.id] || covered['url:' + meta.url]) continue;
+        newPlugins.push(meta);
+        covered['id:' + meta.id] = true;
+        covered['url:' + meta.url] = true;
     }
 
     const newCatalog = {
-        version: prevCatalog.version,
+        version: prevCatalog.version || '1.0.0',
         updated: new Date().toISOString(),
         plugins: newPlugins
     };
 
-    // Обновляем CHANGELOG
     updateChangelog(prevCatalog.plugins, newPlugins);
-
-    // Сохраняем каталог
     saveJSON(CATALOG_PATH, newCatalog);
-    console.log(`\nКаталог сохранён: ${newPlugins.length} плагинов`);
 
+    // sync plugins.json (all records with rich UI fields, plus store_url)
+    const newPluginsFile = {
+        version: prevPlugins.version || newCatalog.version,
+        updated: newCatalog.updated,
+        store_url: prevPlugins.store_url || 'https://k1run9.github.io/urrowstore/store.js',
+        plugins: newPlugins
+    };
+    saveJSON(PLUGINS_PATH, newPluginsFile);
+
+    console.log(`\nКаталог сохранён: ${newPlugins.length} плагинов`);
     const broken = newPlugins.filter(p => p.enabled === false);
-    if (broken.length) {
-        console.log(`\n⚠ Отключённые плагины: ${broken.map(p => p.id).join(', ')}`);
+    if (broken.length) console.log(`\n⚠ Отключённые плагины: ${broken.map(p => p.id).join(', ')}`);
+
+    // syntax check store.js if possible
+    try {
+        execSync('node --check ' + path.join(__dirname, 'store.js'), { stdio: 'inherit' });
+        console.log('node --check store.js: OK');
+    } catch (e) {
+        console.log('node --check store.js: skipped/failed');
     }
 }
 
-main().catch(e => {
-    console.error('Ошибка:', e);
-    process.exit(1);
-});
+main().catch(e => { console.error('Ошибка:', e); process.exit(1); });

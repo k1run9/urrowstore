@@ -63,6 +63,7 @@ async function checkPlugin(source, prevCatalog, prevPlugins) {
         dependencies: source.dependencies || meta.dependencies || [],
         permissions: source.permissions || meta.permissions || [],
         changelog: source.changelog_url || source.changelog || meta.changelog || '',
+        preview: meta.preview || source.preview || '',
         enabled: (typeof source.enabled_override !== 'undefined') ? !!source.enabled_override : true,
         checksum: prev.checksum || '',
         last_checked: new Date().toISOString()

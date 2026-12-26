@@ -11,7 +11,7 @@
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '4.2.1';
+    var STORE_VERSION = '4.2.2';
 
     function log() { try { console.log.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
     function logErr() { try { console.error.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
@@ -783,6 +783,7 @@
         h += '<div class="us-settings">';
         h += '<div class="us-setting"><div class="us-setting__label">Версия менеджера</div><div class="us-setting__value">' + esc(STORE_VERSION) + '</div></div>';
         h += '<div class="us-setting"><div class="us-setting__label">Версия Lampa</div><div class="us-setting__value">' + esc(Lampa.Manifest.app_version || '') + ' (' + lampaDigital() + ')</div></div>';
+        h += '<div class="us-setting"><div class="us-setting__label">Обновление магазина</div><div class="selector us-btn" data-do="check-store-update">Проверить обновление</div></div>';
         h += '<div class="us-setting"><div class="us-setting__label">Кэш каталога</div><div class="selector us-btn" data-do="clear-cache">Очистить кэш</div></div>';
         h += '<div class="us-setting"><div class="us-setting__label">Перезагрузка</div><div class="selector us-btn" data-do="reload">Перезагрузить страницу</div></div>';
         h += '</div>';
@@ -990,6 +991,7 @@
             var list = State.plugins.filter(function (p) { return statusOf(p) === 'update_available'; });
             updateAll(list, function () { renderCurrent(); });
         }
+        else if (d === 'check-store-update') checkUpdate(true);
         else if (d === 'clear-cache') clearCache();
         else if (d === 'reload') { try { window.location.reload(); } catch (e) {} }
         else if (d === 'back') { State.screen = State.detailFrom || 'catalog'; State.detailPlugin = null; renderCurrent(); }
@@ -1219,17 +1221,106 @@
     }
 
     // === AUTO-UPDATE ===
-    function checkUpdate() {
+    function isStoreUrl(u) {
+        u = String(u || '');
+        return /k1run9\/urrowstore/i.test(u) || /urrowstore\/store\.js/i.test(u);
+    }
+
+    function applyStoreUpdate(version, url, cb) {
+        if (!url || !/^https:\/\//i.test(url)) { if (cb) cb(false); return; }
+        xhrGet(url + (url.indexOf('?') < 0 ? '?' : '&') + '_t=' + Date.now(), 15000, function (err, text) {
+            if (err || typeof text !== 'string' || text.indexOf('Lampa.') < 0 || text.indexOf("STORE_VERSION = '" + version + "'") < 0) {
+                if (cb) cb(false);
+                return;
+            }
+            var ok = false;
+            try {
+                var list = Lampa.Plugins.get();
+                if (!Array.isArray(list)) list = [];
+                var kept = false, changed = false, extras = [];
+                for (var i = 0; i < list.length; i++) {
+                    var it = list[i];
+                    var u = (typeof it === 'string') ? it : (it && (it.url || it.link));
+                    if (!u || !isStoreUrl(u)) continue;
+                    if (!kept) {
+                        if (typeof it === 'string') {
+                            try { Lampa.Plugins.remove(it); } catch (e1) {}
+                            try { Lampa.Plugins.add({ url: url, name: 'URROW Store', author: 'urrow', status: 1 }); } catch (e2) {}
+                        } else {
+                            it.url = url;
+                            if (typeof it.status === 'undefined') it.status = 1;
+                        }
+                        kept = true;
+                        changed = true;
+                    } else {
+                        extras.push(it);
+                    }
+                }
+                for (var r = 0; r < extras.length; r++) {
+                    try { Lampa.Plugins.remove(extras[r]); } catch (e3) {}
+                    changed = true;
+                }
+                if (!kept) {
+                    try { Lampa.Plugins.add({ url: url, name: 'URROW Store', author: 'urrow', status: 1 }); kept = true; changed = true; } catch (e4) {}
+                }
+                if (changed) { try { Lampa.Plugins.save(); } catch (e5) {} }
+                try {
+                    var reg = loadRegistry();
+                    var regChanged = false;
+                    for (var k in reg) {
+                        if (reg.hasOwnProperty(k) && (reg[k].id === 'urrowstore' || isStoreUrl(k))) {
+                            if (k !== url) { delete reg[k]; regChanged = true; }
+                        }
+                    }
+                    if (kept) {
+                        var prev = reg[url] || {};
+                        reg[url] = { id: 'urrowstore', version: version, checksum: prev.checksum || '', installed_at: prev.installed_at || new Date().toISOString(), source: 'urrow' };
+                        regChanged = true;
+                    }
+                    if (regChanged) saveRegistry(reg);
+                } catch (e6) {}
+                ok = kept;
+            } catch (e) { ok = false; }
+            if (cb) cb(ok);
+        });
+    }
+
+    function checkUpdate(force) {
         try {
-            var cur = Lampa.Storage.get('urrowstore_ver', STORE_VERSION);
-            xhrGet(VERSION_URL + '?t=' + Date.now(), 5000, function (err, text) {
-                if (err || !text) return;
+            xhrGet(VERSION_URL + '?t=' + Date.now(), 6000, function (err, text) {
+                if (err || !text) {
+                    if (force) notify('Не удалось проверить обновление');
+                    return;
+                }
                 var d;
                 try { d = JSON.parse(text); } catch (e) { return; }
-                if (d && d.version && d.version !== cur) {
-                    Lampa.Storage.set('urrowstore_ver', d.version);
-                    notify('📦 Доступна версия ' + d.version + '. Обновите Lampa.');
+                if (!d || !d.version) return;
+                if (compareVersions(d.version, STORE_VERSION) <= 0) {
+                    if (force) notify('У вас последняя версия ' + STORE_VERSION);
+                    return;
                 }
+                if (!d.url) {
+                    notify('📦 Доступна версия ' + d.version + '. Обновите Lampa.');
+                    return;
+                }
+                var tried = '';
+                try { tried = Lampa.Storage.get('urrowstore_update_try', ''); } catch (e1) {}
+                if (!force && tried === d.version) {
+                    notify('📦 Доступна версия ' + d.version + '. Перезапустите Lampa.');
+                    return;
+                }
+                applyStoreUpdate(d.version, d.url, function (ok) {
+                    if (!ok) {
+                        notify('📦 Доступна версия ' + d.version + '. Не удалось скачать обновление.');
+                        return;
+                    }
+                    try {
+                        Lampa.Storage.set('urrowstore_update_try', d.version);
+                        Lampa.Storage.set('urrowstore_ver', d.version);
+                    } catch (e2) {}
+                    notify('URROW Store обновлён до ' + d.version + '. Перезапуск…');
+                    setTimeout(function () { try { window.location.reload(); } catch (e3) {} }, 1500);
+                });
             });
         } catch (e) {}
     }
@@ -1309,6 +1400,7 @@
     function init() {
         log('init v=' + lampaDigital());
         installExtensionsGuard();
+        try { Lampa.Storage.set('urrowstore_ver', STORE_VERSION); } catch (e) {}
         try {
             window.addEventListener('resize', function () { if (State.el) fitRoot(State.el); });
         } catch (e) {}
@@ -1333,7 +1425,7 @@
         try {
             if (Lampa.SettingsApi) {
                 Lampa.SettingsApi.addComponent({ component: 'urrowstore', icon: '📦', name: 'URROW Store' });
-                Lampa.SettingsApi.addParam({ component: 'urrowstore', param: { name: 'urrowstore_ver', type: 'static' }, field: { name: 'Версия', description: Lampa.Storage.get('urrowstore_ver', STORE_VERSION) } });
+                Lampa.SettingsApi.addParam({ component: 'urrowstore', param: { name: 'urrowstore_ver', type: 'static' }, field: { name: 'Версия', description: STORE_VERSION } });
             }
         } catch (e) {}
 

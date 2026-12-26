@@ -1932,8 +1932,8 @@
       "name": "URROW Store",
       "description": "Магазин плагинов для Lampa — установка и управление плагинами в один клик",
       "author": "urrow",
-      "version": "1.0.0",
-      "url": "https://cdn.jsdelivr.net/gh/k1run9/urrowstore@main/store.js",
+      "version": "4.2.2",
+      "url": "https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.2/store.js",
       "icon": "📦",
       "category": "system",
       "tags": [

@@ -12,6 +12,7 @@ const SOURCES_PATH = path.join(__dirname, 'sources.json');
 const PLUGINS_PATH = path.join(__dirname, 'plugins.json');
 const CHANGELOG_PATH = path.join(__dirname, 'CHANGELOG.md');
 const RATINGS_PATH = path.join(__dirname, 'ratings.json');
+const VERSION_PATH = path.join(__dirname, 'version.json');
 
 function loadJSON(filepath, fallback) {
     try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }
@@ -174,6 +175,16 @@ async function main() {
         covered['url:' + meta.url] = true;
     }
 
+    const versionInfo = loadJSON(VERSION_PATH, {});
+    if (versionInfo && versionInfo.version) {
+        for (const p of newPlugins) {
+            if (p && p.id === 'urrowstore') {
+                p.version = versionInfo.version;
+                if (versionInfo.url) p.url = versionInfo.url;
+            }
+        }
+    }
+
     const newCatalog = {
         version: prevCatalog.version || '1.0.0',
         updated: new Date().toISOString(),
@@ -187,7 +198,7 @@ async function main() {
     const newPluginsFile = {
         version: prevPlugins.version || newCatalog.version,
         updated: newCatalog.updated,
-        store_url: prevPlugins.store_url || 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@main/store.js',
+        store_url: (versionInfo && versionInfo.url) || prevPlugins.store_url || 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.2/store.js',
         plugins: newPlugins
     };
     saveJSON(PLUGINS_PATH, newPluginsFile);

@@ -4,9 +4,9 @@
     if (window.__urrow_store) return;
     window.__urrow_store = true;
 
-    var PLUGINS_URL = 'https://k1run9.github.io/urrowstore/plugins.json';
-    var CATALOG_URL = 'https://k1run9.github.io/urrowstore/catalog.json';
-    var VERSION_URL = 'https://k1run9.github.io/urrowstore/version.json';
+    var PLUGINS_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/plugins.json';
+    var CATALOG_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/catalog.json';
+    var VERSION_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/version.json';
     var CACHE_KEY = 'urrow_catalog_cache';
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';

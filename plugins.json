@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "updated": "2026-07-19",
-  "store_url": "https://k1run9.github.io/urrowstore/",
+  "store_url": "https://raw.githubusercontent.com/k1run9/urrowstore/main/store.js",
   "plugins": [
     {
       "id": "urrowstore",
@@ -12,11 +12,14 @@
       "url": "https://k1run9.github.io/urrowstore/store.js",
       "icon": "📦",
       "category": "system",
-      "tags": ["магазин", "плагины", "управление"],
+      "tags": [
+        "магазин",
+        "плагины",
+        "управление"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "flixio",
       "name": "Flixio",
@@ -26,7 +29,11 @@
       "url": "https://tvigl.github.io/plugins/Flixio.js",
       "icon": "🎬",
       "category": "content",
-      "tags": ["главная", "стриминги", "подборки"],
+      "tags": [
+        "главная",
+        "стриминги",
+        "подборки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -39,7 +46,10 @@
       "url": "https://tvigl.github.io/plugins/TemaV.js",
       "icon": "▶️",
       "category": "online",
-      "tags": ["онлайн", "видео"],
+      "tags": [
+        "онлайн",
+        "видео"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -52,7 +62,10 @@
       "url": "https://tvigl.github.io/plugins/Vestnik.js",
       "icon": "▶️",
       "category": "online",
-      "tags": ["онлайн", "видео"],
+      "tags": [
+        "онлайн",
+        "видео"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -65,7 +78,10 @@
       "url": "https://tvigl.github.io/plugins/streamings.js",
       "icon": "📺",
       "category": "content",
-      "tags": ["стриминги", "сервисы"],
+      "tags": [
+        "стриминги",
+        "сервисы"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -78,7 +94,10 @@
       "url": "https://tvigl.github.io/plugins/easytorrent.js",
       "icon": "🎯",
       "category": "utility",
-      "tags": ["торренты", "рекомендации"],
+      "tags": [
+        "торренты",
+        "рекомендации"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -91,7 +110,11 @@
       "url": "https://tvigl.github.io/plugins/dorama.js",
       "icon": "🌸",
       "category": "online",
-      "tags": ["дорамы", "аниме", "онлайн"],
+      "tags": [
+        "дорамы",
+        "аниме",
+        "онлайн"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -104,7 +127,10 @@
       "url": "https://tvigl.github.io/plugins/rutube.js",
       "icon": "🔴",
       "category": "online",
-      "tags": ["rutube", "видео"],
+      "tags": [
+        "rutube",
+        "видео"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -117,11 +143,13 @@
       "url": "https://tvigl.github.io/plugins/appleTV.js",
       "icon": "🍎",
       "category": "online",
-      "tags": ["apple tv", "стриминг"],
+      "tags": [
+        "apple tv",
+        "стриминг"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "rate",
       "name": "Rate",
@@ -131,7 +159,10 @@
       "url": "https://tvigl.github.io/plugins/rate.js",
       "icon": "⭐",
       "category": "ui",
-      "tags": ["рейтинги", "карточки"],
+      "tags": [
+        "рейтинги",
+        "карточки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -144,7 +175,10 @@
       "url": "https://tvigl.github.io/plugins/rating_omdb.js",
       "icon": "📊",
       "category": "ui",
-      "tags": ["рейтинги", "omdb"],
+      "tags": [
+        "рейтинги",
+        "omdb"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -157,7 +191,10 @@
       "url": "https://tvigl.github.io/plugins/maxsm_ratings.js",
       "icon": "📈",
       "category": "ui",
-      "tags": ["рейтинги", "карточки"],
+      "tags": [
+        "рейтинги",
+        "карточки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -170,7 +207,10 @@
       "url": "https://tvigl.github.io/plugins/rating-quality.js",
       "icon": "💎",
       "category": "ui",
-      "tags": ["рейтинги", "качество"],
+      "tags": [
+        "рейтинги",
+        "качество"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -183,7 +223,10 @@
       "url": "https://tvigl.github.io/plugins/rating_year_plugin.js",
       "icon": "📅",
       "category": "ui",
-      "tags": ["рейтинги", "год"],
+      "tags": [
+        "рейтинги",
+        "год"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -196,7 +239,9 @@
       "url": "https://tvigl.github.io/plugins/ratingup.js",
       "icon": "⬆️",
       "category": "ui",
-      "tags": ["рейтинги"],
+      "tags": [
+        "рейтинги"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -209,11 +254,13 @@
       "url": "https://tvigl.github.io/plugins/vote_colour.js",
       "icon": "🎨",
       "category": "ui",
-      "tags": ["рейтинги", "цвет"],
+      "tags": [
+        "рейтинги",
+        "цвет"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "drxaos-themes",
       "name": "Drxaos Themes",
@@ -223,7 +270,10 @@
       "url": "https://tvigl.github.io/plugins/drxaos_themes.js",
       "icon": "🎨",
       "category": "ui",
-      "tags": ["темы", "оформление"],
+      "tags": [
+        "темы",
+        "оформление"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -236,7 +286,10 @@
       "url": "https://tvigl.github.io/plugins/mobtheme.js",
       "icon": "📱",
       "category": "ui",
-      "tags": ["тема", "мобильная"],
+      "tags": [
+        "тема",
+        "мобильная"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -249,7 +302,10 @@
       "url": "https://tvigl.github.io/plugins/3buttons.js",
       "icon": "🔘",
       "category": "ui",
-      "tags": ["навигация", "тв"],
+      "tags": [
+        "навигация",
+        "тв"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -262,7 +318,10 @@
       "url": "https://tvigl.github.io/plugins/cardify.js",
       "icon": "🃏",
       "category": "ui",
-      "tags": ["карточки", "интерфейс"],
+      "tags": [
+        "карточки",
+        "интерфейс"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -275,7 +334,10 @@
       "url": "https://tvigl.github.io/plugins/top_bar.js",
       "icon": "🔝",
       "category": "ui",
-      "tags": ["панель", "навигация"],
+      "tags": [
+        "панель",
+        "навигация"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -288,7 +350,10 @@
       "url": "https://tvigl.github.io/plugins/logo.js",
       "icon": "🏷️",
       "category": "ui",
-      "tags": ["логотипы", "интерфейс"],
+      "tags": [
+        "логотипы",
+        "интерфейс"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -301,11 +366,14 @@
       "url": "https://tvigl.github.io/plugins/phone_menu.js",
       "icon": "📲",
       "category": "ui",
-      "tags": ["меню", "мобильная", "навигация"],
+      "tags": [
+        "меню",
+        "мобильная",
+        "навигация"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "collections",
       "name": "Collections",
@@ -315,7 +383,10 @@
       "url": "https://tvigl.github.io/plugins/collections.js",
       "icon": "📂",
       "category": "content",
-      "tags": ["коллекции", "подборки"],
+      "tags": [
+        "коллекции",
+        "подборки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -328,7 +399,10 @@
       "url": "https://tvigl.github.io/plugins/seasons.js",
       "icon": "📋",
       "category": "utility",
-      "tags": ["сезоны", "сериалы"],
+      "tags": [
+        "сезоны",
+        "сериалы"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -341,7 +415,10 @@
       "url": "https://tvigl.github.io/plugins/quality.js",
       "icon": "📺",
       "category": "utility",
-      "tags": ["качество", "разрешение"],
+      "tags": [
+        "качество",
+        "разрешение"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -354,7 +431,10 @@
       "url": "https://tvigl.github.io/plugins/surs_quality.js",
       "icon": "📝",
       "category": "utility",
-      "tags": ["качество", "субтитры"],
+      "tags": [
+        "качество",
+        "субтитры"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -367,7 +447,10 @@
       "url": "https://tvigl.github.io/plugins/source_sort.js",
       "icon": "🔀",
       "category": "utility",
-      "tags": ["сортировка", "источники"],
+      "tags": [
+        "сортировка",
+        "источники"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -380,7 +463,10 @@
       "url": "https://tvigl.github.io/plugins/sources.js",
       "icon": "⚙️",
       "category": "utility",
-      "tags": ["источники", "балансеры"],
+      "tags": [
+        "источники",
+        "балансеры"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -393,7 +479,10 @@
       "url": "https://tvigl.github.io/plugins/src-filter.js",
       "icon": "🔍",
       "category": "utility",
-      "tags": ["фильтр", "источники"],
+      "tags": [
+        "фильтр",
+        "источники"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -406,7 +495,10 @@
       "url": "https://tvigl.github.io/plugins/head_filter.js",
       "icon": "🔽",
       "category": "utility",
-      "tags": ["фильтр", "панель"],
+      "tags": [
+        "фильтр",
+        "панель"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -419,7 +511,10 @@
       "url": "https://tvigl.github.io/plugins/tiptop.js",
       "icon": "🏆",
       "category": "content",
-      "tags": ["топ", "подборки"],
+      "tags": [
+        "топ",
+        "подборки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -432,7 +527,10 @@
       "url": "https://tvigl.github.io/plugins/new_released.js",
       "icon": "🆕",
       "category": "content",
-      "tags": ["новинки", "релизы"],
+      "tags": [
+        "новинки",
+        "релизы"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -445,7 +543,10 @@
       "url": "https://tvigl.github.io/plugins/shots.js",
       "icon": "📸",
       "category": "content",
-      "tags": ["скриншоты", "кадры"],
+      "tags": [
+        "скриншоты",
+        "кадры"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -458,7 +559,10 @@
       "url": "https://tvigl.github.io/plugins/cache.js",
       "icon": "💾",
       "category": "utility",
-      "tags": ["кэш", "производительность"],
+      "tags": [
+        "кэш",
+        "производительность"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -471,7 +575,10 @@
       "url": "https://tvigl.github.io/plugins/exit.js",
       "icon": "🚪",
       "category": "utility",
-      "tags": ["выход", "меню"],
+      "tags": [
+        "выход",
+        "меню"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -484,7 +591,10 @@
       "url": "https://tvigl.github.io/plugins/notrailers.js",
       "icon": "🚫",
       "category": "utility",
-      "tags": ["трейлеры", "скрытие"],
+      "tags": [
+        "трейлеры",
+        "скрытие"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -497,7 +607,10 @@
       "url": "https://tvigl.github.io/plugins/torrents_styles.js",
       "icon": " торрент",
       "category": "ui",
-      "tags": ["торренты", "стили"],
+      "tags": [
+        "торренты",
+        "стили"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -510,7 +623,10 @@
       "url": "https://tvigl.github.io/plugins/menu_editor.js",
       "icon": "✏️",
       "category": "utility",
-      "tags": ["меню", "редактор"],
+      "tags": [
+        "меню",
+        "редактор"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -523,7 +639,10 @@
       "url": "https://tvigl.github.io/plugins/studios.js",
       "icon": "🏛️",
       "category": "content",
-      "tags": ["студии", "информация"],
+      "tags": [
+        "студии",
+        "информация"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -536,7 +655,10 @@
       "url": "https://tvigl.github.io/plugins/tmdb_mod.js",
       "icon": "🔧",
       "category": "utility",
-      "tags": ["tmdb", "мод"],
+      "tags": [
+        "tmdb",
+        "мод"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -549,7 +671,10 @@
       "url": "https://tvigl.github.io/plugins/aloader.js",
       "icon": "⏳",
       "category": "ui",
-      "tags": ["загрузка", "анимация"],
+      "tags": [
+        "загрузка",
+        "анимация"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -562,11 +687,13 @@
       "url": "https://tvigl.github.io/plugins/player.js",
       "icon": "▶️",
       "category": "utility",
-      "tags": ["плеер", "видео"],
+      "tags": [
+        "плеер",
+        "видео"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "ai-search",
       "name": "AI Search",
@@ -576,7 +703,10 @@
       "url": "https://tvigl.github.io/plugins/ai_search_leg.js",
       "icon": "🤖",
       "category": "ai",
-      "tags": ["ии", "поиск"],
+      "tags": [
+        "ии",
+        "поиск"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -589,7 +719,10 @@
       "url": "https://tvigl.github.io/plugins/Wiki.js",
       "icon": "📚",
       "category": "ai",
-      "tags": ["википедия", "информация"],
+      "tags": [
+        "википедия",
+        "информация"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -602,11 +735,13 @@
       "url": "https://tvigl.github.io/plugins/WikiFind.js",
       "icon": "🔎",
       "category": "ai",
-      "tags": ["википедия", "поиск"],
+      "tags": [
+        "википедия",
+        "поиск"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "yandex-music",
       "name": "Yandex Music",
@@ -616,11 +751,13 @@
       "url": "https://tvigl.github.io/plugins/ss_yandex_music.js",
       "icon": "🎵",
       "category": "music",
-      "tags": ["музыка", "яндекс"],
+      "tags": [
+        "музыка",
+        "яндекс"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "online-serve",
       "name": "OnlineServe",
@@ -630,7 +767,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/oooo.js",
       "icon": "▶️",
       "category": "online",
-      "tags": ["онлайн", "балансер"],
+      "tags": [
+        "онлайн",
+        "балансер"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -643,7 +783,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/huyfix.js",
       "icon": "🔧",
       "category": "utility",
-      "tags": ["балансеры", "автопоиск"],
+      "tags": [
+        "балансеры",
+        "автопоиск"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -656,7 +799,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/season-fix.js",
       "icon": "🎌",
       "category": "utility",
-      "tags": ["аниме", "сезоны"],
+      "tags": [
+        "аниме",
+        "сезоны"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -669,7 +815,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/anime-skip.js",
       "icon": "⏭️",
       "category": "utility",
-      "tags": ["аниме", "пропуск"],
+      "tags": [
+        "аниме",
+        "пропуск"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -682,7 +831,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/int.js",
       "icon": "✨",
       "category": "ui",
-      "tags": ["интерфейс", "стиль"],
+      "tags": [
+        "интерфейс",
+        "стиль"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -695,7 +847,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/cardify.js",
       "icon": "🃏",
       "category": "ui",
-      "tags": ["карточки", "рейтинги"],
+      "tags": [
+        "карточки",
+        "рейтинги"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -708,7 +863,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/logo.js",
       "icon": "🏷️",
       "category": "ui",
-      "tags": ["логотипы", "интерфейс"],
+      "tags": [
+        "логотипы",
+        "интерфейс"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -721,7 +879,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/series-progress-fix.js",
       "icon": "📊",
       "category": "utility",
-      "tags": ["прогресс", "сериалы"],
+      "tags": [
+        "прогресс",
+        "сериалы"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -734,7 +895,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/torr-styles.js",
       "icon": " торрент",
       "category": "ui",
-      "tags": ["торренты", "стили"],
+      "tags": [
+        "торренты",
+        "стили"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -747,7 +911,11 @@
       "url": "https://ipavlin98.github.io/lmp-series-skip-db/series-skip.js",
       "icon": "⏭️",
       "category": "utility",
-      "tags": ["сериалы", "пропуск", "интро"],
+      "tags": [
+        "сериалы",
+        "пропуск",
+        "интро"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -760,7 +928,10 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/pip.js",
       "icon": "🖥️",
       "category": "utility",
-      "tags": ["pip", "тизен"],
+      "tags": [
+        "pip",
+        "тизен"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -773,11 +944,13 @@
       "url": "https://ipavlin98.github.io/lmp-plugins/rt.js",
       "icon": "🔴",
       "category": "utility",
-      "tags": ["rutube", "трейлеры"],
+      "tags": [
+        "rutube",
+        "трейлеры"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "lnum",
       "name": "LNUM",
@@ -787,7 +960,10 @@
       "url": "https://levende.github.io/lampa-plugins/lnum.js",
       "icon": "📂",
       "category": "content",
-      "tags": ["подборки", "контент"],
+      "tags": [
+        "подборки",
+        "контент"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -800,7 +976,10 @@
       "url": "https://levende.github.io/lampa-plugins/bookmarks-sync.js",
       "icon": "🔄",
       "category": "utility",
-      "tags": ["синхронизация", "закладки"],
+      "tags": [
+        "синхронизация",
+        "закладки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -813,7 +992,10 @@
       "url": "https://levende.github.io/lampa-plugins/profiles.js",
       "icon": "👤",
       "category": "utility",
-      "tags": ["профили", "пользователи"],
+      "tags": [
+        "профили",
+        "пользователи"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -826,7 +1008,10 @@
       "url": "https://levende.github.io/lampa-plugins/tmdb-networks.js",
       "icon": "🔗",
       "category": "content",
-      "tags": ["стриминги", "ссылки"],
+      "tags": [
+        "стриминги",
+        "ссылки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -839,7 +1024,10 @@
       "url": "https://levende.github.io/lampa-plugins/custom-favs.js",
       "icon": "❤️",
       "category": "utility",
-      "tags": ["закладки", "избранное"],
+      "tags": [
+        "закладки",
+        "избранное"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -852,7 +1040,10 @@
       "url": "https://levende.github.io/lampa-plugins/lampac-src-filter.js",
       "icon": "🔍",
       "category": "utility",
-      "tags": ["фильтр", "lampac"],
+      "tags": [
+        "фильтр",
+        "lampac"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -865,11 +1056,13 @@
       "url": "https://levende.github.io/lampa-plugins/anti-dmca.js",
       "icon": "🛡️",
       "category": "utility",
-      "tags": ["dmca", "блокировка"],
+      "tags": [
+        "dmca",
+        "блокировка"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "new-phone-menu",
       "name": "Нижнее меню",
@@ -879,11 +1072,13 @@
       "url": "https://arst113.github.io/log/NewPhoneMenu.js",
       "icon": "📱",
       "category": "ui",
-      "tags": ["меню", "мобильная"],
+      "tags": [
+        "меню",
+        "мобильная"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "easytorrent-darkest",
       "name": "EasyTorrent",
@@ -893,7 +1088,11 @@
       "url": "https://darkestclouds.github.io/plugins/easytorrent/easytorrent.js",
       "icon": "🎯",
       "category": "utility",
-      "tags": ["торренты", "рекомендации", "качество"],
+      "tags": [
+        "торренты",
+        "рекомендации",
+        "качество"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -906,7 +1105,11 @@
       "url": "https://darkestclouds.github.io/plugins/applecation/applecation.js",
       "icon": "✨",
       "category": "ui",
-      "tags": ["интерфейс", "рейтинги", "качество"],
+      "tags": [
+        "интерфейс",
+        "рейтинги",
+        "качество"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -919,7 +1122,11 @@
       "url": "https://darkestclouds.github.io/plugins/infusesync/infusesync.js",
       "icon": "📲",
       "category": "utility",
-      "tags": ["infuse", "медиа", "синхронизация"],
+      "tags": [
+        "infuse",
+        "медиа",
+        "синхронизация"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -932,11 +1139,13 @@
       "url": "https://darkestclouds.github.io/plugins/its/its.js",
       "icon": "🍎",
       "category": "utility",
-      "tags": ["apple tv", "infuse"],
+      "tags": [
+        "apple tv",
+        "infuse"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "aloader",
       "name": "Aloader",
@@ -946,7 +1155,10 @@
       "url": "https://iamonefm.github.io/aloader.js",
       "icon": "⏳",
       "category": "ui",
-      "tags": ["анимация", "загрузка"],
+      "tags": [
+        "анимация",
+        "загрузка"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -959,7 +1171,10 @@
       "url": "https://iamonefm.github.io/srcswap.js",
       "icon": "🔄",
       "category": "utility",
-      "tags": ["источник", "tmdb"],
+      "tags": [
+        "источник",
+        "tmdb"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -972,7 +1187,10 @@
       "url": "https://iamonefm.github.io/bb123.js",
       "icon": "🔢",
       "category": "ui",
-      "tags": ["интерфейс", "карточки"],
+      "tags": [
+        "интерфейс",
+        "карточки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -985,11 +1203,13 @@
       "url": "https://iamonefm.github.io/movplg.js",
       "icon": "📋",
       "category": "ui",
-      "tags": ["настройки", "интерфейс"],
+      "tags": [
+        "настройки",
+        "интерфейс"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "kinoecho",
       "name": "КиноЕхо",
@@ -999,11 +1219,13 @@
       "url": "https://romero053-glitch.github.io/plugins.github.io/kinoecho.js",
       "icon": "🔮",
       "category": "content",
-      "tags": ["подборки", "рекомендации"],
+      "tags": [
+        "подборки",
+        "рекомендации"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "ru-lampa",
       "name": "Русские фильмы и сериалы",
@@ -1013,11 +1235,14 @@
       "url": "https://evgenkotta.github.io/ru-lampa/rus_actual.js",
       "icon": "🇷🇺",
       "category": "content",
-      "tags": ["русские", "фильмы", "сериалы"],
+      "tags": [
+        "русские",
+        "фильмы",
+        "сериалы"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
-
     {
       "id": "lampa-rate",
       "name": "Lampa Rate",
@@ -1027,7 +1252,10 @@
       "url": "https://amikdn.github.io/lampa_rate.js",
       "icon": "⭐",
       "category": "ui",
-      "tags": ["рейтинги", "карточки"],
+      "tags": [
+        "рейтинги",
+        "карточки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1040,7 +1268,9 @@
       "url": "https://zbirach.github.io/rating1.js",
       "icon": "⭐",
       "category": "ui",
-      "tags": ["рейтинги"],
+      "tags": [
+        "рейтинги"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1053,7 +1283,10 @@
       "url": "https://bdvburik.github.io/syncpro.js",
       "icon": "🔄",
       "category": "utility",
-      "tags": ["синхронизация", "настройки"],
+      "tags": [
+        "синхронизация",
+        "настройки"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1066,7 +1299,10 @@
       "url": "https://bdvburik.github.io/card_overlay.js",
       "icon": "🎭",
       "category": "ui",
-      "tags": ["карточки", "реакции"],
+      "tags": [
+        "карточки",
+        "реакции"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1079,7 +1315,10 @@
       "url": "https://yurikuv.github.io/your-bookmarks/nsl.js",
       "icon": "📚",
       "category": "utility",
-      "tags": ["закладки", "таймлайн"],
+      "tags": [
+        "закладки",
+        "таймлайн"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1092,7 +1331,10 @@
       "url": "https://raw.githubusercontent.com/cash94/myiptv/main/jellyfin.js",
       "icon": "🐬",
       "category": "utility",
-      "tags": ["jellyfin", "медиа-сервер"],
+      "tags": [
+        "jellyfin",
+        "медиа-сервер"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1105,7 +1347,10 @@
       "url": "https://raw.githubusercontent.com/cevamnelampaplagin/tytnemanichogodobrogo/main/ux.js",
       "icon": "✨",
       "category": "ui",
-      "tags": ["интерфейс", "удобство"],
+      "tags": [
+        "интерфейс",
+        "удобство"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1118,7 +1363,10 @@
       "url": "https://imjamoe1.github.io/autoplay.js",
       "icon": "▶️",
       "category": "utility",
-      "tags": ["автоплей", "сериалы"],
+      "tags": [
+        "автоплей",
+        "сериалы"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1131,7 +1379,10 @@
       "url": "https://raw.githubusercontent.com/max-lampa/MAX/main/speed.js",
       "icon": "⚡",
       "category": "utility",
-      "tags": ["скорость", "тест"],
+      "tags": [
+        "скорость",
+        "тест"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1144,7 +1395,10 @@
       "url": "https://znh339.github.io/plugins/cts.js",
       "icon": "🔀",
       "category": "utility",
-      "tags": ["торренты", "сортировка"],
+      "tags": [
+        "торренты",
+        "сортировка"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1157,7 +1411,10 @@
       "url": "https://bazzzilius.github.io/scripts/filter_content.js",
       "icon": "🔍",
       "category": "utility",
-      "tags": ["фильтр", "контент"],
+      "tags": [
+        "фильтр",
+        "контент"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     },
@@ -1170,7 +1427,10 @@
       "url": "https://aleksejhalimonenko.github.io/js/pogoda.js",
       "icon": "🌤️",
       "category": "other",
-      "tags": ["погода", "виджет"],
+      "tags": [
+        "погода",
+        "виджет"
+      ],
       "min_version": "3.0.0",
       "enabled": true
     }

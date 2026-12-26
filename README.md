@@ -6,7 +6,7 @@
 
 Настройки → Плагины → Добавить:
 ```
-https://k1run9.github.io/urrowstore/store.js
+https://raw.githubusercontent.com/k1run9/urrowstore/main/store.js
 ```
 
 ## Что есть
@@ -24,4 +24,4 @@ https://k1run9.github.io/urrowstore/store.js
 ## Ссылки
 
 - https://github.com/k1run9/urrowstore
-- https://k1run9.github.io/urrowstore/catalog.json
+- https://raw.githubusercontent.com/k1run9/urrowstore/main/catalog.json

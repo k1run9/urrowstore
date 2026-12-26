@@ -150,7 +150,7 @@ async function main() {
     console.log(`Источников: ${sources.length}`);
     console.log(`Предыдущий каталог: ${prevCatalog.plugins.length} плагинов\n`);
 
-    const prevPlugins = loadJSON(PLUGINS_PATH, { version: '1.0.0', updated: '', store_url: 'https://k1run9.github.io/urrowstore/store.js', plugins: [] });
+    const prevPlugins = loadJSON(PLUGINS_PATH, { version: '1.0.0', updated: '', store_url: 'https://raw.githubusercontent.com/k1run9/urrowstore/main/store.js', plugins: [] });
     const prevPluginList = Array.isArray(prevPlugins.plugins) ? prevPlugins.plugins : [];
     const newPlugins = [];
     const covered = {};
@@ -186,7 +186,7 @@ async function main() {
     const newPluginsFile = {
         version: prevPlugins.version || newCatalog.version,
         updated: newCatalog.updated,
-        store_url: prevPlugins.store_url || 'https://k1run9.github.io/urrowstore/store.js',
+        store_url: prevPlugins.store_url || 'https://raw.githubusercontent.com/k1run9/urrowstore/main/store.js',
         plugins: newPlugins
     };
     saveJSON(PLUGINS_PATH, newPluginsFile);

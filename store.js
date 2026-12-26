@@ -11,7 +11,7 @@
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '4.2.0';
+    var STORE_VERSION = '4.2.1';
 
     function log() { try { console.log.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
     function logErr() { try { console.error.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
@@ -1246,6 +1246,57 @@
     // CSS injected below via variable
     var CSS_TEXT = ':root{--us-bg:#101116;--us-surface:#1B1D25;--us-surface-2:#252936;--us-accent:#6595FF;--us-text:#FFFFFF;--us-text-2:#A0A3AE;--us-error:#FF5C65;--us-success:#49C98B;--us-warn:#F5B942}\n.us-root{position:relative;font-family:Inter,Roboto,Arial,sans-serif;color:var(--us-text);background:var(--us-bg);width:100%;height:100vh;max-height:100vh;overflow:hidden;box-sizing:border-box}\n.us-layout{display:flex;gap:16px;padding:16px;box-sizing:border-box;height:100%;min-height:0;overflow:hidden}\n.us-sidebar{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:2px}\n.us-nav{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:2px solid transparent;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease;background:var(--us-surface);font-size:18px}\n.us-nav--on{background:var(--us-surface-2);border-color:var(--us-accent)}\n.us-nav.selector.focus{transform:scale(1.04);border-color:var(--us-accent);box-shadow:0 0 14px rgba(101,149,255,.45);background:var(--us-surface-2)}\n.us-nav__ico{font-size:20px}\n.us-nav__lbl{font-size:16px}\n.us-main{flex:1;min-width:0;min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-right:4px}\n.us-screen{padding:4px 0 32px}\n.us-title{font-size:34px;font-weight:700;margin:0 0 6px}\n.us-sub{color:var(--us-text-2);font-size:18px;margin:0 0 16px}\n.us-h2{font-size:22px;margin:18px 0 10px}\n.us-stats{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}\n.us-stat{background:var(--us-surface);padding:10px 16px;border-radius:10px;font-size:16px}\n.us-stat__v{font-size:24px;font-weight:700;color:var(--us-accent);margin-right:6px}\n.us-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}\n.us-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;border:2px solid transparent;background:var(--us-accent);color:#fff;font-size:18px;font-weight:600;cursor:pointer;transition:transform .15s ease}\n.us-btn--ghost{background:var(--us-surface);color:var(--us-text)}\n.us-btn--danger{background:var(--us-error);color:#fff}\n.us-btn.selector.focus{transform:scale(1.05);box-shadow:0 0 16px rgba(101,149,255,.5);border-color:#fff}\n.us-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}\n.us-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}\n.us-tab{padding:8px 14px;border-radius:20px;border:2px solid rgba(255,255,255,.12);background:transparent;color:var(--us-text-2);font-size:16px;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}\n.us-tab--on{background:var(--us-accent);border-color:transparent;color:#fff}\n.us-tab.selector.focus{transform:scale(1.04);border-color:var(--us-accent);color:#fff}\n.us-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}\n.us-card{display:flex;gap:12px;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.06);background:var(--us-surface);cursor:pointer;transition:transform .16s ease,border-color .16s ease}\n.us-card.selector.focus{transform:scale(1.03);border-color:var(--us-accent);box-shadow:0 0 18px rgba(101,149,255,.4)}\n.us-card__icon{font-size:30px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--us-surface-2);border-radius:10px;flex-shrink:0}\n.us-card__body{flex:1;min-width:0}\n.us-card__name{font-size:20px;font-weight:700}\n.us-card__meta{font-size:14px;color:var(--us-text-2);margin:2px 0 6px}\n.us-card__desc{font-size:15px;color:var(--us-text-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n.us-card__foot{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}\n.us-status{font-size:13px;padding:3px 8px;border-radius:6px;font-weight:600}\n.us-status--not_installed{background:rgba(255,255,255,.06);color:var(--us-text-2)}\n.us-status--installed_active{background:rgba(73,201,139,.15);color:var(--us-success)}\n.us-status--installed_disabled{background:rgba(245,185,66,.15);color:var(--us-warn)}\n.us-status--update_available{background:rgba(245,185,66,.15);color:var(--us-warn)}\n.us-status--error{background:rgba(255,92,101,.15);color:var(--us-error)}\n.us-status--incompatible{background:rgba(255,92,101,.15);color:var(--us-error)}\n.us-status--manual{background:rgba(101,149,255,.15);color:var(--us-accent)}\n.us-tag{font-size:12px;padding:2px 6px;border-radius:4px;background:var(--us-surface-2);color:var(--us-text-2)}\n.us-catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}\n.us-catcard{padding:16px;border-radius:12px;border:2px solid rgba(255,255,255,.06);background:var(--us-surface);cursor:pointer;transition:transform .16s ease,border-color .16s ease}\n.us-catcard.selector.focus{transform:scale(1.04);border-color:var(--us-accent)}\n.us-catcard__name{font-size:20px;font-weight:700;text-transform:capitalize}\n.us-catcard__count{font-size:14px;color:var(--us-text-2);margin-top:4px}\n.us-detail__head{display:flex;gap:16px;align-items:center;margin:12px 0}\n.us-detail__icon{font-size:48px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:var(--us-surface);border-radius:14px}\n.us-detail__meta{color:var(--us-text-2);font-size:16px;margin:4px 0 8px}.us-detail__preview-wrap{margin:12px 0;display:flex;justify-content:center;background:var(--us-surface);border-radius:12px;padding:8px}.us-detail__preview{max-width:100%;max-height:360px;border-radius:8px;object-fit:contain;display:block}\n.us-detail__desc{font-size:18px;line-height:1.5;margin:12px 0;color:var(--us-text)}\n.us-detail__info{background:var(--us-surface);padding:12px 16px;border-radius:10px;font-size:15px;color:var(--us-text-2);margin:12px 0;line-height:1.6}\n.us-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}\n.us-settings{display:flex;flex-direction:column;gap:12px}\n.us-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--us-surface);border-radius:10px}\n.us-setting__label{font-size:18px}\n.us-setting__value{color:var(--us-text-2);font-size:16px}\n.us-load{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px;color:var(--us-text-2);font-size:18px}\n.us-spin{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--us-accent);border-radius:50%;animation:us-spin .8s linear infinite}\n@keyframes us-spin{to{transform:rotate(360deg)}}\n.us-empty{padding:40px;text-align:center;color:var(--us-text-2);font-size:18px}\n.us-error{padding:20px;color:var(--us-error);font-size:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}\n.us-hint{color:var(--us-text-2);font-size:14px;margin-top:8px}\n.us-sys{margin-top:16px;padding:10px 14px;background:var(--us-surface);border-radius:10px;font-size:14px;color:var(--us-text-2);line-height:1.6}\n@media (max-width:1280px){.us-title{font-size:28px}.us-nav__lbl{font-size:14px}.us-card__name{font-size:18px}}\n@media (min-width:2160px){.us-title{font-size:42px}.us-card__name{font-size:24px}.us-btn{font-size:20px;padding:12px 22px}}\n@media (prefers-reduced-motion:reduce){.us-root *{transition:none !important;animation:none !important}}\n';
 
+    // === LAMPA EXTENSIONS STALE-CONTROLLER GUARD ===
+    // В некоторых сборках Lampa после выхода из раздела «Плагины» остаётся
+    // активным контроллер extensions_line от уже удалённой страницы.
+    // Следующее нажатие пульта вызывает ошибку в app.min.js. Чиним до вызова.
+    var _extGuard = false;
+    function isStaleExtensionsController() {
+        try {
+            if (!Lampa.Controller || !Lampa.Controller.enabled) return false;
+            var c = Lampa.Controller.enabled();
+            var n = c && c.name;
+            if (n !== 'extensions_line' && n !== 'extensions') return false;
+            if (document.querySelector && document.querySelector('.extensions')) return false;
+            return true;
+        } catch (e) { return false; }
+    }
+    function repairStaleExtensions() {
+        if (!isStaleExtensionsController()) return false;
+        try {
+            var body = document.body;
+            var cls = body ? (' ' + (body.className || '') + ' ') : '';
+            var target = cls.indexOf(' settings--open ') >= 0 ? 'settings' : 'content';
+            Lampa.Controller.toggle(target);
+            return true;
+        } catch (e) { return false; }
+    }
+    function installExtensionsGuard() {
+        if (_extGuard) return;
+        _extGuard = true;
+        try {
+            if (!Lampa.Controller) return;
+            var names = ['move', 'enter', 'back', 'long', 'trigger'];
+            for (var i = 0; i < names.length; i++) {
+                (function (name) {
+                    var orig = Lampa.Controller[name];
+                    if (typeof orig !== 'function' || orig.__urrow_guarded) return;
+                    var wrapped = function () {
+                        repairStaleExtensions();
+                        return orig.apply(this, arguments);
+                    };
+                    wrapped.__urrow_guarded = true;
+                    Lampa.Controller[name] = wrapped;
+                })(names[i]);
+            }
+            if (Lampa.Extensions && Lampa.Extensions.listener && Lampa.Extensions.listener.follow) {
+                Lampa.Extensions.listener.follow('close', function () {
+                    setTimeout(function () { repairStaleExtensions(); }, 0);
+                });
+            }
+        } catch (e) {}
+    }
+
     // === INIT ===
     var _opening = false;
     function openStore() {
@@ -1257,6 +1308,7 @@
 
     function init() {
         log('init v=' + lampaDigital());
+        installExtensionsGuard();
         try {
             window.addEventListener('resize', function () { if (State.el) fitRoot(State.el); });
         } catch (e) {}

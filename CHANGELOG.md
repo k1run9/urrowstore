@@ -2,6 +2,12 @@
 
 ## 2026-12-26
 
+Изменений нет.
+
+# CHANGELOG
+
+## 2026-12-26
+
 - + **URROW Store** (urrowstore) — новый плагин
 
 # CHANGELOG

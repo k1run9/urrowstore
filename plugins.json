@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "updated": "2026-12-26T15:27:51.961Z",
-  "store_url": "https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.2/store.js",
+  "store_url": "https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.3/store.js",
   "plugins": [
     {
       "id": "flixio",
@@ -1933,8 +1933,8 @@
       "name": "URROW Store",
       "description": "Магазин плагинов для Lampa — установка и управление плагинами в один клик",
       "author": "urrow",
-      "version": "4.2.2",
-      "url": "https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.2/store.js",
+      "version": "4.2.3",
+      "url": "https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.3/store.js",
       "icon": "📦",
       "category": "system",
       "tags": [

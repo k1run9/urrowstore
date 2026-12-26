@@ -11,7 +11,7 @@
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '4.2.2';
+    var STORE_VERSION = '4.2.3';
 
     function log() { try { console.log.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
     function logErr() { try { console.error.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
@@ -632,7 +632,7 @@
             { id: 'categories', label: 'Категории', icon: '🏷' },
             { id: 'settings', label: 'Настройки', icon: '⚙' }
         ];
-        var h = '<aside class="us-sidebar">';
+        var h = '<aside class="us-sidebar"><div class="us-sidebar__inner">';
         items.forEach(function (it) {
             var on = (State.screen === it.id) || (State.screen === 'detail' && it.id === 'catalog');
             h += '<div class="selector us-nav' + (on ? ' us-nav--on' : '') + '" data-screen="' + esc(it.id) + '">';
@@ -640,7 +640,7 @@
             h += '<span class="us-nav__lbl">' + esc(it.label) + '</span>';
             h += '</div>';
         });
-        h += '</aside>';
+        h += '</div></aside>';
         return h;
     }
 
@@ -844,9 +844,12 @@
 
     function renderCurrent() {
         if (!State.el) return;
+        var prevKey = focusKey(State.focusNode);
+        var prevScreen = State._renderedScreen || '';
+        var sameScreen = (prevScreen === State.screen);
         var h = '<div class="us-layout">';
         h += renderSidebar();
-        h += '<div class="us-main">';
+        h += '<div class="us-main"><div class="us-main__inner">';
         if (State.screen === 'home') h += renderHome();
         else if (State.screen === 'catalog') h += renderCatalog();
         else if (State.screen === 'installed') h += renderInstalled();
@@ -855,28 +858,126 @@
         else if (State.screen === 'settings') h += renderSettings();
         else if (State.screen === 'detail') h += renderDetail();
         else h += renderHome();
-        h += '</div></div>';
+        h += '</div></div></div>';
         State.el.innerHTML = h;
         bindEvents();
+        State._renderedScreen = State.screen;
+        var mainEl = State.el.querySelector('.us-main');
+        if (mainEl) {
+            if (!sameScreen) mainEl._usScrollTop = 0;
+            setScrollTop(mainEl, mainEl._usScrollTop || 0);
+        }
+        var sideEl = State.el.querySelector('.us-sidebar');
+        if (sideEl) setScrollTop(sideEl, sideEl._usScrollTop || 0);
+        restoreFocus(prevKey);
+    }
+
+    function focusKey(node) {
+        if (!node || !node.getAttribute) return '';
+        try {
+            if (hasClass(node, 'us-nav')) {
+                var ns = node.getAttribute('data-screen');
+                if (ns) return 'nav:' + ns;
+            }
+            var pid = node.getAttribute('data-pid'); if (pid) return 'pid:' + pid;
+            var scr = node.getAttribute('data-screen'); if (scr) return 'screen:' + scr;
+            var act = node.getAttribute('data-action'); if (act) return 'action:' + act;
+            var d = node.getAttribute('data-do'); if (d) return 'do:' + d;
+            var cat = node.getAttribute('data-cat'); if (cat) return 'cat:' + cat;
+        } catch (e) {}
+        return '';
+    }
+
+    function findFocusByKey(key) {
+        if (!key || !State.el) return null;
+        var idx = key.indexOf(':');
+        if (idx < 1) return null;
+        var kind = key.slice(0, idx), val = key.slice(idx + 1);
+        var attr = kind === 'pid' ? 'data-pid' : (kind === 'nav' || kind === 'screen') ? 'data-screen' : kind === 'action' ? 'data-action' : kind === 'do' ? 'data-do' : kind === 'cat' ? 'data-cat' : '';
+        if (!attr) return null;
+        var nodes = State.el.querySelectorAll('[' + attr + ']');
+        for (var i = 0; i < nodes.length; i++) {
+            if (nodes[i].getAttribute(attr) !== val) continue;
+            if (kind === 'nav' && !hasClass(nodes[i], 'us-nav')) continue;
+            if (kind === 'screen' && hasClass(nodes[i], 'us-nav')) continue;
+            return nodes[i];
+        }
+        return null;
+    }
+
+    function restoreFocus(prevKey) {
+        try {
+            if (!Lampa.Controller || !Lampa.Controller.enabled) return;
+            var en = Lampa.Controller.enabled();
+            if (!en || en.name !== 'content') return;
+            var target = null;
+            if (State.restorePid) {
+                target = findFocusByKey('pid:' + State.restorePid);
+                State.restorePid = '';
+            }
+            if (!target && prevKey) target = findFocusByKey(prevKey);
+            if (!target) {
+                var mainEl = State.el.querySelector('.us-main');
+                if (mainEl) target = mainEl.querySelector('.selector');
+            }
+            if (!target) target = State.el.querySelector('.selector');
+            if (!target) return;
+            Lampa.Controller.collectionSet(State.el, false, true);
+            Lampa.Controller.collectionFocus(target, State.el);
+            State.focusNode = target;
+            ensureVisible(target);
+        } catch (e) {}
     }
 
     function hasClass(el, cls) {
         try { return (' ' + (el.className || '') + ' ').indexOf(' ' + cls + ' ') >= 0; } catch (e) { return false; }
     }
 
-    function ensureVisible(node) {
-        if (!node || !State.el) return;
-        var scroller = null, p = node;
+    function getScrollerFor(node) {
+        var p = node;
         while (p && p !== State.el) {
-            if (hasClass(p, 'us-main') || hasClass(p, 'us-sidebar')) { scroller = p; break; }
+            if (hasClass(p, 'us-main') || hasClass(p, 'us-sidebar')) return p;
             p = p.parentNode;
         }
-        if (!scroller) scroller = State.el.querySelector('.us-main');
+        return null;
+    }
+
+    function getScrollInner(scroller) {
+        if (!scroller) return null;
+        return scroller.querySelector(hasClass(scroller, 'us-sidebar') ? '.us-sidebar__inner' : '.us-main__inner');
+    }
+
+    function getScrollTop(scroller) {
+        return (scroller && scroller._usScrollTop) || 0;
+    }
+
+    function getMaxScroll(scroller) {
+        var inner = getScrollInner(scroller);
+        if (!inner || !scroller) return 0;
+        var h = inner.scrollHeight || inner.offsetHeight || 0;
+        var ch = scroller.clientHeight || 0;
+        return Math.max(0, h - ch);
+    }
+
+    function setScrollTop(scroller, val) {
+        if (!scroller) return;
+        var max = getMaxScroll(scroller);
+        if (val < 0) val = 0;
+        if (val > max) val = max;
+        scroller._usScrollTop = val;
+        var inner = getScrollInner(scroller);
+        if (inner) inner.style.transform = 'translate3d(0,' + (-Math.round(val)) + 'px,0)';
+    }
+
+    function ensureVisible(node) {
+        if (!node || !State.el) return;
+        var scroller = getScrollerFor(node) || State.el.querySelector('.us-main');
         if (!scroller) return;
         var cRect, nRect;
         try { cRect = scroller.getBoundingClientRect(); nRect = node.getBoundingClientRect(); } catch (e) { return; }
         if (!cRect || !cRect.height) return;
         var pad = 24;
+        var top = getScrollTop(scroller);
         var delta = 0;
         if (nRect.height > cRect.height - pad * 2) {
             delta = nRect.top - (cRect.top + pad);
@@ -885,13 +986,40 @@
         } else if (nRect.bottom > cRect.bottom - pad) {
             delta = nRect.bottom - (cRect.bottom - pad);
         }
-        if (delta) {
-            var next = scroller.scrollTop + delta;
-            var max = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
-            if (next < 0) next = 0;
-            if (next > max) next = max;
-            scroller.scrollTop = next;
+        if (delta) setScrollTop(scroller, top + delta);
+    }
+
+    function scrollStep(scroller, dir, focusNode) {
+        if (!scroller) return false;
+        var top = getScrollTop(scroller);
+        var max = getMaxScroll(scroller);
+        var ch = scroller.clientHeight || 400;
+        var step = Math.max(80, Math.round(ch * 0.45));
+        if (dir === 'down' && top < max - 1) {
+            var next = Math.min(max, top + step);
+            if (focusNode) {
+                try {
+                    var cRect = scroller.getBoundingClientRect();
+                    var nRect = focusNode.getBoundingClientRect();
+                    var limit = Math.max(0, Math.floor(nRect.bottom - (cRect.top + 24)));
+                    if (next - top > limit) next = top + limit;
+                } catch (e) {}
+            }
+            if (next > top + 1) { setScrollTop(scroller, next); return true; }
         }
+        if (dir === 'up' && top > 1) {
+            var next2 = Math.max(0, top - step);
+            if (focusNode) {
+                try {
+                    var cRect2 = scroller.getBoundingClientRect();
+                    var nRect2 = focusNode.getBoundingClientRect();
+                    var limit2 = Math.max(0, Math.floor((cRect2.bottom - 24) - nRect2.top));
+                    if (top - next2 > limit2) next2 = top - limit2;
+                } catch (e2) {}
+            }
+            if (next2 < top - 1) { setScrollTop(scroller, next2); return true; }
+        }
+        return false;
     }
 
     function fitRoot(el) {
@@ -984,7 +1112,7 @@
     function handleDo(d) {
         if (d === 'search') openSearch();
         else if (d === 'sort') openSort();
-        else if (d === 'more') { State.page++; renderCurrent(); }
+        else if (d === 'more') { State.page++; var fl = getFilteredSorted(); var first = fl[State.page * 24]; if (first) State.restorePid = first.id; renderCurrent(); }
         else if (d === 'retry') { State.error = null; State.loading = true; renderCurrent(); fetchCatalog(true, onCatalog); }
         else if (d === 'check-updates') checkUpdates();
         else if (d === 'update-all') {
@@ -994,7 +1122,7 @@
         else if (d === 'check-store-update') checkUpdate(true);
         else if (d === 'clear-cache') clearCache();
         else if (d === 'reload') { try { window.location.reload(); } catch (e) {} }
-        else if (d === 'back') { State.screen = State.detailFrom || 'catalog'; State.detailPlugin = null; renderCurrent(); }
+        else if (d === 'back') { State.restorePid = State.detailPlugin ? State.detailPlugin.id : ''; State.screen = State.detailFrom || 'catalog'; State.detailPlugin = null; renderCurrent(); }
         else if (d === 'install') {
             var p = State.detailPlugin;
             if (p) installPlugin(p, function () { renderCurrent(); });
@@ -1158,6 +1286,10 @@
                     State.focusNode = target2;
                     ensureVisible(target2);
                     return;
+                }
+                if (dir === 'down' || dir === 'up') {
+                    var sc = getScrollerFor(cur) || el.querySelector('.us-main');
+                    if (scrollStep(sc, dir, cur)) return;
                 }
                 if (dir === 'up') {
                     try { Lampa.Controller.toggle('head'); } catch (e) {}
@@ -1335,8 +1467,7 @@
     }
 
     // CSS injected below via variable
-    var CSS_TEXT = ':root{--us-bg:#101116;--us-surface:#1B1D25;--us-surface-2:#252936;--us-accent:#6595FF;--us-text:#FFFFFF;--us-text-2:#A0A3AE;--us-error:#FF5C65;--us-success:#49C98B;--us-warn:#F5B942}\n.us-root{position:relative;font-family:Inter,Roboto,Arial,sans-serif;color:var(--us-text);background:var(--us-bg);width:100%;height:100vh;max-height:100vh;overflow:hidden;box-sizing:border-box}\n.us-layout{display:flex;gap:16px;padding:16px;box-sizing:border-box;height:100%;min-height:0;overflow:hidden}\n.us-sidebar{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:2px}\n.us-nav{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:2px solid transparent;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease;background:var(--us-surface);font-size:18px}\n.us-nav--on{background:var(--us-surface-2);border-color:var(--us-accent)}\n.us-nav.selector.focus{transform:scale(1.04);border-color:var(--us-accent);box-shadow:0 0 14px rgba(101,149,255,.45);background:var(--us-surface-2)}\n.us-nav__ico{font-size:20px}\n.us-nav__lbl{font-size:16px}\n.us-main{flex:1;min-width:0;min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-right:4px}\n.us-screen{padding:4px 0 32px}\n.us-title{font-size:34px;font-weight:700;margin:0 0 6px}\n.us-sub{color:var(--us-text-2);font-size:18px;margin:0 0 16px}\n.us-h2{font-size:22px;margin:18px 0 10px}\n.us-stats{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}\n.us-stat{background:var(--us-surface);padding:10px 16px;border-radius:10px;font-size:16px}\n.us-stat__v{font-size:24px;font-weight:700;color:var(--us-accent);margin-right:6px}\n.us-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}\n.us-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;border:2px solid transparent;background:var(--us-accent);color:#fff;font-size:18px;font-weight:600;cursor:pointer;transition:transform .15s ease}\n.us-btn--ghost{background:var(--us-surface);color:var(--us-text)}\n.us-btn--danger{background:var(--us-error);color:#fff}\n.us-btn.selector.focus{transform:scale(1.05);box-shadow:0 0 16px rgba(101,149,255,.5);border-color:#fff}\n.us-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}\n.us-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}\n.us-tab{padding:8px 14px;border-radius:20px;border:2px solid rgba(255,255,255,.12);background:transparent;color:var(--us-text-2);font-size:16px;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}\n.us-tab--on{background:var(--us-accent);border-color:transparent;color:#fff}\n.us-tab.selector.focus{transform:scale(1.04);border-color:var(--us-accent);color:#fff}\n.us-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}\n.us-card{display:flex;gap:12px;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.06);background:var(--us-surface);cursor:pointer;transition:transform .16s ease,border-color .16s ease}\n.us-card.selector.focus{transform:scale(1.03);border-color:var(--us-accent);box-shadow:0 0 18px rgba(101,149,255,.4)}\n.us-card__icon{font-size:30px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--us-surface-2);border-radius:10px;flex-shrink:0}\n.us-card__body{flex:1;min-width:0}\n.us-card__name{font-size:20px;font-weight:700}\n.us-card__meta{font-size:14px;color:var(--us-text-2);margin:2px 0 6px}\n.us-card__desc{font-size:15px;color:var(--us-text-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n.us-card__foot{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}\n.us-status{font-size:13px;padding:3px 8px;border-radius:6px;font-weight:600}\n.us-status--not_installed{background:rgba(255,255,255,.06);color:var(--us-text-2)}\n.us-status--installed_active{background:rgba(73,201,139,.15);color:var(--us-success)}\n.us-status--installed_disabled{background:rgba(245,185,66,.15);color:var(--us-warn)}\n.us-status--update_available{background:rgba(245,185,66,.15);color:var(--us-warn)}\n.us-status--error{background:rgba(255,92,101,.15);color:var(--us-error)}\n.us-status--incompatible{background:rgba(255,92,101,.15);color:var(--us-error)}\n.us-status--manual{background:rgba(101,149,255,.15);color:var(--us-accent)}\n.us-tag{font-size:12px;padding:2px 6px;border-radius:4px;background:var(--us-surface-2);color:var(--us-text-2)}\n.us-catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}\n.us-catcard{padding:16px;border-radius:12px;border:2px solid rgba(255,255,255,.06);background:var(--us-surface);cursor:pointer;transition:transform .16s ease,border-color .16s ease}\n.us-catcard.selector.focus{transform:scale(1.04);border-color:var(--us-accent)}\n.us-catcard__name{font-size:20px;font-weight:700;text-transform:capitalize}\n.us-catcard__count{font-size:14px;color:var(--us-text-2);margin-top:4px}\n.us-detail__head{display:flex;gap:16px;align-items:center;margin:12px 0}\n.us-detail__icon{font-size:48px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:var(--us-surface);border-radius:14px}\n.us-detail__meta{color:var(--us-text-2);font-size:16px;margin:4px 0 8px}.us-detail__preview-wrap{margin:12px 0;display:flex;justify-content:center;background:var(--us-surface);border-radius:12px;padding:8px}.us-detail__preview{max-width:100%;max-height:360px;border-radius:8px;object-fit:contain;display:block}\n.us-detail__desc{font-size:18px;line-height:1.5;margin:12px 0;color:var(--us-text)}\n.us-detail__info{background:var(--us-surface);padding:12px 16px;border-radius:10px;font-size:15px;color:var(--us-text-2);margin:12px 0;line-height:1.6}\n.us-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}\n.us-settings{display:flex;flex-direction:column;gap:12px}\n.us-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--us-surface);border-radius:10px}\n.us-setting__label{font-size:18px}\n.us-setting__value{color:var(--us-text-2);font-size:16px}\n.us-load{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px;color:var(--us-text-2);font-size:18px}\n.us-spin{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--us-accent);border-radius:50%;animation:us-spin .8s linear infinite}\n@keyframes us-spin{to{transform:rotate(360deg)}}\n.us-empty{padding:40px;text-align:center;color:var(--us-text-2);font-size:18px}\n.us-error{padding:20px;color:var(--us-error);font-size:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}\n.us-hint{color:var(--us-text-2);font-size:14px;margin-top:8px}\n.us-sys{margin-top:16px;padding:10px 14px;background:var(--us-surface);border-radius:10px;font-size:14px;color:var(--us-text-2);line-height:1.6}\n@media (max-width:1280px){.us-title{font-size:28px}.us-nav__lbl{font-size:14px}.us-card__name{font-size:18px}}\n@media (min-width:2160px){.us-title{font-size:42px}.us-card__name{font-size:24px}.us-btn{font-size:20px;padding:12px 22px}}\n@media (prefers-reduced-motion:reduce){.us-root *{transition:none !important;animation:none !important}}\n';
-
+    var CSS_TEXT = ':root{--us-bg:#101116;--us-surface:#1B1D25;--us-surface-2:#252936;--us-accent:#6595FF;--us-text:#FFFFFF;--us-text-2:#A0A3AE;--us-error:#FF5C65;--us-success:#49C98B;--us-warn:#F5B942}\n.us-root{position:relative;font-family:Inter,Roboto,Arial,sans-serif;color:var(--us-text);background:var(--us-bg);width:100%;height:100vh;max-height:100vh;overflow:hidden;box-sizing:border-box}\n.us-layout{position:relative;padding:16px;box-sizing:border-box;height:100%;min-height:0;overflow:hidden}\n.us-sidebar{position:absolute;left:16px;top:16px;bottom:16px;width:220px;overflow:hidden;padding-right:2px;box-sizing:border-box}\n.us-sidebar__inner{display:flex;flex-direction:column;gap:6px;will-change:transform}\n.us-nav{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:2px solid transparent;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease;background:var(--us-surface);font-size:18px}\n.us-nav--on{background:var(--us-surface-2);border-color:var(--us-accent)}\n.us-nav.selector.focus{transform:scale(1.04);border-color:var(--us-accent);box-shadow:0 0 14px rgba(101,149,255,.45);background:var(--us-surface-2)}\n.us-nav__ico{font-size:20px}\n.us-nav__lbl{font-size:16px}\n.us-main{position:absolute;left:252px;right:16px;top:16px;bottom:16px;overflow:hidden;padding-right:4px;box-sizing:border-box}\n.us-main__inner{will-change:transform}\n.us-screen{padding:4px 0 32px}\n.us-title{font-size:34px;font-weight:700;margin:0 0 6px}\n.us-sub{color:var(--us-text-2);font-size:18px;margin:0 0 16px}\n.us-h2{font-size:22px;margin:18px 0 10px}\n.us-stats{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}\n.us-stat{background:var(--us-surface);padding:10px 16px;border-radius:10px;font-size:16px}\n.us-stat__v{font-size:24px;font-weight:700;color:var(--us-accent);margin-right:6px}\n.us-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}\n.us-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;border:2px solid transparent;background:var(--us-accent);color:#fff;font-size:18px;font-weight:600;cursor:pointer;transition:transform .15s ease}\n.us-btn--ghost{background:var(--us-surface);color:var(--us-text)}\n.us-btn--danger{background:var(--us-error);color:#fff}\n.us-more{margin:16px auto 0;padding:12px 22px;border-radius:10px;background:var(--us-surface-2);color:var(--us-text);font-size:18px;font-weight:600;text-align:center;cursor:pointer;border:2px solid transparent;transition:transform .15s ease,border-color .15s ease}\n.us-more.selector.focus{transform:scale(1.03);border-color:var(--us-accent);box-shadow:0 0 14px rgba(101,149,255,.45)}\n.us-btn.selector.focus{transform:scale(1.05);box-shadow:0 0 16px rgba(101,149,255,.5);border-color:#fff}\n.us-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}\n.us-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}\n.us-tab{padding:8px 14px;border-radius:20px;border:2px solid rgba(255,255,255,.12);background:transparent;color:var(--us-text-2);font-size:16px;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}\n.us-tab--on{background:var(--us-accent);border-color:transparent;color:#fff}\n.us-tab.selector.focus{transform:scale(1.04);border-color:var(--us-accent);color:#fff}\n.us-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}\n.us-card{display:flex;gap:12px;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.06);background:var(--us-surface);cursor:pointer;transition:transform .16s ease,border-color .16s ease}\n.us-card.selector.focus{transform:scale(1.03);border-color:var(--us-accent);box-shadow:0 0 18px rgba(101,149,255,.4)}\n.us-card__icon{font-size:30px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--us-surface-2);border-radius:10px;flex-shrink:0}\n.us-card__body{flex:1;min-width:0}\n.us-card__name{font-size:20px;font-weight:700}\n.us-card__meta{font-size:14px;color:var(--us-text-2);margin:2px 0 6px}\n.us-card__desc{font-size:15px;color:var(--us-text-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\n.us-card__foot{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}\n.us-status{font-size:13px;padding:3px 8px;border-radius:6px;font-weight:600}\n.us-status--not_installed{background:rgba(255,255,255,.06);color:var(--us-text-2)}\n.us-status--installed_active{background:rgba(73,201,139,.15);color:var(--us-success)}\n.us-status--installed_disabled{background:rgba(245,185,66,.15);color:var(--us-warn)}\n.us-status--update_available{background:rgba(245,185,66,.15);color:var(--us-warn)}\n.us-status--error{background:rgba(255,92,101,.15);color:var(--us-error)}\n.us-status--incompatible{background:rgba(255,92,101,.15);color:var(--us-error)}\n.us-status--manual{background:rgba(101,149,255,.15);color:var(--us-accent)}\n.us-tag{font-size:12px;padding:2px 6px;border-radius:4px;background:var(--us-surface-2);color:var(--us-text-2)}\n.us-catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}\n.us-catcard{padding:16px;border-radius:12px;border:2px solid rgba(255,255,255,.06);background:var(--us-surface);cursor:pointer;transition:transform .16s ease,border-color .16s ease}\n.us-catcard.selector.focus{transform:scale(1.04);border-color:var(--us-accent)}\n.us-catcard__name{font-size:20px;font-weight:700;text-transform:capitalize}\n.us-catcard__count{font-size:14px;color:var(--us-text-2);margin-top:4px}\n.us-detail__head{display:flex;gap:16px;align-items:center;margin:12px 0}\n.us-detail__icon{font-size:48px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:var(--us-surface);border-radius:14px}\n.us-detail__meta{color:var(--us-text-2);font-size:16px;margin:4px 0 8px}.us-detail__preview-wrap{margin:12px 0;display:flex;justify-content:center;background:var(--us-surface);border-radius:12px;padding:8px}.us-detail__preview{max-width:100%;max-height:360px;border-radius:8px;object-fit:contain;display:block}\n.us-detail__desc{font-size:18px;line-height:1.5;margin:12px 0;color:var(--us-text)}\n.us-detail__info{background:var(--us-surface);padding:12px 16px;border-radius:10px;font-size:15px;color:var(--us-text-2);margin:12px 0;line-height:1.6}\n.us-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}\n.us-settings{display:flex;flex-direction:column;gap:12px}\n.us-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--us-surface);border-radius:10px}\n.us-setting__label{font-size:18px}\n.us-setting__value{color:var(--us-text-2);font-size:16px}\n.us-load{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px;color:var(--us-text-2);font-size:18px}\n.us-spin{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--us-accent);border-radius:50%;animation:us-spin .8s linear infinite}\n@keyframes us-spin{to{transform:rotate(360deg)}}\n.us-empty{padding:40px;text-align:center;color:var(--us-text-2);font-size:18px}\n.us-error{padding:20px;color:var(--us-error);font-size:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}\n.us-hint{color:var(--us-text-2);font-size:14px;margin-top:8px}\n.us-sys{margin-top:16px;padding:10px 14px;background:var(--us-surface);border-radius:10px;font-size:14px;color:var(--us-text-2);line-height:1.6}\n@media (max-width:1280px){.us-title{font-size:28px}.us-nav__lbl{font-size:14px}.us-card__name{font-size:18px}}\n@media (min-width:2160px){.us-title{font-size:42px}.us-card__name{font-size:24px}.us-btn{font-size:20px;padding:12px 22px}}\n@media (prefers-reduced-motion:reduce){.us-root *{transition:none !important;animation:none !important}}\n';
     // === LAMPA EXTENSIONS STALE-CONTROLLER GUARD ===
     // В некоторых сборках Lampa после выхода из раздела «Плагины» остаётся
     // активным контроллер extensions_line от уже удалённой страницы.

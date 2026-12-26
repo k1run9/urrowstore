@@ -6,7 +6,7 @@
 
 Настройки → Плагины → Добавить:
 ```
-https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.3/store.js
+https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.4/store.js
 ```
 
 ## Что есть

@@ -11,7 +11,7 @@
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '4.2.3';
+    var STORE_VERSION = '4.2.4';
 
     function log() { try { console.log.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
     function logErr() { try { console.error.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
@@ -1519,6 +1519,41 @@
         } catch (e) {}
     }
 
+    // === NAVIGATOR GUARD ===
+    // Некоторые плагины (оформление карточки фильма и др.) добавляют в список
+    // фокуса Lampa пустые/некорректные элементы (например, пустую jQuery-выборку).
+    // При следующем перемещении фокуса Lampa падает с ошибкой
+    // "element.toggleClass is not a function". Фильтруем такие элементы.
+    var _navGuard = false;
+    function installNavigatorGuard() {
+        if (_navGuard) return;
+        _navGuard = true;
+        try {
+            var nav = window.Navigator;
+            if (!nav || typeof nav.multiAdd !== 'function' || nav.__urrow_guarded) return;
+            var origMultiAdd = nav.multiAdd;
+            function cleanList(list) {
+                var arr;
+                try {
+                    if (list && typeof list.length === 'number') arr = Array.prototype.slice.call(list);
+                    else if (list) arr = [list];
+                    else arr = [];
+                } catch (e) { return list; }
+                var out = [];
+                for (var i = 0; i < arr.length; i++) {
+                    var el = arr[i];
+                    if (el && typeof el.toggleClass === 'function') out.push(el);
+                }
+                return out;
+            }
+            nav.multiAdd = function (elements) {
+                try { return origMultiAdd.call(this, cleanList(elements)); }
+                catch (e) { return origMultiAdd.apply(this, arguments); }
+            };
+            nav.__urrow_guarded = true;
+        } catch (e) {}
+    }
+
     // === INIT ===
     var _opening = false;
     function openStore() {
@@ -1531,6 +1566,7 @@
     function init() {
         log('init v=' + lampaDigital());
         installExtensionsGuard();
+        installNavigatorGuard();
         try { Lampa.Storage.set('urrowstore_ver', STORE_VERSION); } catch (e) {}
         try {
             window.addEventListener('resize', function () { if (State.el) fitRoot(State.el); });

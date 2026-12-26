@@ -198,7 +198,7 @@ async function main() {
     const newPluginsFile = {
         version: prevPlugins.version || newCatalog.version,
         updated: newCatalog.updated,
-        store_url: (versionInfo && versionInfo.url) || prevPlugins.store_url || 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.3/store.js',
+        store_url: (versionInfo && versionInfo.url) || prevPlugins.store_url || 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.4/store.js',
         plugins: newPlugins
     };
     saveJSON(PLUGINS_PATH, newPluginsFile);

@@ -2,7 +2,15 @@
 
 ## 2026-12-28
 
-Изменений нет.
+- + **Skip Intro** (skip-intro) — новый плагин
+- + **Track Remember** (track-remember) — новый плагин
+- + **Adaptive Subtitles** (adaptive-subtitles) — новый плагин
+- + **WatchOrder** (watchorder) — новый плагин
+- + **LAMPA TUBE** (lampa-tube) — новый плагин
+- + **Lampa Suite** (lampa-suite) — новый плагин
+- + **Kinopolka** (kinopolka) — новый плагин
+- + **Torr Avail** (torr-avail) — новый плагин
+- + **Parser Switch** (parser-switch) — новый плагин
 
 # CHANGELOG
 

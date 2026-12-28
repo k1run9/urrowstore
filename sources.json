@@ -755,7 +755,7 @@
     "description": "Улучшение пользовательского опыта",
     "author": "cevamnelampaplagin",
     "repo": "https://github.com/cevamnelampaplagin/tytnemanichogodobrogo",
-    "script_url": "https://raw.githubusercontent.com/cevamnelampaplagin/tytnemanichogodobrogo/main/ux.js",
+    "script_url": "https://cdn.jsdelivr.net/gh/cevamnelampaplagin/tytnemanichogodobrogo@main/ux.js",
     "category": "interface",
     "min_lampa_version": "1980000"
   },
@@ -775,7 +775,7 @@
     "description": "Тест скорости соединения",
     "author": "max-lampa",
     "repo": "https://github.com/max-lampa/MAX",
-    "script_url": "https://raw.githubusercontent.com/max-lampa/MAX/main/speed.js",
+    "script_url": "https://cdn.jsdelivr.net/gh/max-lampa/MAX@main/speed.js",
     "category": "misc",
     "min_lampa_version": "1980000"
   },
@@ -797,6 +797,152 @@
     "repo": "https://github.com/arst113/log",
     "script_url": "https://arst113.github.io/log/NewPhoneMenu.js",
     "category": "interface",
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "skip-intro",
+    "name": "Skip Intro",
+    "description": "Кнопка пропуска заставок, превью и титров в сериалах, фильмах и аниме",
+    "author": "emoorpheus",
+    "repo": "https://github.com/emoorpheus/lampa-skip-intro",
+    "script_url": "https://emoorpheus.github.io/lampa-skip-intro/autoskip.js",
+    "category": "utility",
+    "icon": "⏭️",
+    "tags": [
+      "плеер",
+      "заставки",
+      "титры",
+      "сериалы"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "track-remember",
+    "name": "Track Remember",
+    "description": "Запоминает выбранную озвучку и субтитры между сериями и сезонами",
+    "author": "emoorpheus",
+    "repo": "https://github.com/emoorpheus/lampa-track-remember",
+    "script_url": "https://emoorpheus.github.io/lampa-track-remember/track_remember.js",
+    "category": "utility",
+    "icon": "🎚️",
+    "tags": [
+      "озвучка",
+      "субтитры",
+      "сериалы"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "adaptive-subtitles",
+    "name": "Adaptive Subtitles",
+    "description": "Приглушает субтитры в HDR, Dolby Vision и HLG, чтобы белый текст не слепил на OLED",
+    "author": "emoorpheus",
+    "repo": "https://github.com/emoorpheus/lampa-adaptive-subtitles",
+    "script_url": "https://emoorpheus.github.io/lampa-adaptive-subtitles/adaptive_subs.js",
+    "category": "ui",
+    "icon": "🔅",
+    "tags": [
+      "субтитры",
+      "hdr",
+      "oled"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "watchorder",
+    "name": "WatchOrder",
+    "description": "Подскажет, что посмотреть до фильма или сериала, и в каком порядке (по спискам TMDB)",
+    "author": "Fikus-sup4ik",
+    "repo": "https://github.com/Fikus-sup4ik/lampa-watchorder",
+    "script_url": "https://fikus-sup4ik.github.io/lampa-watchorder/dist/watchorder.min.js",
+    "category": "content",
+    "icon": "🧭",
+    "tags": [
+      "порядок",
+      "франшизы",
+      "tmdb"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "lampa-tube",
+    "name": "LAMPA TUBE",
+    "description": "YouTube в Lampa: лента, подписки, Shorts и SponsorBlock (нужен ключ YouTube Data API)",
+    "author": "Fikus-sup4ik",
+    "repo": "https://github.com/Fikus-sup4ik/lampa-tube",
+    "script_url": "https://fikus-sup4ik.github.io/lampa-tube/lampa-tube.js",
+    "category": "online",
+    "icon": "📺",
+    "tags": [
+      "youtube",
+      "видео",
+      "sponsorblock"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "lampa-suite",
+    "name": "Lampa Suite",
+    "description": "Модульный плагин: 6 тем интерфейса, подборки TMDB, кино-рулетка и таймер сна",
+    "author": "Wabaka69",
+    "repo": "https://github.com/Wabaka69/lampa-suite",
+    "script_url": "https://wabaka69.github.io/lampa-suite/lampa-suite.js",
+    "category": "ui",
+    "icon": "🎨",
+    "tags": [
+      "темы",
+      "подборки",
+      "рулетка",
+      "интерфейс"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "kinopolka",
+    "name": "Kinopolka",
+    "description": "Публичные списки Кинопоиска в сетке постеров, без входа в аккаунт",
+    "author": "iHanatos",
+    "repo": "https://github.com/iHanatos/kinopolka-lampa",
+    "script_url": "https://cdn.jsdelivr.net/gh/iHanatos/kinopolka-lampa@main/plugin.js",
+    "category": "content",
+    "icon": "🎬",
+    "tags": [
+      "кинопоиск",
+      "списки",
+      "подборки"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "torr-avail",
+    "name": "Torr Avail",
+    "description": "Показывает реальные сиды и пиры раздачи через ваш TorrServer до запуска",
+    "author": "vanyayakush",
+    "repo": "https://github.com/vanyayakush/lampa-torr-avail",
+    "script_url": "https://vanyayakush.github.io/lampa-torr-avail/torr_avail.js",
+    "category": "utility",
+    "icon": "🌱",
+    "tags": [
+      "торренты",
+      "torrserver",
+      "сиды"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "parser-switch",
+    "name": "Parser Switch",
+    "description": "Свой список парсеров Jackett/JacRed с переключением в один тап и проверкой доступности",
+    "author": "TetriBee",
+    "repo": "https://github.com/TetriBee/lampa-parser-switch",
+    "script_url": "https://cdn.jsdelivr.net/gh/TetriBee/lampa-parser-switch@main/plugin.js",
+    "category": "utility",
+    "icon": "🔀",
+    "tags": [
+      "парсеры",
+      "jackett",
+      "jacred"
+    ],
     "min_lampa_version": "1980000"
   }
 ]

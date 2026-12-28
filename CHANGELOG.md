@@ -2,6 +2,12 @@
 
 ## 2026-12-28
 
+Изменений нет.
+
+# CHANGELOG
+
+## 2026-12-28
+
 - ↑ **URROW Store** (urrowstore): v4.3.1 → v4.3.2
 
 # CHANGELOG

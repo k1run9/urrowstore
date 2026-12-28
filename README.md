@@ -6,7 +6,7 @@
 
 Настройки → Плагины → Добавить:
 ```
-https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.5/loader.js
+https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.0/loader.js
 ```
 
 ## Что есть
@@ -25,3 +25,13 @@ https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.5/loader.js
 
 - https://github.com/k1run9/urrowstore
 - https://raw.githubusercontent.com/k1run9/urrowstore/main/catalog.json
+
+## Статус готовности плагина
+
+В `sources.json` у каждого плагина есть поле `setup`:
+
+- `ready` — работает сразу, настраивать ничего не нужно;
+- `optional` — работает сразу, но часть функций требует дополнительных настроек (описание — в `setup_note`);
+- `required` — перед использованием нужно настроить (что именно и где — в `setup_note`).
+
+Store показывает статус на карточке плагина («✓ Готов к использованию» или «⚙ Требует настройки»), на странице плагина и предупреждает при установке.

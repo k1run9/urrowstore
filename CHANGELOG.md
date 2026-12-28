@@ -8,6 +8,18 @@
 
 ## 2026-12-28
 
+- ↑ **URROW Store** (urrowstore): v4.2.5 → v4.3.0
+
+# CHANGELOG
+
+## 2026-12-28
+
+Изменений нет.
+
+# CHANGELOG
+
+## 2026-12-28
+
 - + **Skip Intro** (skip-intro) — новый плагин
 - + **Track Remember** (track-remember) — новый плагин
 - + **Adaptive Subtitles** (adaptive-subtitles) — новый плагин

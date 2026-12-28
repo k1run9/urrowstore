@@ -13,7 +13,7 @@ const PLUGINS_PATH = path.join(__dirname, 'plugins.json');
 const CHANGELOG_PATH = path.join(__dirname, 'CHANGELOG.md');
 const RATINGS_PATH = path.join(__dirname, 'ratings.json');
 const VERSION_PATH = path.join(__dirname, 'version.json');
-const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.5/loader.js';
+const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.0/loader.js';
 
 function loadJSON(filepath, fallback) {
     try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }
@@ -40,9 +40,23 @@ function semverToDigital(v) {
     return isNaN(nn) ? null : nn;
 }
 
+function normalizeSetup(v) {
+    return (v === 'required' || v === 'optional') ? v : 'ready';
+}
+// setup: ready | optional | required (из sources.json; если не указано — ready)
+function pickSetup(source, prev, meta) {
+    if (source && (source.setup === 'ready' || source.setup === 'optional' || source.setup === 'required')) {
+        return { setup: source.setup, setup_note: String(source.setup_note || '').trim() };
+    }
+    const s = (prev && prev.setup) || (meta && meta.setup);
+    const n = (prev && prev.setup_note) || (meta && meta.setup_note) || '';
+    return { setup: normalizeSetup(s), setup_note: String(n).trim() };
+}
+
 async function checkPlugin(source, prevCatalog, prevPlugins) {
     const prev = prevCatalog.find(p => p.id === source.id) || {};
     const meta = (prevPlugins || []).find(p => p && (p.id === source.id || p.url === source.script_url)) || {};
+    const setupInfo = pickSetup(source, prev, meta);
     const rawMin = source.min_version || meta.min_version || source.min_lampa_version || '3.0.0';
     const minVersion = (typeof rawMin === 'string' && rawMin.indexOf('.') >= 0 && parseInt(rawMin) < 100000) ? rawMin : '3.0.0';
     let minDigital = source.min_version ? semverToDigital(source.min_version) : (meta.min_version ? semverToDigital(meta.min_version) : null);
@@ -64,6 +78,8 @@ async function checkPlugin(source, prevCatalog, prevPlugins) {
         icon: meta.icon || source.icon || '📦',
         dependencies: source.dependencies || meta.dependencies || [],
         permissions: source.permissions || meta.permissions || [],
+        setup: setupInfo.setup,
+        setup_note: setupInfo.setup_note,
         changelog: source.changelog_url || source.changelog || meta.changelog || '',
         preview: meta.preview || source.preview || '',
         enabled: (typeof source.enabled_override !== 'undefined') ? !!source.enabled_override : true,
@@ -171,7 +187,11 @@ async function main() {
     // keep plugins that exist only in plugins.json (e.g. URROW Store itself)
     for (const meta of prevPluginList) {
         if (!meta || covered['id:' + meta.id] || covered['url:' + meta.url]) continue;
-        newPlugins.push(meta);
+        const kept = Object.assign({}, meta);
+        const keptSetup = pickSetup({}, null, meta);
+        kept.setup = keptSetup.setup;
+        kept.setup_note = keptSetup.setup_note;
+        newPlugins.push(kept);
         covered['id:' + meta.id] = true;
         covered['url:' + meta.url] = true;
     }

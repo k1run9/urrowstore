@@ -5,7 +5,7 @@
     window.__urrow_loader = true;
 
     var VERSION_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/version.json';
-    var FALLBACK_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.2.5/store.js';
+    var FALLBACK_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.0/store.js';
     var ALLOWED = /^https:\/\/cdn\.jsdelivr\.net\/gh\/k1run9\/urrowstore@[A-Za-z0-9._-]+\/store\.js$/i;
 
     var done = false;

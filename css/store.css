@@ -380,3 +380,15 @@
     color: rgba(255, 255, 255, 0.7);
     font-weight: 700;
 }
+
+/* Статус готовности плагина: готов к использованию / требует настройки */
+.us-setup{font-size:13px;padding:3px 8px;border-radius:6px;font-weight:600}
+.us-setup--ready{background:rgba(73,201,139,.15);color:var(--us-success)}
+.us-setup--required{background:rgba(245,185,66,.18);color:var(--us-warn)}
+.us-setupbox{padding:12px 16px;border-radius:10px;margin:12px 0;border-left:4px solid var(--us-success);background:rgba(73,201,139,.10)}
+.us-setupbox--required{border-left-color:var(--us-warn);background:rgba(245,185,66,.12)}
+.us-setupbox__title{font-size:18px;font-weight:700;margin-bottom:4px}
+.us-setupbox--ready .us-setupbox__title{color:var(--us-success)}
+.us-setupbox--required .us-setupbox__title{color:var(--us-warn)}
+.us-setupbox__text{font-size:16px;line-height:1.45;color:var(--us-text)}
+.us-modal-warn{margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(245,185,66,.15);color:#F5B942;font-size:15px;line-height:1.4}

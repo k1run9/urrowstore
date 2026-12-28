@@ -13,7 +13,7 @@ const PLUGINS_PATH = path.join(__dirname, 'plugins.json');
 const CHANGELOG_PATH = path.join(__dirname, 'CHANGELOG.md');
 const RATINGS_PATH = path.join(__dirname, 'ratings.json');
 const VERSION_PATH = path.join(__dirname, 'version.json');
-const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.0/loader.js';
+const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.1/loader.js';
 
 function loadJSON(filepath, fallback) {
     try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }

@@ -7,7 +7,7 @@
     var PLUGINS_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/plugins.json';
     var CATALOG_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/catalog.json';
     var VERSION_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/version.json';
-    var STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.0/loader.js';
+    var STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.1/loader.js';
     var CACHE_KEY = 'urrow_catalog_cache';
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';
@@ -1659,6 +1659,15 @@
         installExtensionsGuard();
         installNavigatorGuard();
         migrateStoreUrl();
+        try {
+            // Сброс старого кэша каталога после обновления: в нём ещё нет статусов готовности (setup).
+            var catalogSchema = Lampa.Storage.get('urrow_catalog_schema', '');
+            if (catalogSchema !== '2') {
+                Lampa.Storage.erase(CACHE_KEY);
+                Lampa.Storage.erase(CACHE_TIME_KEY);
+                Lampa.Storage.set('urrow_catalog_schema', '2');
+            }
+        } catch (e0) {}
         try { Lampa.Storage.set('urrowstore_ver', STORE_VERSION); } catch (e) {}
         try {
             window.addEventListener('resize', function () { if (State.el) fitRoot(State.el); });

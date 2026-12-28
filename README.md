@@ -6,7 +6,7 @@
 
 Настройки → Плагины → Добавить:
 ```
-https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.0/loader.js
+https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.1/loader.js
 ```
 
 ## Что есть

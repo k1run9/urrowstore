@@ -7,12 +7,12 @@
     var PLUGINS_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/plugins.json';
     var CATALOG_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/catalog.json';
     var VERSION_URL = 'https://raw.githubusercontent.com/k1run9/urrowstore/main/version.json';
-    var STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.1/loader.js';
+    var STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.2/loader.js';
     var CACHE_KEY = 'urrow_catalog_cache';
     var CACHE_TIME_KEY = 'urrow_catalog_cache_time';
     var REGISTRY_KEY = 'urrow_registry';
     var CACHE_TTL = 3 * 3600 * 1000;
-    var STORE_VERSION = '4.3.0';
+    var STORE_VERSION = '4.3.2';
 
     function log() { try { console.log.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }
     function logErr() { try { console.error.apply(console, ['[urrowstore]'].concat(Array.prototype.slice.call(arguments))); } catch (e) {} }

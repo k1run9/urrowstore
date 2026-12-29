@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-29
+
+- ↑ **Lampa Suite** (lampa-suite): v1.0.0 → v1.0.1
+
+# CHANGELOG
+
 ## 2026-12-28
 
 Изменений нет.

@@ -13,7 +13,7 @@ const PLUGINS_PATH = path.join(__dirname, 'plugins.json');
 const CHANGELOG_PATH = path.join(__dirname, 'CHANGELOG.md');
 const RATINGS_PATH = path.join(__dirname, 'ratings.json');
 const VERSION_PATH = path.join(__dirname, 'version.json');
-const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.3.2/loader.js';
+const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.4.0/loader.js';
 
 function loadJSON(filepath, fallback) {
     try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }
@@ -43,6 +43,18 @@ function semverToDigital(v) {
 function normalizeSetup(v) {
     return (v === 'required' || v === 'optional') ? v : 'ready';
 }
+function normalizePricing(v) {
+    return (v === 'paid' || v === 'freemium') ? v : 'free';
+}
+// pricing: free | paid | freemium (из sources.json; по умолчанию free)
+function pickPricing(source, prev, meta) {
+    if (source && (source.pricing === 'free' || source.pricing === 'paid' || source.pricing === 'freemium')) {
+        return { pricing: source.pricing, pricing_note: String(source.pricing_note || '').trim() };
+    }
+    const p = (prev && prev.pricing) || (meta && meta.pricing);
+    const n = (prev && prev.pricing_note) || (meta && meta.pricing_note) || '';
+    return { pricing: normalizePricing(p), pricing_note: String(n).trim() };
+}
 // setup: ready | optional | required (из sources.json; если не указано — ready)
 function pickSetup(source, prev, meta) {
     if (source && (source.setup === 'ready' || source.setup === 'optional' || source.setup === 'required')) {
@@ -57,6 +69,7 @@ async function checkPlugin(source, prevCatalog, prevPlugins) {
     const prev = prevCatalog.find(p => p.id === source.id) || {};
     const meta = (prevPlugins || []).find(p => p && (p.id === source.id || p.url === source.script_url)) || {};
     const setupInfo = pickSetup(source, prev, meta);
+    const pricingInfo = pickPricing(source, prev, meta);
     const rawMin = source.min_version || meta.min_version || source.min_lampa_version || '3.0.0';
     const minVersion = (typeof rawMin === 'string' && rawMin.indexOf('.') >= 0 && parseInt(rawMin) < 100000) ? rawMin : '3.0.0';
     let minDigital = source.min_version ? semverToDigital(source.min_version) : (meta.min_version ? semverToDigital(meta.min_version) : null);
@@ -80,6 +93,8 @@ async function checkPlugin(source, prevCatalog, prevPlugins) {
         permissions: source.permissions || meta.permissions || [],
         setup: setupInfo.setup,
         setup_note: setupInfo.setup_note,
+        pricing: pricingInfo.pricing,
+        pricing_note: pricingInfo.pricing_note,
         changelog: source.changelog_url || source.changelog || meta.changelog || '',
         preview: meta.preview || source.preview || '',
         enabled: (typeof source.enabled_override !== 'undefined') ? !!source.enabled_override : true,
@@ -191,6 +206,9 @@ async function main() {
         const keptSetup = pickSetup({}, null, meta);
         kept.setup = keptSetup.setup;
         kept.setup_note = keptSetup.setup_note;
+        const keptPricing = pickPricing({}, null, meta);
+        kept.pricing = keptPricing.pricing;
+        kept.pricing_note = keptPricing.pricing_note;
         newPlugins.push(kept);
         covered['id:' + meta.id] = true;
         covered['url:' + meta.url] = true;

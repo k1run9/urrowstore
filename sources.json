@@ -9,7 +9,8 @@
     "category": "catalog",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Раздел «Кинообзор» заработает после добавления YouTube-каналов в Настройках → Flixio; свой источник JacRed и ключ TMDB можно указать там же."
+    "setup_note": "Раздел «Кинообзор» заработает после добавления YouTube-каналов в Настройках → Flixio; свой источник JacRed и ключ TMDB можно указать там же.",
+    "pricing": "free"
   },
   {
     "id": "temav",
@@ -20,7 +21,8 @@
     "script_url": "https://tvigl.github.io/plugins/TemaV.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "vestnik",
@@ -31,7 +33,8 @@
     "script_url": "https://tvigl.github.io/plugins/Vestnik.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "streamings",
@@ -42,7 +45,8 @@
     "script_url": "https://tvigl.github.io/plugins/streamings.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "easytorrent",
@@ -54,7 +58,8 @@
     "category": "torrent",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Готовые настройки уже встроены; при желании приоритеты можно изменить через QR-визард в Настройках → EasyTorrent."
+    "setup_note": "Готовые настройки уже встроены; при желании приоритеты можно изменить через QR-визард в Настройках → EasyTorrent.",
+    "pricing": "free"
   },
   {
     "id": "dorama",
@@ -65,7 +70,8 @@
     "script_url": "https://tvigl.github.io/plugins/dorama.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "rutube",
@@ -76,7 +82,8 @@
     "script_url": "https://tvigl.github.io/plugins/rutube.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "appletv-tvigl",
@@ -87,7 +94,8 @@
     "script_url": "https://tvigl.github.io/plugins/appleTV.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "rate",
@@ -99,7 +107,8 @@
     "category": "interface",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Работает со встроенным ключом Кинопоиска; свой API-ключ можно указать в Настройках → Rate."
+    "setup_note": "Работает со встроенным ключом Кинопоиска; свой API-ключ можно указать в Настройках → Rate.",
+    "pricing": "free"
   },
   {
     "id": "rating-omdb",
@@ -110,7 +119,8 @@
     "script_url": "https://tvigl.github.io/plugins/rating_omdb.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "maxsm-ratings",
@@ -121,7 +131,8 @@
     "script_url": "https://tvigl.github.io/plugins/maxsm_ratings.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "rating-quality",
@@ -132,7 +143,8 @@
     "script_url": "https://tvigl.github.io/plugins/rating-quality.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "rating-year",
@@ -143,7 +155,8 @@
     "script_url": "https://tvigl.github.io/plugins/rating_year_plugin.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "ratingup",
@@ -154,7 +167,8 @@
     "script_url": "https://tvigl.github.io/plugins/ratingup.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "vote-colour",
@@ -165,7 +179,8 @@
     "script_url": "https://tvigl.github.io/plugins/vote_colour.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "drxaos-themes",
@@ -177,7 +192,8 @@
     "category": "interface",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Темы работают сразу; свой ключ TMDB и адрес JacRed нужны только для дополнительных сведений о сезонах и качестве (Настройки → Drxaos Themes)."
+    "setup_note": "Темы работают сразу; свой ключ TMDB и адрес JacRed нужны только для дополнительных сведений о сезонах и качестве (Настройки → Drxaos Themes).",
+    "pricing": "free"
   },
   {
     "id": "mobtheme",
@@ -188,7 +204,8 @@
     "script_url": "https://tvigl.github.io/plugins/mobtheme.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "3buttons",
@@ -199,7 +216,8 @@
     "script_url": "https://tvigl.github.io/plugins/3buttons.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "cardify",
@@ -210,7 +228,8 @@
     "script_url": "https://tvigl.github.io/plugins/cardify.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "top-bar",
@@ -221,7 +240,8 @@
     "script_url": "https://tvigl.github.io/plugins/top_bar.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "logo",
@@ -232,7 +252,8 @@
     "script_url": "https://tvigl.github.io/plugins/logo.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "phone-menu",
@@ -243,7 +264,8 @@
     "script_url": "https://tvigl.github.io/plugins/phone_menu.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "collections",
@@ -254,7 +276,8 @@
     "script_url": "https://tvigl.github.io/plugins/collections.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "seasons",
@@ -265,7 +288,8 @@
     "script_url": "https://tvigl.github.io/plugins/seasons.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "quality",
@@ -276,7 +300,8 @@
     "script_url": "https://tvigl.github.io/plugins/quality.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "surs-quality",
@@ -287,7 +312,8 @@
     "script_url": "https://tvigl.github.io/plugins/surs_quality.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "source-sort",
@@ -298,7 +324,8 @@
     "script_url": "https://tvigl.github.io/plugins/source_sort.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "sources",
@@ -309,7 +336,8 @@
     "script_url": "https://tvigl.github.io/plugins/sources.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "src-filter",
@@ -320,7 +348,8 @@
     "script_url": "https://tvigl.github.io/plugins/src-filter.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "head-filter",
@@ -331,7 +360,8 @@
     "script_url": "https://tvigl.github.io/plugins/head_filter.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "tiptop",
@@ -342,7 +372,8 @@
     "script_url": "https://tvigl.github.io/plugins/tiptop.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "new-released",
@@ -353,7 +384,8 @@
     "script_url": "https://tvigl.github.io/plugins/new_released.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "shots",
@@ -364,7 +396,8 @@
     "script_url": "https://tvigl.github.io/plugins/shots.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "cache",
@@ -375,7 +408,8 @@
     "script_url": "https://tvigl.github.io/plugins/cache.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "exit",
@@ -386,7 +420,8 @@
     "script_url": "https://tvigl.github.io/plugins/exit.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "notrailers",
@@ -397,7 +432,8 @@
     "script_url": "https://tvigl.github.io/plugins/notrailers.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "torrents-styles",
@@ -408,7 +444,8 @@
     "script_url": "https://tvigl.github.io/plugins/torrents_styles.js",
     "category": "torrent",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "menu-editor",
@@ -419,7 +456,8 @@
     "script_url": "https://tvigl.github.io/plugins/menu_editor.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "studios",
@@ -430,7 +468,8 @@
     "script_url": "https://tvigl.github.io/plugins/studios.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "tmdb-mod",
@@ -441,7 +480,8 @@
     "script_url": "https://tvigl.github.io/plugins/tmdb_mod.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "aloader",
@@ -453,7 +493,8 @@
     "category": "interface",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "После установки включите плагин: Настройки → Анимация Загрузки → «Включить» (по умолчанию он выключен)."
+    "setup_note": "После установки включите плагин: Настройки → Анимация Загрузки → «Включить» (по умолчанию он выключен).",
+    "pricing": "free"
   },
   {
     "id": "player",
@@ -464,7 +505,8 @@
     "script_url": "https://tvigl.github.io/plugins/player.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "ai-search",
@@ -476,7 +518,9 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "В Настройках → AI Поиск выберите провайдера, укажите модель и API-ключ, а также ключ TMDB — без них поиск не работает."
+    "setup_note": "В Настройках → AI Поиск выберите провайдера, укажите модель и API-ключ, а также ключ TMDB — без них поиск не работает.",
+    "pricing": "freemium",
+    "pricing_note": "нужен API-ключ LLM-провайдера"
   },
   {
     "id": "wiki",
@@ -487,7 +531,8 @@
     "script_url": "https://tvigl.github.io/plugins/Wiki.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "wikifind",
@@ -498,7 +543,8 @@
     "script_url": "https://tvigl.github.io/plugins/WikiFind.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "yandex-music",
@@ -510,7 +556,8 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Нужны cookies Яндекса: заполните поля Session_id, yandexuid, yandex_login и L-токен в Настройках → Яндекс Музыка — без них музыка не загрузится."
+    "setup_note": "Нужны cookies Яндекса: заполните поля Session_id, yandexuid, yandex_login и L-токен в Настройках → Яндекс Музыка — без них музыка не загрузится.",
+    "pricing": "free"
   },
   {
     "id": "online-serve",
@@ -522,7 +569,8 @@
     "category": "player",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Добавьте адрес своего Lampac/BWA-сервера: Настройки → Онлайн → «Добавить сервер» (например, 192.168.1.1:9118)."
+    "setup_note": "Добавьте адрес своего Lampac/BWA-сервера: Настройки → Онлайн → «Добавить сервер» (например, 192.168.1.1:9118).",
+    "pricing": "free"
   },
   {
     "id": "season-fix",
@@ -533,7 +581,8 @@
     "script_url": "https://ipavlin98.github.io/lmp-plugins/season-fix.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "interface-ipavlin",
@@ -544,7 +593,8 @@
     "script_url": "https://ipavlin98.github.io/lmp-plugins/int.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "cardify-rating",
@@ -555,7 +605,8 @@
     "script_url": "https://ipavlin98.github.io/lmp-plugins/cardify.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "logo-ipavlin",
@@ -566,7 +617,8 @@
     "script_url": "https://ipavlin98.github.io/lmp-plugins/logo.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "series-progress",
@@ -577,7 +629,8 @@
     "script_url": "https://ipavlin98.github.io/lmp-plugins/series-progress-fix.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "torrent-styles-ipavlin",
@@ -588,7 +641,8 @@
     "script_url": "https://ipavlin98.github.io/lmp-plugins/torr-styles.js",
     "category": "torrent",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "pip",
@@ -600,7 +654,8 @@
     "category": "player",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Картинка в картинке работает только со встроенным плеером Lampa — при необходимости переключите плеер в настройках."
+    "setup_note": "Картинка в картинке работает только со встроенным плеером Lampa — при необходимости переключите плеер в настройках.",
+    "pricing": "free"
   },
   {
     "id": "rutube-trailers",
@@ -611,7 +666,8 @@
     "script_url": "https://ipavlin98.github.io/lmp-plugins/rt.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "lnum",
@@ -622,7 +678,8 @@
     "script_url": "https://levende.github.io/lampa-plugins/lnum.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "bookmarks-sync",
@@ -634,7 +691,8 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Нужен аккаунт CUB: откройте Настройки → Bookmarks → CUB Синхронизация и привяжите устройство по QR-коду или коду из личного кабинета CUB."
+    "setup_note": "Нужен аккаунт CUB: откройте Настройки → Bookmarks → CUB Синхронизация и привяжите устройство по QR-коду или коду из личного кабинета CUB.",
+    "pricing": "free"
   },
   {
     "id": "profiles",
@@ -645,7 +703,8 @@
     "script_url": "https://levende.github.io/lampa-plugins/profiles.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "tmdb-networks",
@@ -656,7 +715,8 @@
     "script_url": "https://levende.github.io/lampa-plugins/tmdb-networks.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "custom-favs",
@@ -667,7 +727,8 @@
     "script_url": "https://levende.github.io/lampa-plugins/custom-favs.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "lampac-src-filter",
@@ -678,7 +739,8 @@
     "script_url": "https://levende.github.io/lampa-plugins/lampac-src-filter.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "anti-dmca",
@@ -689,7 +751,8 @@
     "script_url": "https://levende.github.io/lampa-plugins/anti-dmca.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "easytorrent-darkest",
@@ -701,7 +764,8 @@
     "category": "torrent",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Готовые настройки уже встроены; при желании приоритеты можно изменить через QR-визард в Настройках → EasyTorrent."
+    "setup_note": "Готовые настройки уже встроены; при желании приоритеты можно изменить через QR-визард в Настройках → EasyTorrent.",
+    "pricing": "free"
   },
   {
     "id": "applecation",
@@ -713,7 +777,8 @@
     "category": "interface",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Рейтинги по умолчанию выключены: включите «Показывать рейтинги» в Настройках → Applecation. Для Кинопоиска и MDBList дополнительно нужны свои API-ключи."
+    "setup_note": "Рейтинги по умолчанию выключены: включите «Показывать рейтинги» в Настройках → Applecation. Для Кинопоиска и MDBList дополнительно нужны свои API-ключи.",
+    "pricing": "free"
   },
   {
     "id": "infusesync",
@@ -725,7 +790,8 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Нужен приёмник InfuseSync в вашей сети: укажите его адрес в Настройках → InfuseSync (по умолчанию iphone.local)."
+    "setup_note": "Нужен приёмник InfuseSync в вашей сети: укажите его адрес в Настройках → InfuseSync (по умолчанию iphone.local).",
+    "pricing": "free"
   },
   {
     "id": "its-appletv",
@@ -737,7 +803,8 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Команда «Save to Infuse» работает на устройствах Apple с приложением Infuse; остальные твики интерфейса — сразу."
+    "setup_note": "Команда «Save to Infuse» работает на устройствах Apple с приложением Infuse; остальные твики интерфейса — сразу.",
+    "pricing": "free"
   },
   {
     "id": "aloader-iam",
@@ -749,7 +816,8 @@
     "category": "interface",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "После установки включите плагин: Настройки → Анимация Загрузки → «Включить» (по умолчанию он выключен)."
+    "setup_note": "После установки включите плагин: Настройки → Анимация Загрузки → «Включить» (по умолчанию он выключен).",
+    "pricing": "free"
   },
   {
     "id": "srcswap",
@@ -760,7 +828,8 @@
     "script_url": "https://iamonefm.github.io/srcswap.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "bb123",
@@ -771,7 +840,8 @@
     "script_url": "https://iamonefm.github.io/bb123.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "movplg",
@@ -782,7 +852,8 @@
     "script_url": "https://iamonefm.github.io/movplg.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "ru-lampa",
@@ -793,7 +864,8 @@
     "script_url": "https://evgenkotta.github.io/ru-lampa/rus_actual.js",
     "category": "catalog",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "rating1",
@@ -804,7 +876,8 @@
     "script_url": "https://zbirach.github.io/rating1.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "syncpro",
@@ -816,7 +889,8 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Нужен свой сервер синхронизации (Cloudflare Worker) и ключ доступа: вставьте ключ в Настройки → Синхронизация → «Ключ доступа к серверу»."
+    "setup_note": "Нужен свой сервер синхронизации (Cloudflare Worker) и ключ доступа: вставьте ключ в Настройки → Синхронизация → «Ключ доступа к серверу».",
+    "pricing": "free"
   },
   {
     "id": "card-overlay",
@@ -828,7 +902,8 @@
     "category": "interface",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Работает со встроенным пулом ключей Кинопоиска; свой API-ключ можно указать в настройках плагина."
+    "setup_note": "Работает со встроенным пулом ключей Кинопоиска; свой API-ключ можно указать в настройках плагина.",
+    "pricing": "free"
   },
   {
     "id": "nsl",
@@ -840,7 +915,8 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Избранное и таймлайн работают локально; синхронизация между устройствами через GitHub Gist — после указания токена и ID гиста в настройках NSL."
+    "setup_note": "Избранное и таймлайн работают локально; синхронизация между устройствами через GitHub Gist — после указания токена и ID гиста в настройках NSL.",
+    "pricing": "free"
   },
   {
     "id": "ux",
@@ -851,7 +927,8 @@
     "script_url": "https://cdn.jsdelivr.net/gh/cevamnelampaplagin/tytnemanichogodobrogo@main/ux.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "autoplay",
@@ -862,7 +939,8 @@
     "script_url": "https://imjamoe1.github.io/autoplay.js",
     "category": "player",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "speed",
@@ -873,7 +951,8 @@
     "script_url": "https://cdn.jsdelivr.net/gh/max-lampa/MAX@main/speed.js",
     "category": "misc",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "filter-content",
@@ -885,7 +964,8 @@
     "category": "misc",
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Все фильтры по умолчанию выключены: откройте Настройки → Интерфейс → «Фильтр контента» и включите нужные фильтры."
+    "setup_note": "Все фильтры по умолчанию выключены: откройте Настройки → Интерфейс → «Фильтр контента» и включите нужные фильтры.",
+    "pricing": "free"
   },
   {
     "id": "new-phone-menu",
@@ -896,7 +976,8 @@
     "script_url": "https://arst113.github.io/log/NewPhoneMenu.js",
     "category": "interface",
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "skip-intro",
@@ -915,7 +996,8 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Пропуск заставок работает сразу; анализ глав и аудио-детект точнее с TorrServer и ffprobe (Настройки → Skip Intro)."
+    "setup_note": "Пропуск заставок работает сразу; анализ глав и аудио-детект точнее с TorrServer и ffprobe (Настройки → Skip Intro).",
+    "pricing": "free"
   },
   {
     "id": "track-remember",
@@ -932,7 +1014,8 @@
       "сериалы"
     ],
     "min_lampa_version": "1980000",
-    "setup": "ready"
+    "setup": "ready",
+    "pricing": "free"
   },
   {
     "id": "adaptive-subtitles",
@@ -950,7 +1033,8 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Работает по названию файла и потоку; точнее определяет HDR через TorrServer с ffprobe."
+    "setup_note": "Работает по названию файла и потоку; точнее определяет HDR через TorrServer с ffprobe.",
+    "pricing": "free"
   },
   {
     "id": "watchorder",
@@ -968,7 +1052,8 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Работает с ключом TMDB из Lampa; свой ключ и прокси можно указать в Настройках → WatchOrder."
+    "setup_note": "Работает с ключом TMDB из Lampa; свой ключ и прокси можно указать в Настройках → WatchOrder.",
+    "pricing": "free"
   },
   {
     "id": "lampa-tube",
@@ -986,7 +1071,8 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Подключите YouTube: Настройки → LAMPA TUBE → «Войти через Google» (подтвердите код на телефоне) или укажите свой ключ YouTube Data API в «Свои ключи»."
+    "setup_note": "Подключите YouTube: Настройки → LAMPA TUBE → «Войти через Google» (подтвердите код на телефоне) или укажите свой ключ YouTube Data API в «Свои ключи».",
+    "pricing": "free"
   },
   {
     "id": "lampa-suite",
@@ -1005,7 +1091,9 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "optional",
-    "setup_note": "Темы, подборки, рулетка и таймер сна работают сразу; ИИ-функции требуют ключ Gemini в Настройках → Lampa Suite."
+    "setup_note": "Темы, подборки, рулетка и таймер сна работают сразу; ИИ-функции требуют ключ Gemini в Настройках → Lampa Suite.",
+    "pricing": "freemium",
+    "pricing_note": "ИИ-функции требуют ключ Gemini"
   },
   {
     "id": "kinopolka",
@@ -1023,7 +1111,8 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "в Настройках → КиноПолка укажите ID публичного профиля Кинопоиска (например, kino_demo) и CORS-прокси — без них списки не загрузятся."
+    "setup_note": "в Настройках → КиноПолка укажите ID публичного профиля Кинопоиска (например, kino_demo) и CORS-прокси — без них списки не загрузятся.",
+    "pricing": "free"
   },
   {
     "id": "torr-avail",
@@ -1041,7 +1130,8 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Нужен настроенный TorrServer с адресом в настройках Lampa — без него плагин пишет «TorrServer не настроен»."
+    "setup_note": "Нужен настроенный TorrServer с адресом в настройках Lampa — без него плагин пишет «TorrServer не настроен».",
+    "pricing": "free"
   },
   {
     "id": "parser-switch",
@@ -1059,7 +1149,8 @@
     ],
     "min_lampa_version": "1980000",
     "setup": "required",
-    "setup_note": "Добавьте свои парсеры: Настройки → Парсеры → вставьте ссылку и API-ключ → «Добавить парсер»."
+    "setup_note": "Добавьте свои парсеры: Настройки → Парсеры → вставьте ссылку и API-ключ → «Добавить парсер».",
+    "pricing": "free"
   },
   {
     "id": "ext-player",
@@ -1075,7 +1166,8 @@
       "внешний плеер",
       "vlc"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "quick",
@@ -1091,7 +1183,8 @@
       "торренты",
       "одна кнопка"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "plex-source",
@@ -1107,7 +1200,8 @@
       "медиатека",
       "онлайн"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "kinopub",
@@ -1123,7 +1217,9 @@
       "онлайн",
       "подписка"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "paid",
+    "pricing_note": "нужна подписка kino.pub"
   },
   {
     "id": "scifi-hub",
@@ -1139,7 +1235,8 @@
       "подборки",
       "tmdb"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "lampa-splash",
@@ -1155,7 +1252,8 @@
       "темы",
       "интерфейс"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "lampa-random",
@@ -1171,7 +1269,8 @@
       "фильмы",
       "сериалы"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "online-mod-autoplay",
@@ -1187,7 +1286,8 @@
       "online_mod",
       "плеер"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "yummyanime",
@@ -1203,7 +1303,8 @@
       "каталог",
       "расписание"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   },
   {
     "id": "fusion-tv",
@@ -1219,6 +1320,7 @@
       "телегид",
       "спорт"
     ],
-    "min_lampa_version": "1980000"
+    "min_lampa_version": "1980000",
+    "pricing": "free"
   }
 ]

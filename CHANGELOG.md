@@ -2,7 +2,16 @@
 
 ## 2026-12-30
 
-Изменений нет.
+- + **Внешний плеер Windows** (ext-player) — новый плагин
+- + **Смотреть сразу** (quick) — новый плагин
+- + **Plex Source** (plex-source) — новый плагин
+- + **KinoPub** (kinopub) — новый плагин
+- + **Sci-Fi Hub** (scifi-hub) — новый плагин
+- + **Lampa Splash** (lampa-splash) — новый плагин
+- + **Случайное** (lampa-random) — новый плагин
+- + **Online Mod Autoplay** (online-mod-autoplay) — новый плагин
+- + **YummyAnime** (yummyanime) — новый плагин
+- + **Fusion TV** (fusion-tv) — новый плагин
 
 # CHANGELOG
 

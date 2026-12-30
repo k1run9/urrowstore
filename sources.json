@@ -1060,5 +1060,165 @@
     "min_lampa_version": "1980000",
     "setup": "required",
     "setup_note": "Добавьте свои парсеры: Настройки → Парсеры → вставьте ссылку и API-ключ → «Добавить парсер»."
+  },
+  {
+    "id": "ext-player",
+    "name": "Внешний плеер Windows",
+    "description": "Запуск видео из Lampa во внешнем плеере Windows: VLC, mpv, MPC-HC, PotPlayer (нужен LampaPlayer)",
+    "author": "scp-oss",
+    "repo": "https://github.com/scp-oss/scp-oss.github.io",
+    "script_url": "https://scp-oss.github.io/ext-player.js",
+    "category": "utility",
+    "icon": "🖥️",
+    "tags": [
+      "windows",
+      "внешний плеер",
+      "vlc"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "quick",
+    "name": "Смотреть сразу",
+    "description": "Одна кнопка: сама выбирает лучшую раздачу и сразу открывает плеер",
+    "author": "scp-oss",
+    "repo": "https://github.com/scp-oss/scp-oss.github.io",
+    "script_url": "https://scp-oss.github.io/quick.js",
+    "category": "utility",
+    "icon": "🚀",
+    "tags": [
+      "просмотр",
+      "торренты",
+      "одна кнопка"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "plex-source",
+    "name": "Plex Source",
+    "description": "Plex как источник в Lampa: вход, выбор сервера, фильмы и сериалы, синхронизация прогресса",
+    "author": "boiler4",
+    "repo": "https://github.com/boiler4/lampa-plex-source",
+    "script_url": "https://cdn.jsdelivr.net/gh/boiler4/lampa-plex-source@main/plugin.js",
+    "category": "online",
+    "icon": "🎞️",
+    "tags": [
+      "plex",
+      "медиатека",
+      "онлайн"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "kinopub",
+    "name": "KinoPub",
+    "description": "Источник kino.pub: карточка, сезоны, качество 480p–2160p, субтитры и прогресс (нужна подписка)",
+    "author": "kvckr",
+    "repo": "https://github.com/kvckr/lampa-kinopub",
+    "script_url": "https://cdn.jsdelivr.net/gh/kvckr/lampa-kinopub@main/kinopub.js",
+    "category": "online",
+    "icon": "🎟️",
+    "tags": [
+      "kino.pub",
+      "онлайн",
+      "подписка"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "scifi-hub",
+    "name": "Sci-Fi Hub",
+    "description": "Подборки научной фантастики из TMDB: новинки, топ, космос, киберпанк и антиутопии",
+    "author": "askotei",
+    "repo": "https://github.com/askotei/lampa-scifi-hub",
+    "script_url": "https://cdn.jsdelivr.net/gh/askotei/lampa-scifi-hub@main/scifi-hub.js",
+    "category": "content",
+    "icon": "🛸",
+    "tags": [
+      "фантастика",
+      "подборки",
+      "tmdb"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "lampa-splash",
+    "name": "Lampa Splash",
+    "description": "Мульти-темный адаптивный экран загрузки Lampa для Smart TV",
+    "author": "Sophiedevops",
+    "repo": "https://github.com/Sophiedevops/lampa-splash-screens",
+    "script_url": "https://cdn.jsdelivr.net/gh/Sophiedevops/lampa-splash-screens@main/lampa-splash.js",
+    "category": "ui",
+    "icon": "🌌",
+    "tags": [
+      "загрузка",
+      "темы",
+      "интерфейс"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "lampa-random",
+    "name": "Случайное",
+    "description": "Случайный фильм или сериал одной кнопкой из текущей категории",
+    "author": "entropious",
+    "repo": "https://github.com/entropious/lampa-random",
+    "script_url": "https://entropious.github.io/lampa-random/random.js",
+    "category": "utility",
+    "icon": "🎲",
+    "tags": [
+      "случайное",
+      "фильмы",
+      "сериалы"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "online-mod-autoplay",
+    "name": "Online Mod Autoplay",
+    "description": "Автозапуск выбранного перевода в Online Mod без лишних меню: один клик с пульта",
+    "author": "geosub-m",
+    "repo": "https://github.com/geosub-m/LampaAutoplay",
+    "script_url": "https://geosub-m.github.io/LampaAutoplay/online_mod_autoplay.js",
+    "category": "utility",
+    "icon": "⏯️",
+    "tags": [
+      "автозапуск",
+      "online_mod",
+      "плеер"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "yummyanime",
+    "name": "YummyAnime",
+    "description": "Официальный каталог YummyAnime в Lampa: аниме, расписание, списки и история просмотра",
+    "author": "yummyanime",
+    "repo": "https://github.com/yummyanime/yummy-lampa-plugin",
+    "script_url": "https://yummyanime.github.io/yummy-lampa-plugin/stable/index.js",
+    "category": "content",
+    "icon": "🍥",
+    "tags": [
+      "аниме",
+      "каталог",
+      "расписание"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "fusion-tv",
+    "name": "Fusion TV",
+    "description": "IPTV-плеер: плейлист M3U, телегид XMLTV, архив передач, избранное и спортивный раздел",
+    "author": "easyscripter",
+    "repo": "https://github.com/easyscripter/fusion-tv",
+    "script_url": "https://easyscripter.github.io/fusion-tv/iptv.js",
+    "category": "online",
+    "icon": "📡",
+    "tags": [
+      "iptv",
+      "телегид",
+      "спорт"
+    ],
+    "min_lampa_version": "1980000"
   }
 ]

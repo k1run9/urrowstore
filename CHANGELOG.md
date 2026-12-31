@@ -2,6 +2,12 @@
 
 ## 2026-12-31
 
+- ↑ **Lampa Splash** (lampa-splash): v1.0.0 → v1.0.1
+
+# CHANGELOG
+
+## 2026-12-31
+
 Изменений нет.
 
 # CHANGELOG

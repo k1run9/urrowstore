@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2027-01-01
+
+- ↑ **YummyAnime** (yummyanime): v1.0.0 → v1.0.1
+
+# CHANGELOG
+
 ## 2026-12-31
 
 Изменений нет.

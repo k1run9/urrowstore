@@ -13,7 +13,7 @@ const PLUGINS_PATH = path.join(__dirname, 'plugins.json');
 const CHANGELOG_PATH = path.join(__dirname, 'CHANGELOG.md');
 const RATINGS_PATH = path.join(__dirname, 'ratings.json');
 const VERSION_PATH = path.join(__dirname, 'version.json');
-const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.4.0/loader.js';
+const STABLE_URL = 'https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.5.0/loader.js';
 
 function loadJSON(filepath, fallback) {
     try { return JSON.parse(fs.readFileSync(filepath, 'utf8')); }
@@ -95,7 +95,7 @@ async function checkPlugin(source, prevCatalog, prevPlugins) {
         setup_note: setupInfo.setup_note,
         pricing: pricingInfo.pricing,
         pricing_note: pricingInfo.pricing_note,
-        changelog: source.changelog_url || source.changelog || meta.changelog || '',
+        changelog: (prev && prev.changelog) ? prev.changelog : (meta && meta.changelog ? meta.changelog : (source.changelog || '')),
         preview: meta.preview || source.preview || '',
         enabled: (typeof source.enabled_override !== 'undefined') ? !!source.enabled_override : true,
         checksum: prev.checksum || '',
@@ -157,6 +157,7 @@ function updateChangelog(prevCatalog, newCatalog) {
     const lines = [`# CHANGELOG\n\n## ${new Date().toISOString().slice(0, 10)}\n\n`];
     let hasChanges = false;
     newCatalog.forEach(p => {
+        if (p.id === 'urrowstore') return;
         const prev = prevCatalog.find(x => x.id === p.id);
         if (!prev) {
             lines.push(`- + **${p.name}** (${p.id}) — новый плагин\n`);
@@ -169,9 +170,16 @@ function updateChangelog(prevCatalog, newCatalog) {
             hasChanges = true;
         }
     });
-    if (!hasChanges) lines.push('Изменений нет.\n');
+    if (!hasChanges) return;
     const existing = fs.existsSync(CHANGELOG_PATH) ? fs.readFileSync(CHANGELOG_PATH, 'utf8') : '';
-    fs.writeFileSync(CHANGELOG_PATH, lines.join('') + '\n' + existing, 'utf8');
+    const day = new Date().toISOString().slice(0, 10);
+    const head = `# CHANGELOG\n\n## ${day}\n\n`;
+    const entries = lines.slice(1).join('');
+    if (existing.startsWith(head)) {
+        fs.writeFileSync(CHANGELOG_PATH, head + entries + existing.slice(head.length), 'utf8');
+    } else {
+        fs.writeFileSync(CHANGELOG_PATH, head + entries + '\n' + existing, 'utf8');
+    }
 }
 
 async function main() {
@@ -223,6 +231,26 @@ async function main() {
             }
         }
     }
+
+    const _today = new Date().toISOString().slice(0, 10);
+    newPlugins.forEach(function (p) {
+        const prev = (prevCatalog.plugins || []).find(function (x) { return x && x.id === p.id; });
+        if (!prev) {
+            if (!p.changelog) p.changelog = 'Добавлен в каталог (' + _today + ')';
+            return;
+        }
+        if (prev.version !== p.version) {
+            var entry = 'v' + prev.version + ' → v' + p.version + ' (' + _today + ')';
+            var lines = [entry];
+            if (prev.changelog) {
+                var pl = String(prev.changelog).split('\n');
+                for (var i = 0; i < pl.length; i++) { if (pl[i].trim()) lines.push(pl[i]); }
+            }
+            p.changelog = lines.slice(0, 3).join('\n');
+        } else {
+            p.changelog = prev.changelog || p.changelog || '';
+        }
+    });
 
     const newCatalog = {
         version: prevCatalog.version || '1.0.0',

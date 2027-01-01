@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2027-01-01T13:51:38.253Z",
+  "updated": "2027-01-01T14:02:58.654Z",
   "store_url": "https://cdn.jsdelivr.net/gh/k1run9/urrowstore@v4.6.0/loader.js",
   "plugins": [
     {
@@ -30,7 +30,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "1342925300df98b5f0a479d1e5e1036e34cdab9f7d653f5b71b3d2ffda66c6e5",
-      "last_checked": "2027-01-01T13:51:26.767Z"
+      "last_checked": "2027-01-01T14:02:50.237Z"
     },
     {
       "id": "temav",
@@ -58,7 +58,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "fe36a31a651cdce34cc619d36e7e35d27958c4de01d46c56c011a66153cef4d9",
-      "last_checked": "2027-01-01T13:51:26.997Z"
+      "last_checked": "2027-01-01T14:02:50.475Z"
     },
     {
       "id": "vestnik",
@@ -86,7 +86,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "8ab95c1aa262d417b8cefb9e1c0949812103a7ff3945f452600e23062d9ddac7",
-      "last_checked": "2027-01-01T13:51:27.078Z"
+      "last_checked": "2027-01-01T14:02:50.570Z"
     },
     {
       "id": "streamings",
@@ -114,7 +114,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-03/medium/snipaste_2026-03-18_22-36-31.webp",
       "enabled": true,
       "checksum": "1149306f4f96120a17a67711a3b20eb04871eb688e7c22842b8bf6ee839292cc",
-      "last_checked": "2027-01-01T13:51:27.145Z"
+      "last_checked": "2027-01-01T14:02:50.625Z"
     },
     {
       "id": "easytorrent",
@@ -142,7 +142,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "62d14f1b062df3b92abfdc1276fc892f86312fe6e44efb4196bf0a02702b0b90",
-      "last_checked": "2027-01-01T13:51:27.211Z"
+      "last_checked": "2027-01-01T14:02:50.701Z"
     },
     {
       "id": "dorama",
@@ -171,7 +171,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-03/medium/snipaste_2026-03-08_21-16-57.webp",
       "enabled": true,
       "checksum": "6b39d3abf9a025a223e6a3c5e9fdc5563c196c4d40992ce1ed437554cdb40ae5",
-      "last_checked": "2027-01-01T13:51:27.278Z"
+      "last_checked": "2027-01-01T14:02:50.749Z"
     },
     {
       "id": "rutube",
@@ -199,7 +199,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-12/medium/snimok-jekrana-2025-12-24-222940.webp",
       "enabled": true,
       "checksum": "b41d767ae2ec5cc87094e37eb4b4114ba34dd3b7e759097c316717b465211073",
-      "last_checked": "2027-01-01T13:51:27.334Z"
+      "last_checked": "2027-01-01T14:02:50.782Z"
     },
     {
       "id": "appletv-tvigl",
@@ -227,7 +227,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-01/medium/screenshot_20260103-144659.webp",
       "enabled": true,
       "checksum": "38e3964502d822cd1c7c5d6b02ee2bf2188409e20cea10ffa565eb7c8edad361",
-      "last_checked": "2027-01-01T13:51:27.362Z"
+      "last_checked": "2027-01-01T14:02:50.821Z"
     },
     {
       "id": "rate",
@@ -255,7 +255,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "3f4bc60c6044ba95009d5a95dffe2f014ce4c266f86608cce75bcbcc9de40eb3",
-      "last_checked": "2027-01-01T13:51:27.398Z"
+      "last_checked": "2027-01-01T14:02:50.874Z"
     },
     {
       "id": "rating-omdb",
@@ -283,7 +283,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-194558.webp",
       "enabled": true,
       "checksum": "9478642806340b97ff08d059ea6cb43233c56f8ef07345d733e7697d2954c323",
-      "last_checked": "2027-01-01T13:51:27.495Z"
+      "last_checked": "2027-01-01T14:02:50.918Z"
     },
     {
       "id": "maxsm-ratings",
@@ -311,7 +311,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251013-000619.webp",
       "enabled": true,
       "checksum": "edf4c9ef331d3f2f6de24a212043118b52d4dd6bdae3652bc54a799b1d6385eb",
-      "last_checked": "2027-01-01T13:51:27.581Z"
+      "last_checked": "2027-01-01T14:02:50.971Z"
     },
     {
       "id": "rating-quality",
@@ -339,7 +339,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-05/medium/snipaste_2026-05-08_20-02-03.webp",
       "enabled": true,
       "checksum": "76120a9a6195b65603017ce92de6430b59374f78d8acf82d35ffafa95efcfb71",
-      "last_checked": "2027-01-01T13:51:27.640Z"
+      "last_checked": "2027-01-01T14:02:51.024Z"
     },
     {
       "id": "rating-year",
@@ -367,7 +367,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "40c0f60b9cd62ef587f1c468df075adb28e0add4fddd8b7218bb6471a919ef6e",
-      "last_checked": "2027-01-01T13:51:27.689Z"
+      "last_checked": "2027-01-01T14:02:51.060Z"
     },
     {
       "id": "ratingup",
@@ -394,7 +394,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251013-200617.webp",
       "enabled": true,
       "checksum": "14d24a3df115e63416561cf2ef9f4999b893bb83759a788b74584fce64f1ea6b",
-      "last_checked": "2027-01-01T13:51:27.729Z"
+      "last_checked": "2027-01-01T14:02:51.107Z"
     },
     {
       "id": "vote-colour",
@@ -422,7 +422,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-195403.webp",
       "enabled": true,
       "checksum": "0dd9967b5ccdf19eecaaea5f2564dd98cdb6fea186151ff812f65ec09e953d6b",
-      "last_checked": "2027-01-01T13:51:27.766Z"
+      "last_checked": "2027-01-01T14:02:51.153Z"
     },
     {
       "id": "drxaos-themes",
@@ -450,7 +450,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251019-160333.webp",
       "enabled": true,
       "checksum": "95b7f868c3140466962cc0dac37156401ffb731fe54f521d6e17556c1400b1d1",
-      "last_checked": "2027-01-01T13:51:27.795Z"
+      "last_checked": "2027-01-01T14:02:51.186Z"
     },
     {
       "id": "mobtheme",
@@ -478,7 +478,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "252aec545c8420fa19f674eb652ad54874cef523ac910c5977e5353b2de8b60d",
-      "last_checked": "2027-01-01T13:51:27.892Z"
+      "last_checked": "2027-01-01T14:02:51.266Z"
     },
     {
       "id": "3buttons",
@@ -506,7 +506,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-202947.webp",
       "enabled": true,
       "checksum": "bd89501c475bb9cb688fd68ed20822f2b252e7afb51bf5730b77c67fe9043c82",
-      "last_checked": "2027-01-01T13:51:28.016Z"
+      "last_checked": "2027-01-01T14:02:51.316Z"
     },
     {
       "id": "cardify",
@@ -534,7 +534,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_cardify.webp",
       "enabled": true,
       "checksum": "c2974d409883cb3b819f52c67dd7894fed7c42e887c9a4c4287a3d489d9fcff5",
-      "last_checked": "2027-01-01T13:51:28.065Z"
+      "last_checked": "2027-01-01T14:02:51.388Z"
     },
     {
       "id": "top-bar",
@@ -562,7 +562,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-02/medium/1.webp",
       "enabled": true,
       "checksum": "15b7ff92e41c6c462e0a594112e74d7311c08c0ea4754ed910a4f6dcdb159560",
-      "last_checked": "2027-01-01T13:51:28.099Z"
+      "last_checked": "2027-01-01T14:02:51.427Z"
     },
     {
       "id": "logo",
@@ -590,7 +590,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-210912.webp",
       "enabled": true,
       "checksum": "d35983d99f82519e8b27868e3172ebc24bbbb3e0a195332dd9af4eceb1333a14",
-      "last_checked": "2027-01-01T13:51:28.125Z"
+      "last_checked": "2027-01-01T14:02:51.462Z"
     },
     {
       "id": "phone-menu",
@@ -619,7 +619,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-01/medium/www.webp",
       "enabled": true,
       "checksum": "ba278cf21421b3a85a3c989cee4a7ff379787c076501ea9c7dba333bbffb9e21",
-      "last_checked": "2027-01-01T13:51:28.151Z"
+      "last_checked": "2027-01-01T14:02:51.496Z"
     },
     {
       "id": "collections",
@@ -647,7 +647,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-195922.webp",
       "enabled": true,
       "checksum": "e788eb61fc1f1ae7fe44793c6d9195ff48967777dde9edc99474f6a3bbb9dd1b",
-      "last_checked": "2027-01-01T13:51:28.246Z"
+      "last_checked": "2027-01-01T14:02:51.531Z"
     },
     {
       "id": "seasons",
@@ -675,7 +675,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-211636.webp",
       "enabled": true,
       "checksum": "876603ef4662a46178b8d384d71e106f908d5030c62731e559c2f1ed38b6f705",
-      "last_checked": "2027-01-01T13:51:28.273Z"
+      "last_checked": "2027-01-01T14:02:51.573Z"
     },
     {
       "id": "quality",
@@ -703,7 +703,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-211221.webp",
       "enabled": true,
       "checksum": "5f75546aa717ac8140c1c24e89d53eb70fa9cf470740a9a24529c4f7baf0a8e1",
-      "last_checked": "2027-01-01T13:51:28.301Z"
+      "last_checked": "2027-01-01T14:02:51.605Z"
     },
     {
       "id": "surs-quality",
@@ -731,7 +731,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251013-201455.webp",
       "enabled": true,
       "checksum": "5f44cbcf73f4ab852db983de7fc5d12a18d82de91493ecca2e6a08cd7f619735",
-      "last_checked": "2027-01-01T13:51:28.325Z"
+      "last_checked": "2027-01-01T14:02:51.644Z"
     },
     {
       "id": "source-sort",
@@ -759,7 +759,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-02/medium/snipaste_2026-02-05_23-50-12.webp",
       "enabled": true,
       "checksum": "b31b0160f0ab42807e0df0270485093f97365dee36449956cd6e48954b008e61",
-      "last_checked": "2027-01-01T13:51:28.348Z"
+      "last_checked": "2027-01-01T14:02:51.678Z"
     },
     {
       "id": "sources",
@@ -787,7 +787,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-05/medium/sort.webp",
       "enabled": true,
       "checksum": "eb9fc89665337514f8c882693754816e7558805c76c5216fe644c9605d879fcf",
-      "last_checked": "2027-01-01T13:51:28.427Z"
+      "last_checked": "2027-01-01T14:02:51.721Z"
     },
     {
       "id": "src-filter",
@@ -815,7 +815,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251013-203817.webp",
       "enabled": true,
       "checksum": "57bab100dc7ad66a495d5fe5c3606a608b41548a8fe438713768400e9b523bf7",
-      "last_checked": "2027-01-01T13:51:28.459Z"
+      "last_checked": "2027-01-01T14:02:51.762Z"
     },
     {
       "id": "head-filter",
@@ -843,7 +843,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-01/medium/20260104-230815.webp",
       "enabled": true,
       "checksum": "0d98e915403d3d04f19a1f066cb9805af3c68eaf30a02295a499691b14098024",
-      "last_checked": "2027-01-01T13:51:28.508Z"
+      "last_checked": "2027-01-01T14:02:51.807Z"
     },
     {
       "id": "tiptop",
@@ -871,7 +871,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "e05de18fce79328fcead72a9c1c3c9a90e085712842a892c92ed0b5a48d70c99",
-      "last_checked": "2027-01-01T13:51:28.538Z"
+      "last_checked": "2027-01-01T14:02:51.846Z"
     },
     {
       "id": "new-released",
@@ -899,7 +899,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-03/medium/snipaste_2026-03-18_22-25-48.webp",
       "enabled": true,
       "checksum": "9047fec9ecb7eee1e1e5f7c5364b52218f7a16b725bacf2c4964390798a9ad1f",
-      "last_checked": "2027-01-01T13:51:28.569Z"
+      "last_checked": "2027-01-01T14:02:51.882Z"
     },
     {
       "id": "shots",
@@ -927,7 +927,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-01/medium/snimok-jekrana-2026-01-14-180301.webp",
       "enabled": true,
       "checksum": "35e12b6c4f952904d7daccba613d26773c81987aeffd678e6f07b4834ed801d1",
-      "last_checked": "2027-01-01T13:51:28.617Z"
+      "last_checked": "2027-01-01T14:02:51.920Z"
     },
     {
       "id": "cache",
@@ -955,7 +955,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-202513.webp",
       "enabled": true,
       "checksum": "f9968b338392fce6978aae6a98cef7211d84a36b243d73f92169406b5844bf7a",
-      "last_checked": "2027-01-01T13:51:28.714Z"
+      "last_checked": "2027-01-01T14:02:51.956Z"
     },
     {
       "id": "exit",
@@ -983,7 +983,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-203147.webp",
       "enabled": true,
       "checksum": "9c73f72106d0532c060076e4f028ffb741049c9cbe541bedbd082a1093198311",
-      "last_checked": "2027-01-01T13:51:28.745Z"
+      "last_checked": "2027-01-01T14:02:51.989Z"
     },
     {
       "id": "notrailers",
@@ -1011,7 +1011,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-212247.webp",
       "enabled": true,
       "checksum": "abe6c4d2af662ebb1528151bc4bca141daea6328d02da4b53386af98dfb08016",
-      "last_checked": "2027-01-01T13:51:28.780Z"
+      "last_checked": "2027-01-01T14:02:52.021Z"
     },
     {
       "id": "torrents-styles",
@@ -1039,7 +1039,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251012-212734.webp",
       "enabled": true,
       "checksum": "d38dce9c2b04af17e3de76f21be24e95b8dff094d689e9defa201ec9400da8e5",
-      "last_checked": "2027-01-01T13:51:28.809Z"
+      "last_checked": "2027-01-01T14:02:52.052Z"
     },
     {
       "id": "menu-editor",
@@ -1067,7 +1067,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "a4730b5ca1b27d1223f0b9ee98e298628c16a5a897dc75d7c3c098df4689c71d",
-      "last_checked": "2027-01-01T13:51:28.846Z"
+      "last_checked": "2027-01-01T14:02:52.097Z"
     },
     {
       "id": "studios",
@@ -1095,7 +1095,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-01/medium/screenshot_20260113-205158.webp",
       "enabled": true,
       "checksum": "b1ced179464f5c9d0c847214679db54822ff98f5b481715bd6374a4b4b02743e",
-      "last_checked": "2027-01-01T13:51:28.873Z"
+      "last_checked": "2027-01-01T14:02:52.130Z"
     },
     {
       "id": "tmdb-mod",
@@ -1123,7 +1123,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251013-161617.webp",
       "enabled": true,
       "checksum": "dceaced298031ad38d0088e77cc75556975500539723f67ec8c5bf56c2b3955c",
-      "last_checked": "2027-01-01T13:51:28.917Z"
+      "last_checked": "2027-01-01T14:02:52.164Z"
     },
     {
       "id": "aloader",
@@ -1151,7 +1151,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-10/medium/screenshot_20251013-001546.webp",
       "enabled": true,
       "checksum": "716cc6db4214a43eac55e5a15a5138c58a7354027b589d98dde1ba4da56b75ac",
-      "last_checked": "2027-01-01T13:51:28.945Z"
+      "last_checked": "2027-01-01T14:02:52.233Z"
     },
     {
       "id": "player",
@@ -1179,7 +1179,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "6e91b4b699c5e9f886f7534cfff33c3d1179033fc7e0443c3b5a79ade19a7f71",
-      "last_checked": "2027-01-01T13:51:29.004Z"
+      "last_checked": "2027-01-01T14:02:52.273Z"
     },
     {
       "id": "ai-search",
@@ -1207,7 +1207,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "08e41abe009bff98215c90c70073a9ddaff0c6ea76e7f3094d2cb2f9b87c4c2d",
-      "last_checked": "2027-01-01T13:51:29.032Z"
+      "last_checked": "2027-01-01T14:02:52.306Z"
     },
     {
       "id": "wiki",
@@ -1235,7 +1235,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "950ffc2204848f2088819f9904664d551d3667b234ce4500e60d833c63a44f10",
-      "last_checked": "2027-01-01T13:51:29.170Z"
+      "last_checked": "2027-01-01T14:02:52.346Z"
     },
     {
       "id": "wikifind",
@@ -1263,7 +1263,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-03/medium/222.webp",
       "enabled": true,
       "checksum": "950ffc2204848f2088819f9904664d551d3667b234ce4500e60d833c63a44f10",
-      "last_checked": "2027-01-01T13:51:29.220Z"
+      "last_checked": "2027-01-01T14:02:52.383Z"
     },
     {
       "id": "yandex-music",
@@ -1291,7 +1291,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "3a3c07fe280db066fd6bf9057651559e2c6c29465505b6770a9156dc7f7ea015",
-      "last_checked": "2027-01-01T13:51:29.270Z"
+      "last_checked": "2027-01-01T14:02:52.420Z"
     },
     {
       "id": "online-serve",
@@ -1319,7 +1319,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "82704b0efc18edad17fbdfdb3ec1d99d256eca1ba4859281acbbcf63aa43991a",
-      "last_checked": "2027-01-01T13:51:29.313Z"
+      "last_checked": "2027-01-01T14:02:52.468Z"
     },
     {
       "id": "season-fix",
@@ -1347,7 +1347,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_season_fix.webp",
       "enabled": true,
       "checksum": "de3f5cd9bcee0474df3d6f756d20556c202329e46f8c922f091591ffa8d26c50",
-      "last_checked": "2027-01-01T13:51:29.410Z"
+      "last_checked": "2027-01-01T14:02:52.598Z"
     },
     {
       "id": "interface-ipavlin",
@@ -1375,7 +1375,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_interface_ui.webp",
       "enabled": true,
       "checksum": "9976eb5fdaefd6d40dde0ff8abdb33716d91a2a6a388a12b2f929ff13733e869",
-      "last_checked": "2027-01-01T13:51:29.449Z"
+      "last_checked": "2027-01-01T14:02:52.642Z"
     },
     {
       "id": "cardify-rating",
@@ -1403,7 +1403,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_cardify_rating.webp",
       "enabled": true,
       "checksum": "df7f1aed5933112c77d12686db58dd33912d3ae4893d92edeca233e86fd0109c",
-      "last_checked": "2027-01-01T13:51:29.539Z"
+      "last_checked": "2027-01-01T14:02:52.688Z"
     },
     {
       "id": "logo-ipavlin",
@@ -1431,7 +1431,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "1630b3909472e1609df2f825a703fb74c6ad67ba43c48695f3fd70e6d18bef37",
-      "last_checked": "2027-01-01T13:51:29.577Z"
+      "last_checked": "2027-01-01T14:02:52.725Z"
     },
     {
       "id": "series-progress",
@@ -1459,7 +1459,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "1d350220e6dc5c938b3e3c42e4fb37d04e2d06dd2ff7b3c4f00838c4c93bdd35",
-      "last_checked": "2027-01-01T13:51:29.600Z"
+      "last_checked": "2027-01-01T14:02:52.775Z"
     },
     {
       "id": "torrent-styles-ipavlin",
@@ -1487,7 +1487,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "2c2f3b179e46d88f98746c9273c5953e4b3f3f035df066305a95cd424632fe19",
-      "last_checked": "2027-01-01T13:51:29.628Z"
+      "last_checked": "2027-01-01T14:02:52.808Z"
     },
     {
       "id": "pip",
@@ -1515,7 +1515,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "857a4c83a3c4bcd3743bae04a06b9eabc69037b4eaf6e5acc26c657282b9c4a2",
-      "last_checked": "2027-01-01T13:51:29.655Z"
+      "last_checked": "2027-01-01T14:02:52.848Z"
     },
     {
       "id": "rutube-trailers",
@@ -1543,7 +1543,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "70cc8602b9c17d82425a6e6d0a3056ea125a6e90a62b59aab92f53756bc79e18",
-      "last_checked": "2027-01-01T13:51:29.682Z"
+      "last_checked": "2027-01-01T14:02:52.894Z"
     },
     {
       "id": "lnum",
@@ -1571,7 +1571,7 @@
       "preview": "https://levende.github.io/lampa-plugins/assets/lnum_promo_1.jpg",
       "enabled": true,
       "checksum": "a8c955e4d8c7a4afdb7933ddd8ebb279be6b7666e31dbd30fc293c4ff4401bc6",
-      "last_checked": "2027-01-01T13:51:29.717Z"
+      "last_checked": "2027-01-01T14:02:52.948Z"
     },
     {
       "id": "bookmarks-sync",
@@ -1599,7 +1599,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_bookmarks_sync.webp",
       "enabled": true,
       "checksum": "60ef097020763cbbafeea0bd067393a6d819fea9e18eadbb4d26501a3c945be0",
-      "last_checked": "2027-01-01T13:51:29.795Z"
+      "last_checked": "2027-01-01T14:02:53.030Z"
     },
     {
       "id": "profiles",
@@ -1627,7 +1627,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_profiles.webp",
       "enabled": true,
       "checksum": "23007f0d5f588b109f04f887794a6d2c5968aeee30b6f6e9b8aeb9ecc9ede3d1",
-      "last_checked": "2027-01-01T13:51:29.823Z"
+      "last_checked": "2027-01-01T14:02:53.072Z"
     },
     {
       "id": "tmdb-networks",
@@ -1655,7 +1655,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "290c0a9508d756af6d27df495e78fe530a2ea21c55049590cb3eca951adb3997",
-      "last_checked": "2027-01-01T13:51:29.849Z"
+      "last_checked": "2027-01-01T14:02:53.102Z"
     },
     {
       "id": "custom-favs",
@@ -1683,7 +1683,7 @@
       "preview": "https://tvigl.info/uploads/posts/2025-11/medium/snipaste_2025-11-09_08-45-58.webp",
       "enabled": true,
       "checksum": "23007f0d5f588b109f04f887794a6d2c5968aeee30b6f6e9b8aeb9ecc9ede3d1",
-      "last_checked": "2027-01-01T13:51:29.882Z"
+      "last_checked": "2027-01-01T14:02:53.144Z"
     },
     {
       "id": "lampac-src-filter",
@@ -1711,7 +1711,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_lampac_source_filter.webp",
       "enabled": true,
       "checksum": "01e0e6c4a7ea3669289f3ac2af6ec0ab198922c3e15b3a25a769949a16bc49b9",
-      "last_checked": "2027-01-01T13:51:29.919Z"
+      "last_checked": "2027-01-01T14:02:53.179Z"
     },
     {
       "id": "anti-dmca",
@@ -1739,7 +1739,7 @@
       "preview": "https://tvigl.info/uploads/posts/2026-11/poster_anti_dmca.webp",
       "enabled": true,
       "checksum": "b88bbabb98f46bdbe41a1e3d80cef24aed75c703c5ce32694df4d5285135f2aa",
-      "last_checked": "2027-01-01T13:51:29.955Z"
+      "last_checked": "2027-01-01T14:02:53.219Z"
     },
     {
       "id": "easytorrent-darkest",
@@ -1768,7 +1768,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "62d14f1b062df3b92abfdc1276fc892f86312fe6e44efb4196bf0a02702b0b90",
-      "last_checked": "2027-01-01T13:51:30.004Z"
+      "last_checked": "2027-01-01T14:02:53.253Z"
     },
     {
       "id": "applecation",
@@ -1797,7 +1797,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "b51d6a21b01d7eb538b3a69d9fabbbd9a3c000d0388a56907568aa1cf7a2cccb",
-      "last_checked": "2027-01-01T13:51:30.101Z"
+      "last_checked": "2027-01-01T14:02:53.376Z"
     },
     {
       "id": "infusesync",
@@ -1826,7 +1826,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "614c0c78adf1fdc1cb06654693c18ea66395f1811303fbc807b9e327b15b062d",
-      "last_checked": "2027-01-01T13:51:30.173Z"
+      "last_checked": "2027-01-01T14:02:53.425Z"
     },
     {
       "id": "its-appletv",
@@ -1854,7 +1854,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "ac620d838056057716dac4eb7e2d38384c5b0f0842e856eee190a18adab83720",
-      "last_checked": "2027-01-01T13:51:30.212Z"
+      "last_checked": "2027-01-01T14:02:53.512Z"
     },
     {
       "id": "aloader-iam",
@@ -1882,7 +1882,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "b8ec4a0317356fc409bae3da0799817f465905530f3b9999c37fbfc7f5ab5856",
-      "last_checked": "2027-01-01T13:51:30.247Z"
+      "last_checked": "2027-01-01T14:02:53.556Z"
     },
     {
       "id": "srcswap",
@@ -1910,7 +1910,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "bfe4e89521442a54748c3c55d61f2b147267023ea5fa62c94068c7d831e76cf1",
-      "last_checked": "2027-01-01T13:51:30.325Z"
+      "last_checked": "2027-01-01T14:02:53.640Z"
     },
     {
       "id": "bb123",
@@ -1938,7 +1938,7 @@
       "preview": "https://iamonefm.github.io/img/af_bf_640.png",
       "enabled": true,
       "checksum": "0fb9915e884fb37949f1667d4d5b7046a95dc77935520b69fa3e898f5bd59fb0",
-      "last_checked": "2027-01-01T13:51:30.364Z"
+      "last_checked": "2027-01-01T14:02:53.687Z"
     },
     {
       "id": "movplg",
@@ -1966,7 +1966,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "d1d820780ab58eec041899fa227a800da0202c1222cada57b6f318ab255e6887",
-      "last_checked": "2027-01-01T13:51:30.405Z"
+      "last_checked": "2027-01-01T14:02:53.724Z"
     },
     {
       "id": "ru-lampa",
@@ -1995,7 +1995,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "69435e5b546feadc7934e6cf7ca51dfcd5b8efbd5830fbbdf52e232348f5129d",
-      "last_checked": "2027-01-01T13:51:30.444Z"
+      "last_checked": "2027-01-01T14:02:53.781Z"
     },
     {
       "id": "rating1",
@@ -2022,7 +2022,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "38ae61117d030c93be100856bbda6013d991363bd3309a27805c48092c79bcca",
-      "last_checked": "2027-01-01T13:51:30.520Z"
+      "last_checked": "2027-01-01T14:02:53.859Z"
     },
     {
       "id": "syncpro",
@@ -2050,7 +2050,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "6b574925d7e2435a0eaaa774346d417c638490bbac3cfa10cd2ba53dd36c4e23",
-      "last_checked": "2027-01-01T13:51:30.614Z"
+      "last_checked": "2027-01-01T14:02:53.974Z"
     },
     {
       "id": "card-overlay",
@@ -2078,7 +2078,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "42200ebb6c97df42dac8b6739d899d696addae459b0b9b18f3319d10c002514e",
-      "last_checked": "2027-01-01T13:51:30.778Z"
+      "last_checked": "2027-01-01T14:02:54.052Z"
     },
     {
       "id": "nsl",
@@ -2106,7 +2106,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "ae73c93f231d4d0b3bf1f1fb3412692a900cfc0d04576dd9f42c8231c2743b48",
-      "last_checked": "2027-01-01T13:51:30.888Z"
+      "last_checked": "2027-01-01T14:02:54.127Z"
     },
     {
       "id": "ux",
@@ -2134,7 +2134,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "931e405aa45560b8db3bee75a10664965abcdfe1e2b26058e7c08759562d3854",
-      "last_checked": "2027-01-01T13:51:30.995Z"
+      "last_checked": "2027-01-01T14:02:54.223Z"
     },
     {
       "id": "autoplay",
@@ -2162,7 +2162,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "2e30fc2f2ff650ca59d4a4be235229fe644671f0fc4f12f94f244cd8fd7c2252",
-      "last_checked": "2027-01-01T13:51:31.240Z"
+      "last_checked": "2027-01-01T14:02:54.319Z"
     },
     {
       "id": "speed",
@@ -2190,7 +2190,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "e2452dc0c203ff4556534d89e5b2a26913679a128d17b7c03a336f0bdde91b13",
-      "last_checked": "2027-01-01T13:51:31.340Z"
+      "last_checked": "2027-01-01T14:02:54.455Z"
     },
     {
       "id": "filter-content",
@@ -2218,7 +2218,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "1f847dddf380a29eda3a4710dc9ac7729a9d2599f97be69172dc76863705d12d",
-      "last_checked": "2027-01-01T13:51:31.521Z"
+      "last_checked": "2027-01-01T14:02:54.469Z"
     },
     {
       "id": "new-phone-menu",
@@ -2246,7 +2246,7 @@
       "preview": "https://tvigl.github.io/plugins/img/NewPhoneMenu.jpg",
       "enabled": true,
       "checksum": "01ee05aa15f020887edd2f7cb22232b831a92b81a6f4124bac2902c030b17849",
-      "last_checked": "2027-01-01T13:51:31.643Z"
+      "last_checked": "2027-01-01T14:02:54.558Z"
     },
     {
       "id": "skip-intro",
@@ -2276,7 +2276,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "43931c6274ad74a3e64101d4620a222e91a3a661da16d2bc9bbcf1dd46d22c02",
-      "last_checked": "2027-01-01T13:51:31.724Z"
+      "last_checked": "2027-01-01T14:02:54.640Z"
     },
     {
       "id": "track-remember",
@@ -2305,7 +2305,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "d490fadc239801f81ac6e8574af7a9603e232f46c68778654e7431915f53f2f3",
-      "last_checked": "2027-01-01T13:51:31.840Z"
+      "last_checked": "2027-01-01T14:02:54.767Z"
     },
     {
       "id": "adaptive-subtitles",
@@ -2334,7 +2334,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "f67ec75eed5024bf8a227891c3f52106c47626a06b089454a0e23152fe9105ef",
-      "last_checked": "2027-01-01T13:51:31.899Z"
+      "last_checked": "2027-01-01T14:02:54.820Z"
     },
     {
       "id": "watchorder",
@@ -2363,7 +2363,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "748c133c744b3e3882488a67625cb6ac114c9576813acd490a9b97341a9268cc",
-      "last_checked": "2027-01-01T13:51:31.944Z"
+      "last_checked": "2027-01-01T14:02:54.871Z"
     },
     {
       "id": "lampa-tube",
@@ -2392,7 +2392,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "ac0f52d4e86f34f2221b2c74ba9daf14be7fa7b8978c63d2379d60e92649cd1d",
-      "last_checked": "2027-01-01T13:51:32.142Z"
+      "last_checked": "2027-01-01T14:02:55.047Z"
     },
     {
       "id": "lampa-suite",
@@ -2422,7 +2422,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "4feea1f307744f4c21df59e8be521be9abf69acdf89691ebaaeea9cdd6e83c4d",
-      "last_checked": "2027-01-01T13:51:32.211Z"
+      "last_checked": "2027-01-01T14:02:55.113Z"
     },
     {
       "id": "kinopolka",
@@ -2451,7 +2451,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "d572d8f56f4dd3fdc78f4b2746eaaab41cb57ef4915d3d64b9ce0c0e7e910708",
-      "last_checked": "2027-01-01T13:51:32.469Z"
+      "last_checked": "2027-01-01T14:02:55.236Z"
     },
     {
       "id": "torr-avail",
@@ -2480,7 +2480,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "91af4128bdda4809c0cdb0dc9a68273749c53fe57d3b81b4811fecf666b3e33e",
-      "last_checked": "2027-01-01T13:51:32.709Z"
+      "last_checked": "2027-01-01T14:02:55.291Z"
     },
     {
       "id": "parser-switch",
@@ -2509,7 +2509,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "e3ee140c3a977266cc4a1d000e6d5302fee954ede4c941535eeb0033d79eb4a9",
-      "last_checked": "2027-01-01T13:51:32.843Z"
+      "last_checked": "2027-01-01T14:02:55.398Z"
     },
     {
       "id": "ext-player",
@@ -2538,7 +2538,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "c94a436821dcefac8fabfa259cc645dbd42401ca70a031be013d55523c382439",
-      "last_checked": "2027-01-01T13:51:33.026Z"
+      "last_checked": "2027-01-01T14:02:55.436Z"
     },
     {
       "id": "quick",
@@ -2567,7 +2567,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "5f4f001f2627a5a1014c5e939b8e38c88406e303c037095f05d440b855eeb9f2",
-      "last_checked": "2027-01-01T13:51:33.112Z"
+      "last_checked": "2027-01-01T14:02:55.544Z"
     },
     {
       "id": "plex-source",
@@ -2596,7 +2596,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "3a78f76ff3d5b6b8357dc5a92ba96e34b78610b3c817339f82c6e9d1e0ae01cb",
-      "last_checked": "2027-01-01T13:51:33.154Z"
+      "last_checked": "2027-01-01T14:02:55.637Z"
     },
     {
       "id": "kinopub",
@@ -2625,7 +2625,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "5e77c8e40fd95bb8471a1db5a12a4e2ab4cd16aa3e1ecef4985a0414f703b4bc",
-      "last_checked": "2027-01-01T13:51:33.367Z"
+      "last_checked": "2027-01-01T14:02:55.681Z"
     },
     {
       "id": "scifi-hub",
@@ -2654,7 +2654,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "f75c32f0127198c49446768356ead931c888a1573d3aa017cdee4250b9b0a4e1",
-      "last_checked": "2027-01-01T13:51:33.549Z"
+      "last_checked": "2027-01-01T14:02:55.732Z"
     },
     {
       "id": "lampa-splash",
@@ -2683,7 +2683,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "e9003fd9a3662f475d99b6f046544df29ca01b9f60b2659b0f77a62c85f8bc1f",
-      "last_checked": "2027-01-01T13:51:33.643Z"
+      "last_checked": "2027-01-01T14:02:55.793Z"
     },
     {
       "id": "lampa-random",
@@ -2712,7 +2712,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "f3f69ceba2298f0f5afb743e43be24423c8385cfaa2f7d7f819d4b3953ac8f82",
-      "last_checked": "2027-01-01T13:51:33.837Z"
+      "last_checked": "2027-01-01T14:02:55.827Z"
     },
     {
       "id": "online-mod-autoplay",
@@ -2741,7 +2741,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "298259abd527302fbad776e1a5ef21d853d2d4c5cd7fbed91133d7383a0235ac",
-      "last_checked": "2027-01-01T13:51:33.972Z"
+      "last_checked": "2027-01-01T14:02:55.910Z"
     },
     {
       "id": "yummyanime",
@@ -2770,7 +2770,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "2a247d2a384b821c82d668d39b3e67af4db5a686651128bb990995f80543e959",
-      "last_checked": "2027-01-01T13:51:34.116Z"
+      "last_checked": "2027-01-01T14:02:56.057Z"
     },
     {
       "id": "fusion-tv",
@@ -2799,7 +2799,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "4d0d9f8393a6d410ed2a78b93506ade99444fcca702680a4ce023a1d6204ea2d",
-      "last_checked": "2027-01-01T13:51:34.446Z"
+      "last_checked": "2027-01-01T14:02:56.415Z"
     },
     {
       "id": "dzen-video",
@@ -2828,7 +2828,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "5581432efa0e50ea97c0b2a1f2ea9aa7f883fe80026af5002d74d9704fa0e196",
-      "last_checked": "2027-01-01T13:51:34.630Z"
+      "last_checked": "2027-01-01T14:02:56.514Z"
     },
     {
       "id": "vkvideo",
@@ -2857,7 +2857,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "4714446d56a2d4117797ecde956c19add4bb4efd7d4ac3119e1c74cd7d648554",
-      "last_checked": "2027-01-01T13:51:34.730Z"
+      "last_checked": "2027-01-01T14:02:56.737Z"
     },
     {
       "id": "superplugin",
@@ -2886,7 +2886,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "b62be2a5e7848ced99bb85077c83677d3a6b0c5a0b8b7f4d996ae83dbd0fe777",
-      "last_checked": "2027-01-01T13:51:34.926Z"
+      "last_checked": "2027-01-01T14:02:56.860Z"
     },
     {
       "id": "kodek",
@@ -2915,7 +2915,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "f8c1ec75ae24ba52e2ef76d49903c267c7d5eb228f37f28bb16671a3742a1186",
-      "last_checked": "2027-01-01T13:51:35.125Z"
+      "last_checked": "2027-01-01T14:02:56.989Z"
     },
     {
       "id": "online-mod",
@@ -2945,7 +2945,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "c70787dfcf3e3ff790d6a696fb176e8c9d72f8e313ac548282902f7962fbadd3",
-      "last_checked": "2027-01-01T13:51:35.317Z"
+      "last_checked": "2027-01-01T14:02:57.289Z"
     },
     {
       "id": "skaz-online",
@@ -2975,7 +2975,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "11c25179ffac479d2d656e5e304885ab2b61eaea8eebbe9476558db25ac91705",
-      "last_checked": "2027-01-01T13:51:35.376Z"
+      "last_checked": "2027-01-01T14:02:57.337Z"
     },
     {
       "id": "hdrezka",
@@ -3005,7 +3005,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "7cc44b8f348a351f068d54b92f18c941266c0137a12fb4edbbfba2cf9cb70ba9",
-      "last_checked": "2027-01-01T13:51:38.051Z"
+      "last_checked": "2027-01-01T14:02:58.475Z"
     },
     {
       "id": "filmix",
@@ -3035,7 +3035,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "5e0d194f3b7ac767c3a58703c116126f605255de83ae360508e2dfaa7b970c14",
-      "last_checked": "2027-01-01T13:51:38.144Z"
+      "last_checked": "2027-01-01T14:02:58.571Z"
     },
     {
       "id": "jellyfin",
@@ -3066,7 +3066,7 @@
       "preview": "",
       "enabled": true,
       "checksum": "ae5df451e8cdc1e8900ecee2ddac36bc860d0d7953951940aab12c004a376ef8",
-      "last_checked": "2027-01-01T13:51:38.208Z"
+      "last_checked": "2027-01-01T14:02:58.611Z"
     },
     {
       "id": "urrowstore",

@@ -1386,5 +1386,106 @@
       "jacred"
     ],
     "min_lampa_version": "1980000"
+  },
+  {
+    "id": "online-mod",
+    "name": "Онлайн Мод",
+    "description": "Онлайн-просмотр фильмов и сериалов: множество бесплатных источников и озвучек прямо в Lampa",
+    "author": "nb557",
+    "repo": "https://nb557.github.io/plugins/online_mod.js",
+    "script_url": "https://nb557.github.io/plugins/online_mod.js",
+    "category": "online",
+    "icon": "▶️",
+    "tags": [
+      "онлайн",
+      "фильмы",
+      "сериалы",
+      "озвучки"
+    ],
+    "min_lampa_version": "1980000",
+    "setup": "optional",
+    "setup_note": "Основные источники работают сразу; отдельные (например, Filmix или FanSerials) могут попросить вход в аккаунт сервиса.",
+    "pricing": "free"
+  },
+  {
+    "id": "skaz-online",
+    "name": "Онлисказ 4к",
+    "description": "Онлайн-просмотр фильмов и сериалов в 4K от Skaz: встроенный плеер и выбор качества",
+    "author": "Skaz",
+    "repo": "https://skaz.tv/onlines.js",
+    "script_url": "https://skaz.tv/onlines.js",
+    "category": "online",
+    "icon": "🎬",
+    "tags": [
+      "онлайн",
+      "4к",
+      "фильмы",
+      "сериалы"
+    ],
+    "min_lampa_version": "1980000",
+    "setup": "ready",
+    "pricing": "free"
+  },
+  {
+    "id": "hdrezka",
+    "name": "HDREZKA",
+    "description": "Онлайн-балансер HDREZKA: кнопка HDREZKA в карточке, выбор озвучки, качества и субтитров",
+    "author": "kimvnx",
+    "repo": "https://github.com/kimvnx/lampa-hdrezka",
+    "script_url": "https://kimvnx.github.io/lampa-hdrezka/rezka.js",
+    "category": "online",
+    "icon": "🎞️",
+    "tags": [
+      "онлайн",
+      "hdrezka",
+      "балансер",
+      "4к"
+    ],
+    "min_lampa_version": "1980000",
+    "setup": "optional",
+    "setup_note": "По умолчанию используется зеркало rezka.fi; вход в аккаунт HDREZKA и CORS-прокси при необходимости настраиваются в настройках плагина.",
+    "pricing": "free"
+  },
+  {
+    "id": "filmix",
+    "name": "Filmix",
+    "description": "Онлайн-просмотр фильмов и сериалов из Filmix: выбор качества, озвучки и субтитров",
+    "author": "Lampa Plugins",
+    "repo": "https://lampaplugins.github.io/store/fx.js",
+    "script_url": "https://lampaplugins.github.io/store/fx.js",
+    "category": "online",
+    "icon": "🍿",
+    "tags": [
+      "онлайн",
+      "filmix",
+      "фильмы",
+      "сериалы"
+    ],
+    "min_lampa_version": "1980000",
+    "setup": "optional",
+    "setup_note": "Для профиля и части источников нужен аккаунт Filmix; адрес CORS-прокси при необходимости задаётся в настройках.",
+    "pricing": "freemium",
+    "pricing_note": "Часть фильмов и качество доступны по подписке Filmix PRO; есть бесплатный раздел."
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "description": "Библиотека Jellyfin в Lampa: фильмы и сериалы с вашего сервера, «Продолжить просмотр» и постеры TMDB",
+    "author": "@pavelpikta",
+    "repo": "https://lampaplugins.github.io/store/pavelpikta/jellyfin.js",
+    "script_url": "https://lampaplugins.github.io/store/pavelpikta/jellyfin.js",
+    "category": "online",
+    "icon": "📺",
+    "tags": [
+      "jellyfin",
+      "медиатека",
+      "свой сервер",
+      "фильмы",
+      "сериалы"
+    ],
+    "min_lampa_version": "1980000",
+    "setup": "required",
+    "setup_note": "Нужен свой сервер Jellyfin: укажите его адрес и войдите в аккаунт в Настройки → Jellyfin. Фильмы и сериалы должны быть в вашей медиатеке.",
+    "pricing": "free"
   }
 ]

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2027-01-01
+
+- ↑ **Lampa Suite** (lampa-suite): v1.0.2 → v1.0.3
+- ↑ **Смотреть сразу** (quick): v1.0.1 → v1.0.2
+- ↑ **SuperPlugin** (superplugin): v1.0.0 → v1.0.1
+- ! **Онлисказ 4к** (skaz-online): enabled → disabled
+
+# CHANGELOG
+
 ## URROW Store v4.6.0 (2027-01-01)
 
 - Пометка установленных плагинов в каталоге (зелёная рамка и бейдж «✓ Установлен»).

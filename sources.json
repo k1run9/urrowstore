@@ -1322,5 +1322,69 @@
     ],
     "min_lampa_version": "1980000",
     "pricing": "free"
+  },
+  {
+    "id": "dzen-video",
+    "name": "Дзен Видео",
+    "description": "Дзен Видео в Lampa: каталог, разделы и прямые потоки HLS/MP4 в нативном плеере",
+    "author": "Sophiedevops",
+    "repo": "https://github.com/Sophiedevops/lampa-dzen-plugin",
+    "script_url": "https://cdn.jsdelivr.net/gh/Sophiedevops/lampa-dzen-plugin@main/dzen.js",
+    "category": "online",
+    "icon": "🎥",
+    "tags": [
+      "дзен",
+      "видео",
+      "онлайн"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "vkvideo",
+    "name": "VK Видео",
+    "description": "Каталог, поиск, прямые трансляции и VOD VK Видео в плеере Lampa",
+    "author": "Sophiedevops",
+    "repo": "https://github.com/Sophiedevops/lampa-vkvideo-plugin",
+    "script_url": "https://cdn.jsdelivr.net/gh/Sophiedevops/lampa-vkvideo-plugin@main/vkvideo.js",
+    "category": "online",
+    "icon": "📼",
+    "tags": [
+      "vk",
+      "видео",
+      "онлайн"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "superplugin",
+    "name": "SuperPlugin",
+    "description": "Мастер настройки Lampa с нуля: подключает расширения, собирает главную и карточки",
+    "author": "magikarpus",
+    "repo": "https://github.com/magikarpus/superplugin",
+    "script_url": "https://cdn.jsdelivr.net/gh/magikarpus/superplugin@main/superplugin.js",
+    "category": "utility",
+    "icon": "🧙",
+    "tags": [
+      "настройка",
+      "мастер",
+      "расширения"
+    ],
+    "min_lampa_version": "1980000"
+  },
+  {
+    "id": "kodek",
+    "name": "Kodek",
+    "description": "Фильтр торрентов JacRed по аудиокодекам через ffprobe вашего TorrServer",
+    "author": "iHanatos",
+    "repo": "https://github.com/iHanatos/kodek-lampa",
+    "script_url": "https://cdn.jsdelivr.net/gh/iHanatos/kodek-lampa@main/kodek.js",
+    "category": "utility",
+    "icon": "🎧",
+    "tags": [
+      "кодеки",
+      "торренты",
+      "jacred"
+    ],
+    "min_lampa_version": "1980000"
   }
 ]

@@ -3,6 +3,10 @@
 ## 2027-01-01
 
 - ↑ **YummyAnime** (yummyanime): v1.0.0 → v1.0.1
+- + **Дзен Видео** (dzen-video) — новый плагин
+- + **VK Видео** (vkvideo) — новый плагин
+- + **SuperPlugin** (superplugin) — новый плагин
+- + **Kodek** (kodek) — новый плагин
 
 # CHANGELOG
 

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2027-01-02
+
+- ! **Онлисказ 4к** (skaz-online): disabled → enabled
+
+# CHANGELOG
+
 ## 2027-01-01
 
 - ↑ **Lampa Suite** (lampa-suite): v1.0.2 → v1.0.3

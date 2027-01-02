@@ -2,6 +2,7 @@
 
 ## 2027-01-02
 
+- ↑ **SuperPlugin** (superplugin): v1.0.1 → v1.0.2
 - ! **Онлисказ 4к** (skaz-online): disabled → enabled
 
 # CHANGELOG
